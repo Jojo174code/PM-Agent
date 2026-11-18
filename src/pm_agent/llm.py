@@ -13,7 +13,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, Callable, TypeVar
 
 from openai import OpenAI
 from pydantic import BaseModel, ValidationError
@@ -58,6 +58,19 @@ def _log(record: dict[str, Any]) -> None:
         f.write(json.dumps(record) + "\n")
 
 
+def _error_detail(e: Exception) -> str:
+    """OpenRouter wraps the provider's real message in body.metadata.raw."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict):
+        raw = (body.get("metadata") or {}).get("raw")
+        if raw:
+            try:
+                return json.loads(raw)["error"]["message"]
+            except (ValueError, KeyError, TypeError):
+                return str(raw)
+    return str(e)
+
+
 def chat(messages: list[dict[str, Any]], *, model: str | None = None,
          tools: list[dict[str, Any]] | None = None, temperature: float = 0.2,
          max_tokens: int = 4000, response_format: dict[str, Any] | None = None,
@@ -85,14 +98,17 @@ def chat(messages: list[dict[str, Any]], *, model: str | None = None,
         resp = client().chat.completions.create(
             **body, extra_body={"usage": {"include": True}})
     except Exception as e:  # SDK already retried transient errors
-        _log({"ts": time.time(), "tag": tag, "model": model, "error": str(e)[:500]})
-        raise LLMError(f"OpenRouter call failed ({model}): {e}") from e
+        detail = _error_detail(e)
+        _log({"ts": time.time(), "tag": tag, "model": model, "error": detail[:1000]})
+        raise LLMError(f"OpenRouter call failed ({model}): {detail}") from e
     latency = time.monotonic() - t0
 
     if not resp.choices:
         raise LLMError(f"OpenRouter returned no choices ({model}).")
     msg = resp.choices[0].message.model_dump(exclude_none=True)
     msg.setdefault("content", "")
+    # Not part of the API message format: callers pop it before reusing msg.
+    msg["finish_reason"] = resp.choices[0].finish_reason
 
     usage = resp.usage.model_dump() if resp.usage else {}
     STATS["calls"] += 1
@@ -122,9 +138,13 @@ def _extract_json(text: str) -> str:
 
 def structured(messages: list[dict[str, Any]], schema: type[T], *,
                model: str | None = None, retries: int = 2, cache: bool = False,
-               tag: str = "", max_tokens: int = 8000) -> T:
+               tag: str = "", max_tokens: int = 8000,
+               check: Callable[[T], list[str]] | None = None) -> T:
     """Completion parsed into `schema`. On invalid output the validation error
-    is sent back to the model and it gets `retries` more attempts."""
+    is sent back to the model and it gets `retries` more attempts.
+
+    `check` adds semantic validation beyond the schema: it returns a list of
+    problems (empty = OK), which are fed back to the model the same way."""
     rf = {"type": "json_schema",
           "json_schema": {"name": schema.__name__, "strict": False,
                           "schema": schema.model_json_schema()}}
@@ -134,14 +154,28 @@ def structured(messages: list[dict[str, Any]], schema: type[T], *,
         msg = chat(convo, model=model, response_format=rf, cache=cache and attempt == 0,
                    tag=tag or schema.__name__, max_tokens=max_tokens, temperature=0.2)
         raw = msg.get("content") or ""
+        if msg.get("finish_reason") == "length":
+            last_err = LLMError(f"output truncated at max_tokens={max_tokens}")
+            max_tokens = min(max_tokens * 2, 64000)
+            convo = list(messages) + [{"role": "user", "content":
+                "Note: a previous attempt was cut off by the length limit. "
+                "Keep every description to one short sentence."}]
+            continue
         try:
-            return schema.model_validate_json(_extract_json(raw))
+            obj = schema.model_validate_json(_extract_json(raw))
         except ValidationError as e:
-            last_err = e
-            convo = convo + [
-                {"role": "assistant", "content": raw},
-                {"role": "user", "content":
-                    "That JSON did not match the required schema. Errors:\n"
-                    f"{e}\nReturn only the corrected JSON object."},
-            ]
+            last_err, problems = e, str(e)
+            feedback = "That JSON did not match the required schema. Errors:\n"
+        else:
+            issues = check(obj) if check else []
+            if not issues:
+                return obj
+            problems = "\n".join(f"- {i}" for i in issues)
+            last_err = LLMError(problems)
+            feedback = "That JSON is well-formed but has these problems:\n"
+        convo = convo + [
+            {"role": "assistant", "content": raw},
+            {"role": "user", "content":
+                f"{feedback}{problems}\nReturn only the corrected, complete JSON object."},
+        ]
     raise LLMError(f"{schema.__name__}: no valid output after {retries + 1} attempts: {last_err}")

@@ -77,3 +77,18 @@ def test_live_openrouter_structured():
                        Answer)
     assert a.city.lower() == "paris"
     assert llm.STATS["calls"] >= 1
+
+
+def test_structured_handles_truncation(monkeypatch):
+    calls = []
+
+    def fake_chat(messages, **kw):
+        calls.append(kw["max_tokens"])
+        if len(calls) == 1:
+            return {"content": '{"title": "x", "desc', "finish_reason": "length"}
+        return {"content": '{"title":"x","description":"y","probability":1,"impact":2}',
+                "finish_reason": "stop"}
+
+    monkeypatch.setattr(llm, "chat", fake_chat)
+    assert llm.structured([{"role": "user", "content": "go"}], Risk, max_tokens=100).score == 2
+    assert calls == [100, 200]

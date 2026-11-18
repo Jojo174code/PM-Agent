@@ -1,0 +1,13 @@
+{
+  "name": "Campus Events App",
+  "description": "A mobile app (iOS and Android) for university students to discover campus events, RSVP, get reminders, and check in with a QR code. Student organizations post events through a web dashboard. Requires university SSO login, push notifications, and an admin moderation queue. Backend is a REST API with a PostgreSQL database hosted on AWS.",
+  "budget": 60000,
+  "start_date": "2027-01-11",
+  "end_date": "2027-04-30",
+  "team": [
+    {"name": "Ana", "role": "Backend developer", "skills": ["python", "postgresql", "aws"]},
+    {"name": "Ben", "role": "Mobile developer", "skills": ["react-native", "typescript"]},
+    {"name": "Chloe", "role": "Full-stack developer", "skills": ["typescript", "react", "python"], "hours_per_week": 30},
+    {"name": "Dev", "role": "QA / designer", "skills": ["testing", "ui-design"], "hours_per_week": 20}
+  ]
+}
