@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 
 import typer
 
@@ -51,6 +52,69 @@ def schedule(project_id: str,
                f"{len(s.critical_path)} critical tasks, overrun {s.overrun_workdays:g} days.")
 
 
+def _date(value: str | None) -> date | None:
+    return date.fromisoformat(value) if value else None
+
+
+@app.command()
+def baseline(project_id: str) -> None:
+    """Freeze the current plan as the baseline for planned-vs-actual tracking."""
+    from .scheduling import schedule_project, set_baseline
+
+    store = Store()
+    project = store.get(project_id)
+    schedule_project(project)
+    set_baseline(project)
+    store.save(project)
+    store.snapshot(project, "baseline")
+    typer.echo(f"Baseline set: finish {project.schedule.baseline_finish}.")
+
+
+@app.command()
+def update(project_id: str, task_id: str,
+           pct: float = typer.Option(None, "--pct", help="Percent complete 0-100"),
+           status: str = typer.Option(None, help="not_started | in_progress | blocked | done"),
+           start: str = typer.Option(None, help="Actual start date YYYY-MM-DD"),
+           finish: str = typer.Option(None, help="Actual finish date YYYY-MM-DD"),
+           note: str = typer.Option(None, help="Free-text note"),
+           as_of: str = typer.Option(None, help="Status date (default: today)")) -> None:
+    """Record progress on a task."""
+    from .tracking import update_task
+
+    store = Store()
+    project = store.get(project_id)
+    when = _date(as_of) or date.today()
+    for w in update_task(project, task_id, as_of=when, percent=pct, status=status,
+                         actual_start=_date(start), actual_finish=_date(finish), note=note):
+        typer.secho(f"warning: {w}", fg="yellow")
+    store.save(project)
+    t = project.task(task_id)
+    typer.echo(f"{t.id} {t.name}: {t.status.value}, {t.percent_complete:g}%")
+
+
+@app.command()
+def progress(project_id: str,
+             as_of: str = typer.Option(None, help="Status date (default: today)"),
+             out: str = typer.Option(None, help="Write Markdown to this file"),
+             snapshot: bool = typer.Option(False, help="Also save a snapshot for weekly reports")) -> None:
+    """Forecast from actual progress: % complete, SPI, milestones, slipping tasks."""
+    from .tracking import progress_markdown, summarize
+
+    store = Store()
+    project = store.get(project_id)
+    when = _date(as_of) or date.today()
+    md = progress_markdown(project, summarize(project, when))
+    store.save(project)
+    if snapshot:
+        store.snapshot(project, f"status {when}")
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(md)
+
+
 @app.command()
 def ping(model: str = typer.Option(None, help="OpenRouter model slug")) -> None:
     """Smoke test: one round trip to OpenRouter."""
@@ -70,8 +134,9 @@ def new(input_file: str = typer.Argument(..., help="Project input JSON (see exam
     inp = load_input(input_file)
     typer.echo(f"Planning {inp.name!r} with {model or get_settings().model} ...")
     project = plan_project(inp, model=model)
-    from .scheduling import schedule_project
+    from .scheduling import schedule_project, set_baseline
     schedule_project(project)
+    set_baseline(project)
     store = Store()
     store.save(project)
     store.snapshot(project, "baseline")
@@ -96,6 +161,19 @@ def show(project_id: str, out: str = typer.Option(None, help="Write Markdown to 
         typer.echo(f"Wrote {out}")
     else:
         typer.echo(md)
+
+
+@app.command()
+def copy(project_id: str, name: str = typer.Option(None, help="Name for the copy")) -> None:
+    """Duplicate a project (e.g. to try what-if changes or run a simulation)."""
+    from .models import new_id
+
+    store = Store()
+    project = store.get(project_id)
+    project.id = new_id()
+    project.input.name = name or f"{project.input.name} (copy)"
+    store.save(project)
+    typer.echo(f"Copied to {project.id}: {project.name}")
 
 
 @app.command("list")

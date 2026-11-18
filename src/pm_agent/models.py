@@ -116,6 +116,9 @@ class Task(BaseModel):
     late_start: date | None = None
     late_finish: date | None = None
     total_float: float | None = None
+    # baseline (frozen copy of the approved plan, for planned-vs-actual)
+    baseline_start: date | None = None
+    baseline_finish: date | None = None
     # tracking
     status: TaskStatus = TaskStatus.not_started
     percent_complete: float = Field(0, ge=0, le=100)
@@ -162,6 +165,8 @@ class ScheduleSummary(BaseModel):
     duration_workdays: float
     critical_path: list[str] = Field(description="Critical task IDs, in topological order")
     overrun_workdays: float = Field(0, description="> 0 when finish is after the deadline")
+    status_date: date | None = Field(None, description="Progress cut-off this forecast uses")
+    baseline_finish: date | None = None
 
 
 # ---------- aggregate ----------
