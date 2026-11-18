@@ -1,0 +1,181 @@
+"""Critical Path Method scheduling (objective 3). Pure code, no LLM.
+
+Time is measured in working days from the project start (Mon-Fri minus
+holidays). A task with early_start=2.5 and duration 1 occupies working-day
+indexes [2.5, 3.5): it starts on day 2 and finishes on day 3.
+
+This is resource-unconstrained CPM: it assumes whoever does a task is free.
+Resource leveling (objective 7) runs on top of it in resources.py.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import defaultdict, deque
+from datetime import date, timedelta
+
+from .models import Project, ScheduleSummary, Task
+
+EPS = 1e-6
+
+
+class ScheduleError(ValueError):
+    pass
+
+
+class WorkCalendar:
+    """Maps working-day indexes <-> dates."""
+
+    def __init__(self, start: date, holidays: list[date] | None = None):
+        self.holidays = set(holidays or [])
+        self._days: list[date] = []
+        d = start
+        while not self.is_workday(d):
+            d += timedelta(days=1)
+        self._next = d
+
+    def is_workday(self, d: date) -> bool:
+        return d.weekday() < 5 and d not in self.holidays
+
+    def _extend(self, n: int) -> None:
+        while len(self._days) <= n:
+            self._days.append(self._next)
+            d = self._next + timedelta(days=1)
+            while not self.is_workday(d):
+                d += timedelta(days=1)
+            self._next = d
+
+    def day(self, index: int) -> date:
+        """Date of the index-th working day (0-based)."""
+        if index < 0:
+            raise ValueError("negative working-day index")
+        self._extend(index)
+        return self._days[index]
+
+    def start_date(self, es: float) -> date:
+        return self.day(math.floor(es + EPS))
+
+    def finish_date(self, ef: float) -> date:
+        """Last working day a task ending at `ef` occupies."""
+        return self.day(max(0, math.ceil(ef - EPS) - 1))
+
+    def index_of(self, d: date) -> int:
+        """Number of working days before `d` (i.e. the index d has, or would
+        have if it were a working day)."""
+        if d < self.day(0):
+            return 0
+        i = 0
+        while self.day(i) < d:
+            i += 1
+        return i
+
+    def workdays_between(self, start: date, end: date) -> int:
+        """Working days in [start, end]."""
+        return self.index_of(end + timedelta(days=1)) - self.index_of(start)
+
+
+def topo_order(tasks: list[Task]) -> list[Task]:
+    """Kahn's algorithm. Raises ScheduleError on unknown deps or cycles."""
+    by_id = {t.id: t for t in tasks}
+    if len(by_id) != len(tasks):
+        raise ScheduleError("Duplicate task ids.")
+    indeg = {t.id: 0 for t in tasks}
+    succ: dict[str, list[str]] = defaultdict(list)
+    for t in tasks:
+        for d in t.depends_on:
+            if d not in by_id:
+                raise ScheduleError(f"Task {t.id} depends on unknown task {d!r}.")
+            succ[d].append(t.id)
+            indeg[t.id] += 1
+    queue = deque(t.id for t in tasks if indeg[t.id] == 0)
+    order: list[Task] = []
+    while queue:
+        u = queue.popleft()
+        order.append(by_id[u])
+        for v in succ[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                queue.append(v)
+    if len(order) != len(tasks):
+        stuck = sorted(k for k, v in indeg.items() if v > 0)
+        raise ScheduleError(f"Dependency cycle among tasks: {', '.join(stuck)}")
+    return order
+
+
+def cpm(tasks: list[Task]) -> dict[str, dict[str, float]]:
+    """Forward/backward pass. Returns {id: {es, ef, ls, lf, float}} in workdays."""
+    order = topo_order(tasks)
+    es: dict[str, float] = {}
+    ef: dict[str, float] = {}
+    for t in order:
+        es[t.id] = max((ef[d] for d in t.depends_on), default=0.0)
+        ef[t.id] = es[t.id] + t.duration_days
+    finish = max(ef.values(), default=0.0)
+
+    succ: dict[str, list[str]] = defaultdict(list)
+    for t in tasks:
+        for d in t.depends_on:
+            succ[d].append(t.id)
+    ls: dict[str, float] = {}
+    lf: dict[str, float] = {}
+    for t in reversed(order):
+        lf[t.id] = min((ls[s] for s in succ[t.id]), default=finish)
+        ls[t.id] = lf[t.id] - t.duration_days
+    return {t.id: {"es": es[t.id], "ef": ef[t.id], "ls": ls[t.id], "lf": lf[t.id],
+                   "float": round(ls[t.id] - es[t.id], 6)} for t in order}
+
+
+def schedule_project(project: Project) -> ScheduleSummary:
+    """Run CPM, write dates/float onto each task, store and return the summary."""
+    if not project.tasks:
+        raise ScheduleError("Project has no tasks; generate a WBS first.")
+    inp = project.input
+    cal = WorkCalendar(inp.start_date, inp.holidays)
+    times = cpm(project.tasks)
+
+    for t in project.tasks:
+        v = times[t.id]
+        t.early_start = cal.start_date(v["es"])
+        t.early_finish = cal.finish_date(v["ef"])
+        t.late_start = cal.start_date(v["ls"])
+        t.late_finish = cal.finish_date(v["lf"])
+        t.total_float = v["float"]
+
+    duration = max(v["ef"] for v in times.values())
+    available = cal.workdays_between(inp.start_date, inp.end_date)
+    order = [t.id for t in topo_order(project.tasks)]
+    summary = ScheduleSummary(
+        start=cal.day(0),
+        finish=cal.finish_date(duration),
+        duration_workdays=round(duration, 2),
+        critical_path=[i for i in order if times[i]["float"] <= EPS],
+        overrun_workdays=round(max(0.0, duration - available), 2),
+    )
+    project.schedule = summary
+    return summary
+
+
+def schedule_markdown(project: Project) -> str:
+    s = project.schedule
+    if s is None:
+        return "_Not scheduled yet._"
+    lines = [
+        "## Schedule (critical path method)", "",
+        f"**Start:** {s.start} · **Finish:** {s.finish} · "
+        f"**Duration:** {s.duration_workdays:g} working days · "
+        f"**Deadline:** {project.input.end_date}",
+        "",
+        (f"⚠️ **Overruns the deadline by {s.overrun_workdays:g} working days.**"
+         if s.overrun_workdays > 0 else "✅ Fits within the deadline (before resource leveling)."),
+        "",
+        f"**Critical tasks — zero float ({len(s.critical_path)}), in dependency order:** "
+        + ", ".join(s.critical_path),
+        "",
+        "| ID | Task | Days | Start | Finish | Float | Depends on |",
+        "|----|------|-----:|-------|--------|------:|------------|",
+    ]
+    for t in topo_order(project.tasks):
+        crit = "**" if (t.total_float or 0) <= EPS else ""
+        lines.append(f"| {crit}{t.id}{crit} | {t.name} | {t.duration_days:g} | {t.early_start} | "
+                     f"{t.early_finish} | {t.total_float:g} | {', '.join(t.depends_on)} |")
+    return "\n".join(lines)
