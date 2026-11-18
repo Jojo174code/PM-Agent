@@ -1,0 +1,32 @@
+[project]
+name = "pm-agent"
+version = "0.1.0"
+description = "AI project-management agent for software projects"
+readme = "README.md"
+authors = [
+    { name = "Josiah", email = "Josiahrhodes160@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.55.1",
+    "pydantic>=2.14.3",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.2",
+]
+
+[project.scripts]
+pm-agent = "pm_agent.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the real OpenRouter API (run with -m live)"]
+addopts = "-m 'not live'"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
