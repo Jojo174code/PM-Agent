@@ -23,7 +23,7 @@ Every LLM output that feeds the system is validated against a Pydantic schema
 |----------------|---------------------------------------------------------------|
 | Language       | Python 3.12, managed with `uv`                                |
 | LLM            | OpenRouter, OpenAI-compatible API (`openai` SDK, custom `base_url`) |
-| Default model  | `google/gemini-3.8-flash` (course default), override via `PM_MODEL` |
+| Default model  | `anthropic/claude-sonnet-5.5`, override via `PM_MODEL` |
 | Schemas        | Pydantic v2                                                   |
 | Storage        | SQLite (`sqlite3` / SQLModel), one file per workspace         |
 | Scheduling     | Own CPM implementation (forward/backward pass, float)         |
@@ -136,9 +136,24 @@ destructive changes, all tool args validated by Pydantic.
 
 Each phase ends with tests passing and a commit.
 
+## Schedule (solo, due **2026-12-02**)
+
+| Dates          | Phases                                   |
+|----------------|------------------------------------------|
+| Nov 18         | 0 — scaffold                             |
+| Nov 19–20      | 1 — planning                             |
+| Nov 21–22      | 2 — scheduling + Gantt                   |
+| Nov 23–24      | 3, 4 — tracking, resources               |
+| Nov 25–26      | 5, 6 — risks, status reports             |
+| Nov 27–28      | 7 — agent + Streamlit UI                 |
+| Nov 29–30      | 8 — evals, model comparison              |
+| Dec 1          | Write-up, demo recording, buffer         |
+| Dec 2          | Submit                                   |
+
+Eval model comparison (cost not a constraint): `anthropic/claude-opus-5.5`,
+`anthropic/claude-sonnet-5.5`, `anthropic/claude-haiku-5.5`,
+`google/gemini-3.8-flash`.
+
 ## Open questions
 
-- Due date and required deliverables (report? demo? presentation?)
-- Solo or team?
-- Any required language/framework, or required integrations (Jira/GitHub)?
-- OpenRouter budget — determines which models the eval comparison can use.
+- Required deliverables (report? demo? presentation?) — not stated in the brief.

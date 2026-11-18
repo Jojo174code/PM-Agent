@@ -4,3 +4,5 @@ __pycache__/
 .cache/
 *.db
 llm_calls.jsonl
+.pm-agent/
+.pytest_cache/
