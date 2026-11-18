@@ -14,7 +14,7 @@ import math
 from collections import defaultdict, deque
 from datetime import date, timedelta
 
-from .models import Project, ScheduleSummary, Task
+from .models import Project, ScheduleSummary, Task, TaskStatus
 
 EPS = 1e-6
 
@@ -102,14 +102,23 @@ def topo_order(tasks: list[Task]) -> list[Task]:
     return order
 
 
-def cpm(tasks: list[Task]) -> dict[str, dict[str, float]]:
-    """Forward/backward pass. Returns {id: {es, ef, ls, lf, float}} in workdays."""
+def cpm(tasks: list[Task], *, floor: float = 0.0,
+        pinned: dict[str, tuple[float, float]] | None = None) -> dict[str, dict[str, float]]:
+    """Forward/backward pass. Returns {id: {es, ef, ls, lf, float}} in workdays.
+
+    floor:  no unpinned task may start before this index (the status date).
+    pinned: tasks whose (es, ef) are already known from actual progress.
+    Float is lf - ef, so it is also meaningful for pinned tasks."""
+    pinned = pinned or {}
     order = topo_order(tasks)
     es: dict[str, float] = {}
     ef: dict[str, float] = {}
     for t in order:
-        es[t.id] = max((ef[d] for d in t.depends_on), default=0.0)
-        ef[t.id] = es[t.id] + t.duration_days
+        if t.id in pinned:
+            es[t.id], ef[t.id] = pinned[t.id]
+        else:
+            es[t.id] = max([floor] + [ef[d] for d in t.depends_on])
+            ef[t.id] = es[t.id] + t.duration_days
     finish = max(ef.values(), default=0.0)
 
     succ: dict[str, list[str]] = defaultdict(list)
@@ -120,18 +129,41 @@ def cpm(tasks: list[Task]) -> dict[str, dict[str, float]]:
     lf: dict[str, float] = {}
     for t in reversed(order):
         lf[t.id] = min((ls[s] for s in succ[t.id]), default=finish)
-        ls[t.id] = lf[t.id] - t.duration_days
+        ls[t.id] = lf[t.id] - (ef[t.id] - es[t.id])
     return {t.id: {"es": es[t.id], "ef": ef[t.id], "ls": ls[t.id], "lf": lf[t.id],
-                   "float": round(ls[t.id] - es[t.id], 6)} for t in order}
+                   "float": round(lf[t.id] - ef[t.id], 6)} for t in order}
 
 
-def schedule_project(project: Project) -> ScheduleSummary:
-    """Run CPM, write dates/float onto each task, store and return the summary."""
+def _progress_pins(project: Project, cal: WorkCalendar, floor: float) -> dict[str, tuple[float, float]]:
+    """(es, ef) for tasks that have started, from their actual dates/progress."""
+    pins: dict[str, tuple[float, float]] = {}
+    for t in project.tasks:
+        if t.status == TaskStatus.done:
+            start = t.actual_start or t.baseline_start or t.early_start or cal.day(0)
+            end = t.actual_finish or start
+            s_idx = cal.index_of(start)
+            # working days up to and including the finish date
+            pins[t.id] = (s_idx, max(cal.index_of(end + timedelta(days=1)), s_idx + 0.5))
+        elif t.status in (TaskStatus.in_progress, TaskStatus.blocked) or t.percent_complete > 0:
+            s_idx = cal.index_of(t.actual_start) if t.actual_start else floor
+            remaining = t.duration_days * (1 - t.percent_complete / 100)
+            pins[t.id] = (s_idx, max(floor, s_idx) + max(remaining, 0.5 if remaining else 0))
+    return pins
+
+
+def schedule_project(project: Project, as_of: date | None = None) -> ScheduleSummary:
+    """Run CPM and write dates/float onto each task.
+
+    Without `as_of` this is the plan. With `as_of` (the status date) it is a
+    forecast: finished tasks keep their actual dates, in-progress tasks need
+    their remaining work from the status date on, and nothing else can start
+    before it."""
     if not project.tasks:
         raise ScheduleError("Project has no tasks; generate a WBS first.")
     inp = project.input
     cal = WorkCalendar(inp.start_date, inp.holidays)
-    times = cpm(project.tasks)
+    floor = float(cal.index_of(as_of)) if as_of else 0.0
+    times = cpm(project.tasks, floor=floor, pinned=_progress_pins(project, cal, floor))
 
     for t in project.tasks:
         v = times[t.id]
@@ -144,15 +176,28 @@ def schedule_project(project: Project) -> ScheduleSummary:
     duration = max(v["ef"] for v in times.values())
     available = cal.workdays_between(inp.start_date, inp.end_date)
     order = [t.id for t in topo_order(project.tasks)]
+    done = {t.id for t in project.tasks if t.status == TaskStatus.done}
+    previous = project.schedule
     summary = ScheduleSummary(
         start=cal.day(0),
         finish=cal.finish_date(duration),
         duration_workdays=round(duration, 2),
-        critical_path=[i for i in order if times[i]["float"] <= EPS],
+        critical_path=[i for i in order if times[i]["float"] <= EPS and i not in done],
         overrun_workdays=round(max(0.0, duration - available), 2),
+        status_date=as_of,
+        baseline_finish=previous.baseline_finish if previous else None,
     )
     project.schedule = summary
     return summary
+
+
+def set_baseline(project: Project) -> None:
+    """Freeze the current schedule as the baseline (planned-vs-actual reference)."""
+    if project.schedule is None:
+        schedule_project(project)
+    for t in project.tasks:
+        t.baseline_start, t.baseline_finish = t.early_start, t.early_finish
+    project.schedule.baseline_finish = project.schedule.finish
 
 
 def schedule_markdown(project: Project) -> str:

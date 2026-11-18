@@ -15,3 +15,27 @@ uv run pm-agent ping      # smoke test against OpenRouter
 uv run pytest             # offline tests
 uv run pytest -m live     # tests that call OpenRouter
 ```
+
+## Usage
+
+```bash
+# Plan: charter, scope, WBS, CPM schedule, baseline
+uv run pm-agent new examples/campus_events.json --out plan.md
+uv run pm-agent list
+uv run pm-agent show <id>
+
+# Schedule + Gantt
+uv run pm-agent schedule <id> --html gantt.html --out schedule.md
+
+# Track progress
+uv run pm-agent update <id> 3.2.1 --pct 60 --as-of 2027-02-01
+uv run pm-agent update <id> 3.2.2 --status blocked --note "Waiting on IT for SSO tenant"
+uv run pm-agent update <id> 1.1.1 --status done --finish 2027-01-13
+uv run pm-agent progress <id> --as-of 2027-02-01 --snapshot
+
+# Demo data: simulate 6 weeks of progress on a copy
+uv run pm-agent copy <id> --name "Demo"
+uv run python examples/simulate_progress.py <copy-id> --weeks 6
+```
+
+Status dates are start-of-day: "as of 2027-02-01" means work done through Jan 31.
