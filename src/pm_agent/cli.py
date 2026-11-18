@@ -23,6 +23,44 @@ def ping(model: str = typer.Option(None, help="OpenRouter model slug")) -> None:
     typer.echo(json.dumps(llm.STATS))
 
 
+@app.command()
+def new(input_file: str = typer.Argument(..., help="Project input JSON (see examples/)"),
+        model: str = typer.Option(None, help="OpenRouter model slug"),
+        out: str = typer.Option(None, help="Also write the plan as Markdown to this file")) -> None:
+    """Plan a new project: charter, scope statement and WBS."""
+    from .planning import load_input, plan_project, project_markdown
+
+    inp = load_input(input_file)
+    typer.echo(f"Planning {inp.name!r} with {model or get_settings().model} ...")
+    project = plan_project(inp, model=model)
+    store = Store()
+    store.save(project)
+    store.snapshot(project, "baseline")
+    md = project_markdown(project)
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(md)
+    typer.echo(f"\nSaved as project {project.id}.  "
+               f"LLM: {llm.STATS['calls']:.0f} calls, ${llm.STATS['cost_usd']:.4f}")
+
+
+@app.command()
+def show(project_id: str, out: str = typer.Option(None, help="Write Markdown to this file")) -> None:
+    """Show a saved project's charter, scope and WBS."""
+    from .planning import project_markdown
+
+    md = project_markdown(Store().get(project_id))
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(md)
+
+
 @app.command("list")
 def list_projects() -> None:
     """List saved projects."""
