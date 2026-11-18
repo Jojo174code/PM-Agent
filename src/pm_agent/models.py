@@ -30,6 +30,8 @@ class ProjectInput(BaseModel):
     start_date: date
     end_date: date
     team: list[Member] = Field(min_length=1)
+    holidays: list[date] = Field(default_factory=list,
+                                 description="Non-working weekdays (public holidays, breaks)")
 
     @model_validator(mode="after")
     def _dates(self) -> ProjectInput:
@@ -152,6 +154,16 @@ class StatusReport(BaseModel):
     created_at: datetime = Field(default_factory=datetime.now)
 
 
+class ScheduleSummary(BaseModel):
+    """Result of the last CPM run (task-level dates live on each Task)."""
+    computed_at: datetime = Field(default_factory=datetime.now)
+    start: date
+    finish: date
+    duration_workdays: float
+    critical_path: list[str] = Field(description="Critical task IDs, in topological order")
+    overrun_workdays: float = Field(0, description="> 0 when finish is after the deadline")
+
+
 # ---------- aggregate ----------
 
 class Project(BaseModel):
@@ -161,6 +173,7 @@ class Project(BaseModel):
     scope: ScopeStatement | None = None
     wbs: list[WBSNode] = Field(default_factory=list)
     tasks: list[Task] = Field(default_factory=list)
+    schedule: ScheduleSummary | None = None
     risks: list[Risk] = Field(default_factory=list)
     reports: list[StatusReport] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=datetime.now)
