@@ -1,0 +1,39 @@
+{
+  "name": "Boutique Storefront",
+  "description": "Online store for an independent clothing boutique: product catalog with variants (size/color), cart, Stripe checkout, order emails, inventory sync with the in-store POS via its REST API, and an admin panel for products and orders. Next.js frontend, Node/Express backend, PostgreSQL, hosted on Vercel and Render. Must meet WCAG 2.1 AA.",
+  "budget": 45000,
+  "start_date": "2027-02-01",
+  "end_date": "2027-05-14",
+  "team": [
+    {
+      "name": "Maya",
+      "role": "Full-stack lead",
+      "skills": [
+        "typescript",
+        "react",
+        "node",
+        "postgresql"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Leo",
+      "role": "Frontend developer",
+      "skills": [
+        "react",
+        "typescript",
+        "css"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Priya",
+      "role": "QA / accessibility",
+      "skills": [
+        "testing",
+        "accessibility"
+      ],
+      "hours_per_week": 20
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+Project: Campus Events App (simulated)
+Status date: 2027-02-22
+Overall status (RAG): red
+Percent complete: 27.6%
+Planned percent complete by now: 33.4%
+SPI: 0.83
+Schedule variance: -13.2 person-days
+Forecast finish: 2027-06-09
+Baseline finish: 2027-06-03
+Slip vs baseline: 4 working days
+Deadline: 2027-04-30
+Working days forecast past deadline: 27.17
+Tasks: 18 done, 1 in progress, 0 blocked, 65 total
+Budget: $60,000; earned value $16,550
+Previous report (status 2027-02-15, status date 2027-02-15): 23.1% complete, SPI 0.86, forecast finish 2027-06-08, RAG red
+Change in percent complete: +4.5 points
+Completed since previous report (5):
+  - 2.2.3 Design system and hi-fi mockups [Dev], finished 2027-02-19 (baseline 2027-02-16)
+  - 3.1.2 CI/CD pipeline [Ana], finished 2027-02-18 (baseline 2027-02-11)
+  - 3.2.3 Users, roles and authorization [Chloe], finished 2027-02-15 (baseline 2027-02-11)
+  - 3.3.1 Device token registration and preferences API [Chloe], finished 2027-02-19 (baseline 2027-02-15)
+  - 4.1.4 SSO login flow [Ben], finished 2027-02-16 (baseline 2027-02-11)
+Started since previous report (1):
+  - 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana], 40% done
+In progress (1):
+  - 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana], 40% done, forecast finish 2027-02-23
+Blocked (0):
+  - none
+Overdue (past baseline finish, not done) (2):
+  - 3.2.5 RSVP API [Ana], baseline finish 2027-02-19, 0% done
+  - 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana], baseline finish 2027-02-16, 40% done
+Scheduled for the next 5 working days (7):
+  - 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana], 2027-02-19 to 2027-02-23
+  - 4.1.2 Shared UI components and theming [Ben], 2027-02-22 to 2027-02-25
+  - 5.1.1 Dashboard setup, SSO login and organizer role [Chloe], 2027-02-22 to 2027-03-01
+  - 6.1.1 Test plan and test cases [Dev], 2027-02-22 to 2027-03-01
+  - 3.2.5 RSVP API [Ana], 2027-02-23 to 2027-02-26
+  - 3.4.1 Moderation workflow API [Ana], 2027-02-26 to 2027-03-05
+  - 4.2.1 Event feed, search and category filters [Ben], 2027-02-26 to 2027-03-05
+Milestones:
+  - Kickoff and design sign-off: target 2027-01-22, forecast 2027-01-26, done_late, 5/5 tasks done
+  - Backend foundation on staging: target 2027-02-12, forecast 2027-02-18, done_late, 16/16 tasks done
+  - Alpha: core user flows: target 2027-03-05, forecast 2027-03-11, late, 18/29 tasks done
+  - Feature complete: target 2027-03-26, forecast 2027-04-05, late, 18/42 tasks done
+  - UAT complete and store submission: target 2027-04-16, forecast 2027-04-21, late, 18/53 tasks done
+  - Production launch and handover: target 2027-04-28, forecast 2027-06-09, late, 18/65 tasks done
+Open risks (22), highest first:
+  - Schedule finishes after the deadline (score 25, high; owner Project Manager): Forecast finish 2027-06-09 is 27.17 working days after the deadline 2027-04-30. Mitigation: Ask the sponsor this week to approve a descoped MVP that fits 2027-04-30: defer CSV export, notification preferences and advanced search filters to a post-launch release, and drop the manual regression matrix to 2 devices per platform. Re-baseline the plan, and if the forecast is still more than 5 days late, request a sponsor decision on a launch-date move or on a limited-scope soft launch.
+  - Critical-path tasks are slipping (score 16, high; owner Project Manager): 12 critical task(s) forecast to finish after baseline, e.g. 1.3.1 (2027-06-09 vs 2027-06-03), 5.1.1 (2027-03-01 vs 2027-02-24), 5.1.2 (2027-03-11 vs 2027-03-05). Mitigation: Daily 15-minute stand-ups focused only on critical tasks (1.3.1, 5.1.1, 5.1.2 and others), with blockers escalated the same day to the Project Manager or sponsor. Protect critical-path owners from interruptions and shift non-critical work, such as documentation and store assets, to whoever has spare capacity.
+  - University SSO configuration delays or complexity (score 16, high; owner Ana): The university IT team supplies SAML/OIDC metadata and test accounts late, or the configuration differs between the mobile app and the web dashboard (redirect URIs, attribute release, app-based login flows) -> login cannot be tested end to end -> every authenticated flow slips and the Alpha milestone is blocked. Mitigation: Confirm a named IT contact and the 2027-01-22 delivery date in writing, and escalate through the sponsor if it is missed. Build a mock OIDC provider so development can continue, and request the required attributes and redirect URIs for both mobile and web in a single request.
+  - No team member has 'project-management' skills (score 12, medium; owner Project Manager): 2 open task(s) need project-management: 1.2.2, 1.3.1. Mitigation: Assign the Project Manager explicitly to tasks 1.2.2 and 1.3.1 and keep these duties off the developers' plates. Set up a weekly 30-minute plan/risk review and a single sponsor decision log so PM work does not consume build hours.
+  - Work is behind plan (score 12, medium; owner Project Manager): SPI is 0.83 as of 2027-02-22: earned 62.2 of 75.4 planned person-days. Mitigation: Run a one-time root-cause review of the 0.83 SPI (estimates, blocked tasks, rework, availability) by 2027-02-26, and fix the biggest cause. Use the capacity of the team to focus on feature-complete work, defer low-value backlog items, and cap work in progress to two items per developer.
+  - Milestone 'Alpha: core user flows' is late (score 12, medium; owner Ben): Target 2027-03-05, forecast 2027-03-11; 18/29 tasks done. Mitigation: Redefine Alpha as the thinnest end-to-end slice (SSO login, event feed, event detail, RSVP) and move 'My Events' polish and search filters into Beta. Ana and Ben agree the API contract for these flows this week, and the milestone is demoed to the sponsor by 2027-03-11.
+  - Milestone 'Feature complete' is late (score 12, medium; owner Project Manager): Target 2027-03-26, forecast 2027-04-05; 18/42 tasks done. Mitigation: Make a must-have/nice-to-have cut list with the sponsor by 2027-03-05 and lock scope after that point. Prioritize QR check-in, push reminders and the moderation queue as must-haves, and sequence Ana and Chloe on dashboard and API tasks so backend endpoints land before UI work begins.
+  - Milestone 'UAT complete and store submission' is late (score 12, medium; owner Project Manager): Target 2027-04-16, forecast 2027-04-21; 18/53 tasks done. Mitigation: Submit the first TestFlight and Google Play internal builds early, by 2027-03-26, to catch store policy issues, and prepare store listing assets and privacy text in parallel. Book UAT sessions with the sponsor and student-organization reps now with a 3-working-day feedback SLA, and reserve a buffer week for store review rejections.
+New risks since previous report: Schedule finishes after the deadline, No team member has 'project-management' skills, Only Chloe can do 'react' work on the critical path, Only Dev can do 'testing' work on the critical path, Only Dev can do 'ui-design' work on the critical path, Many tasks have almost no slack, Work is behind plan, Critical-path tasks are slipping, Milestone 'Alpha: core user flows' is late, Milestone 'Feature complete' is late, Milestone 'UAT complete and store submission' is late, University SSO configuration delays or complexity, FERPA and student privacy compliance gaps, App Store and Google Play rejection, QR check-in reliability, Push notification delivery and scheduling issues, Requirements churn from sponsor and student organizations, Stakeholder feedback and UAT availability, Moderation process not ready at launch, Budget overrun from late work and rework, Peak-load and environment readiness, Milestone 'Production launch and handover' is late
+Risks closed since previous report: none

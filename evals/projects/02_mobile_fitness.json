@@ -1,0 +1,47 @@
+{
+  "name": "StrideTrack Fitness App",
+  "description": "Cross-platform fitness tracking app: workout logging, GPS run tracking, Apple Health and Google Fit integration, weekly goals, social feed with friends, and premium subscriptions via in-app purchase. Flutter app, Firebase backend (Auth, Firestore, Cloud Functions). Launch on both app stores.",
+  "budget": 90000,
+  "start_date": "2027-01-11",
+  "end_date": "2027-06-25",
+  "team": [
+    {
+      "name": "Sam",
+      "role": "Mobile lead",
+      "skills": [
+        "flutter",
+        "dart",
+        "firebase"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Ana",
+      "role": "Mobile developer",
+      "skills": [
+        "flutter",
+        "dart"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Raj",
+      "role": "Backend developer",
+      "skills": [
+        "firebase",
+        "node",
+        "typescript"
+      ],
+      "hours_per_week": 30
+    },
+    {
+      "name": "Elle",
+      "role": "Product designer",
+      "skills": [
+        "ui-design",
+        "ux-research"
+      ],
+      "hours_per_week": 20
+    }
+  ]
+}

@@ -9,3 +9,4 @@
 | 2026-11-19 | status_report | Initial version: narrative only from fact sheet, YYYY-MM-DD dates, no derived numbers | Phase 6; grounding check enforces it |
 | 2026-11-19 | agent | Initial agent system prompt (tool use rules, relative dates) | Phase 7 |
 | 2026-11-19 | system_pm, agent | Never use emojis | UI has no emoji |
+| 2026-11-19 | judge_plan, judge_report | Initial judge rubrics (blind, 1-5) | Phase 8 evals |

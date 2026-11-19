@@ -1,0 +1,29 @@
+{
+  "name": "Equipment Booking Tool",
+  "description": "Internal web app for a university lab to reserve shared equipment (microscopes, 3D printers): calendar view, booking rules per equipment, approval workflow for restricted items, email reminders, usage reports, and SSO via the university's SAML IdP. Django + HTMX, PostgreSQL, deployed on the university's Kubernetes cluster.",
+  "budget": 18000,
+  "start_date": "2027-02-08",
+  "end_date": "2027-04-02",
+  "team": [
+    {
+      "name": "Theo",
+      "role": "Developer",
+      "skills": [
+        "python",
+        "django",
+        "postgresql"
+      ],
+      "hours_per_week": 30
+    },
+    {
+      "name": "Grace",
+      "role": "Developer / designer",
+      "skills": [
+        "python",
+        "html",
+        "ui-design"
+      ],
+      "hours_per_week": 20
+    }
+  ]
+}

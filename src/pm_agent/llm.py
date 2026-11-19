@@ -9,8 +9,10 @@
 
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import json
+import threading
 import time
 from pathlib import Path
 from typing import Any, Callable, TypeVar
@@ -27,7 +29,11 @@ STATS: dict[str, float] = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 
 
 PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
 
+# Set by the eval harness so every logged call can be attributed to a run.
+RUN_ID: contextvars.ContextVar[str] = contextvars.ContextVar("pm_agent_run_id", default="")
+
 _client: OpenAI | None = None
+_log_lock = threading.Lock()
 
 
 class LLMError(RuntimeError):
@@ -52,9 +58,11 @@ def load_prompt(name: str, **fmt: Any) -> str:
 
 
 def _log(record: dict[str, Any]) -> None:
+    if RUN_ID.get():
+        record["run"] = RUN_ID.get()
     path = get_settings().log_path
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as f:
+    with _log_lock, path.open("a") as f:
         f.write(json.dumps(record) + "\n")
 
 

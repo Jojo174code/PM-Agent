@@ -1,0 +1,30 @@
+{
+  "name": "Sales Analytics Pipeline",
+  "description": "Batch data pipeline that ingests daily sales exports from three regional ERP systems (CSV over SFTP and one REST API), validates and deduplicates records, loads a Snowflake warehouse with a star schema, and publishes dbt models for finance dashboards in Looker. Airflow orchestration on AWS MWAA, data quality alerts to Slack.",
+  "budget": 70000,
+  "start_date": "2027-03-01",
+  "end_date": "2027-06-11",
+  "team": [
+    {
+      "name": "Kim",
+      "role": "Data engineer",
+      "skills": [
+        "python",
+        "sql",
+        "airflow",
+        "aws"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Omar",
+      "role": "Analytics engineer",
+      "skills": [
+        "sql",
+        "dbt",
+        "looker"
+      ],
+      "hours_per_week": 40
+    }
+  ]
+}
