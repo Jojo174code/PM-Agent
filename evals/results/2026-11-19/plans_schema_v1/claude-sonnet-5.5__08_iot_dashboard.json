@@ -1,0 +1,2554 @@
+{
+ "id": "dd8a3548",
+ "input": {
+  "name": "Greenhouse Monitor",
+  "description": "IoT system for a commercial greenhouse: firmware for 40 ESP32 sensor nodes (temperature, humidity, soil moisture), MQTT ingestion into a time-series database, alert rules with SMS notifications, a web dashboard with live and historical charts, and remote control of irrigation valves with safety interlocks. AWS IoT Core, Timestream, React dashboard.",
+  "budget": 60000.0,
+  "start_date": "2027-03-01",
+  "end_date": "2027-07-30",
+  "team": [
+   {
+    "name": "Hugo",
+    "role": "Embedded engineer",
+    "skills": [
+     "c",
+     "esp32",
+     "mqtt"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Sara",
+    "role": "Full-stack developer",
+    "skills": [
+     "react",
+     "typescript",
+     "aws",
+     "node"
+    ],
+    "hours_per_week": 40.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver a production-ready IoT monitoring and irrigation control system for the client's commercial greenhouse. 40 ESP32 sensor nodes will report temperature, humidity and soil moisture to AWS. Growers will see live and historical data on a web dashboard, receive SMS alerts when readings leave configured ranges, and open or close irrigation valves remotely under safety interlocks. The aim is less manual rounds, faster response to climate or irrigation problems, and less crop loss.",
+  "objectives": [
+   "Develop and flash ESP32 firmware for all 40 sensor nodes by 2027-06-25. Each node samples temperature, humidity and soil moisture at a configurable interval (default 60 s), publishes over MQTT with TLS, and reconnects automatically after a Wi-Fi or broker outage.",
+   "Ingest node telemetry through AWS IoT Core into Amazon Timestream by 2027-04-09, with at least 99% of published messages stored during a 72-hour soak test on at least 5 bench nodes.",
+   "Deliver a React web dashboard by 2027-05-14 with live readings (end-to-end latency under 10 s at the 95th percentile) and historical charts for any node over any range up to 90 days that load in under 3 s.",
+   "Implement configurable alert rules with SMS notification by 2027-05-14, delivering SMS within 60 s of a threshold breach in at least 95% of test cases, with per-rule cooldown to prevent alert storms.",
+   "Implement remote irrigation valve control with safety interlocks by 2027-06-04. Interlocks include a maximum run time per valve, a soil-moisture ceiling lockout, a fail-closed valve state on loss of connectivity, and an audit log of every command. All interlock test cases must pass on the bench before field installation.",
+   "Complete on-site pilot, user acceptance testing and handover by 2027-07-28 within the $60,000 budget, including admin and operator documentation and one 2-hour training session."
+  ],
+  "success_criteria": [
+   "All 40 nodes are installed and reporting, with at least 98% uptime per node (excluding planned maintenance) during a 14-day pilot ending no later than 2027-07-16.",
+   "Data completeness in Timestream is at least 99% of expected samples across the 14-day pilot.",
+   "100% of the interlock test cases in the signed-off test plan pass, including the fail-closed behavior verified by cutting node connectivity while a valve is open.",
+   "No open critical or high severity defects at go-live; any medium defects have an agreed fix plan.",
+   "SMS alerts reach the configured recipients within 60 s in at least 95% of 50 scripted breach tests.",
+   "The dashboard passes UAT scenarios covering live view, historical charts, alert configuration, and valve control, signed off by the client sponsor by 2027-07-23.",
+   "Final delivery occurs on or before 2027-07-30, with actual spend at or below $60,000.",
+   "Monthly AWS run cost for the 40-node system is documented and at or below the estimate agreed at kickoff."
+  ],
+  "stakeholders": [
+   "Client sponsor (greenhouse owner/operations director): funds the project, approves scope changes, and signs off on acceptance",
+   "Head grower / greenhouse operations manager: primary end user, defines alert thresholds and irrigation rules, leads UAT",
+   "Greenhouse maintenance technician: assists with node and valve controller installation and physical safety checks",
+   "Project manager: plans, tracks risk and budget, and reports to the sponsor",
+   "Hugo, embedded engineer: ESP32 firmware, MQTT protocol, hardware bring-up, valve controller interlock firmware",
+   "Sara, full-stack developer: AWS IoT Core and Timestream setup, backend APIs, alert rules and SMS, React dashboard",
+   "Client IT contact: provides Wi-Fi coverage, network access, and the AWS account",
+   "Plant/crop specialist: reviews moisture and climate thresholds and irrigation limits"
+  ],
+  "milestones": [
+   {
+    "name": "Kickoff, requirements and architecture approved",
+    "target_date": "2027-03-12",
+    "description": "Site survey done, requirements, sensor and valve hardware selected, AWS architecture and interlock rules signed off by the sponsor."
+   },
+   {
+    "name": "Telemetry pipeline working end to end",
+    "target_date": "2027-04-09",
+    "description": "Firmware alpha on at least 5 bench nodes publishing via MQTT to AWS IoT Core and stored in Timestream; 72-hour soak test started."
+   },
+   {
+    "name": "Dashboard and alerting complete",
+    "target_date": "2027-05-14",
+    "description": "React dashboard with live and historical charts, authenticated users, alert rules and SMS notification working in a staging environment."
+   },
+   {
+    "name": "Irrigation control with interlocks bench-verified",
+    "target_date": "2027-06-04",
+    "description": "Remote valve control, interlock logic, and audit log complete and all bench safety tests passed; OTA firmware update path verified."
+   },
+   {
+    "name": "Full 40-node pilot deployment",
+    "target_date": "2027-06-25",
+    "description": "All nodes and valve controllers installed on site, commissioned and reporting; 14-day pilot monitoring begins."
+   },
+   {
+    "name": "UAT and hardening complete",
+    "target_date": "2027-07-16",
+    "description": "Pilot data reviewed, defects fixed, UAT signed off by the head grower, documentation drafted."
+   },
+   {
+    "name": "Handover and go-live",
+    "target_date": "2027-07-28",
+    "description": "Production cutover, operator training session, final documentation and source code handed over, project closure report issued."
+   }
+  ],
+  "budget_summary": "Total $60,000. Labor (Hugo and Sara, about 1,760 combined hours at a blended project rate): $40,000. Hardware (40 ESP32 nodes with sensors, enclosures, valve relay controllers, 10% spares, bench test rig): $7,000. AWS infrastructure and SMS for development, staging, pilot and the first months of production: $3,500. Tools, licenses, domain and certificates: $1,500. Site visits, installation travel and consumables: $2,000. Contingency reserve (10%), released only with sponsor approval: $6,000.",
+  "assumptions": [
+   "Hugo and Sara are each available 40 h/week for the full 110 working days with no competing projects.",
+   "The client provides reliable Wi-Fi coverage across the greenhouse, or accepts a documented coverage survey and a fix plan, by 2027-03-31.",
+   "The client supplies and owns the AWS account (or an organization sub-account) and grants access by 2027-03-05.",
+   "Irrigation valves are standard electrically actuated (for example 24 VAC solenoid) and can be driven by a relay controller without modifying the plumbing.",
+   "Commercially available capacitive soil moisture sensors and a digital temperature/humidity sensor (for example SHT3x or similar) are acceptable and will be calibrated once at installation.",
+   "A single greenhouse site with one MQTT broker endpoint (AWS IoT Core) is in scope; the client has mains power at each node location or accepts the cost of power supplies.",
+   "The client's head grower is available for roughly 4 hours per week for reviews and UAT.",
+   "SMS delivery uses an AWS-based service (for example Amazon SNS) and recipient numbers are in countries the service supports."
+  ],
+  "constraints": [
+   "Fixed budget of $60,000, with a 10% contingency reserve included.",
+   "Fixed delivery window of 2027-03-01 to 2027-07-30 (110 working days); the delivery date cannot move.",
+   "The team is two people, and there is no dedicated QA, DevOps, or UI designer, so Hugo and Sara perform peer code review and cross-testing.",
+   "The technology stack is fixed: ESP32 with C firmware, AWS IoT Core, Amazon Timestream, and a React/TypeScript dashboard.",
+   "Valve control must fail closed and must not rely on the cloud for the final safety decision; local interlocks run on the device.",
+   "Physical installation and testing in the greenhouse depend on site access and should avoid disrupting growing operations.",
+   "SMS and AWS service costs scale with usage and must stay within the agreed monthly run-cost estimate."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "ESP32 firmware in C for 40 sensor nodes: sampling of temperature, humidity, and soil moisture, configurable interval, TLS MQTT with per-device certificates, offline buffering of recent readings, automatic reconnect, and OTA firmware update capability",
+   "Firmware for the valve controller node(s) with local safety interlocks: maximum run time, moisture-ceiling lockout, fail-closed on connectivity loss, and manual-override detection",
+   "AWS IoT Core setup: device registry, policies, certificate provisioning for 40 nodes and valve controllers, and rules routing telemetry to Timestream",
+   "Amazon Timestream database schema, retention configuration, and query APIs for live and historical data",
+   "Alert rules engine: per-node and per-zone thresholds for temperature, humidity, and soil moisture, plus a node-offline alert, with cooldown and SMS delivery to configured recipients",
+   "React/TypeScript web dashboard: login with role-based access (viewer and operator), node overview, live readings, historical charts (up to 90 days), alert rule management, and alert history",
+   "Remote valve open/close from the dashboard with confirmation, interlock status display, and an audit log of commands and users",
+   "Bench test rig and test plan, including interlock safety tests and a 72-hour soak test",
+   "On-site installation support, commissioning of all 40 nodes and valve controllers, and a 14-day pilot",
+   "Infrastructure setup for staging and production on AWS using infrastructure-as-code, with basic monitoring of the pipeline",
+   "Documentation: architecture, installation and wiring guide, operator manual, admin runbook, and one 2-hour training session"
+  ],
+  "out_of_scope": [
+   "Native iOS or Android mobile apps (the dashboard will be responsive web only)",
+   "Automatic closed-loop irrigation scheduling or climate control (vents, heaters, fans, shading); valves are operated only on explicit user command",
+   "Sensors beyond temperature, humidity, and soil moisture (for example CO2, light, pH, EC)",
+   "Purchasing, installing, or replacing irrigation plumbing, valves, power wiring, or Wi-Fi access points beyond the hardware budgeted",
+   "Support for additional greenhouses or sites, or more than 40 sensor nodes",
+   "Alert channels other than SMS (email, push, voice calls, chat integrations)",
+   "Machine learning, yield prediction, or analytics beyond the specified charts",
+   "Integration with third-party ERP, accounting, or weather services",
+   "Ongoing hosting costs, maintenance, and 24/7 support after handover on 2027-07-28 (a separate support agreement may be quoted)",
+   "Formal safety certification or regulatory approval of the interlock system, and penetration testing by a third party",
+   "Sensor recalibration after the initial installation and data migration from any existing system"
+  ],
+  "deliverables": [
+   "Firmware source code and release binaries for sensor nodes and valve controllers, in a Git repository with build instructions",
+   "Deployed AWS environment (staging and production): IoT Core configuration, Timestream database, backend APIs, and alerting and SMS services",
+   "Infrastructure-as-code templates for the full AWS stack",
+   "React/TypeScript dashboard source code, deployed and reachable over HTTPS",
+   "Device provisioning tooling and certificates for 40 sensor nodes and the valve controllers",
+   "Test plan and test results report, including the interlock safety tests, soak test results, and pilot data summary",
+   "Installation and wiring guide, operator manual, admin runbook, and architecture document",
+   "Training session delivered to the client's staff, with slides or a recorded session",
+   "Final handover package: credentials transfer, repository access, project closure report, and AWS run-cost estimate"
+  ],
+  "acceptance_criteria": [
+   "All 40 sensor nodes are installed and reporting to the dashboard, with at least 98% per-node uptime and at least 99% data completeness over the 14-day pilot.",
+   "Dashboard live readings update within 10 s (95th percentile) of the sensor sample, and historical charts for a 90-day range load in under 3 s, demonstrated to the client.",
+   "In a witnessed test of 50 threshold breaches, at least 95% produce an SMS to the configured recipients within 60 s.",
+   "In a witnessed test, every defined interlock scenario behaves as specified: a valve closes at the maximum run time, refuses to open when soil moisture is above the ceiling, and closes when node connectivity is cut.",
+   "Every valve command appears in the audit log with user, time, and result, and unauthorized (viewer) users cannot issue commands.",
+   "A firmware OTA update is performed successfully on at least 3 nodes without physical access.",
+   "No open critical or high severity defects, and all test cases in the signed-off test plan have been executed.",
+   "All documentation deliverables are provided and reviewed by the head grower, and the training session is completed.",
+   "The sponsor signs the acceptance form on or before 2027-07-30."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, tracking, risk and budget control, and closure.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Kickoff and project plan",
+     "description": "Kickoff meeting, schedule baseline, risk register and communication plan.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Tracking, risk and budget reporting",
+     "description": "Weekly status, risk reviews, budget tracking and sponsor reports across the project.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.3",
+     "name": "Project closure report",
+     "description": "Closure report, lessons learned and final budget reconciliation.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "8.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Requirements and Design",
+   "description": "Site survey, requirements, hardware selection, architecture and interlock rules.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Site survey and Wi-Fi coverage assessment",
+     "description": "Survey greenhouse layout, node and valve locations, power and Wi-Fi coverage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Requirements and hardware selection",
+     "description": "Confirm requirements, select sensors, enclosures and valve relay controllers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "AWS architecture and data model design",
+     "description": "Design IoT Core topics, Timestream schema, APIs and environments.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Interlock rules specification and sign-off",
+     "description": "Define max run time, moisture ceiling, fail-closed rules with crop specialist.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "c",
+     "depends_on": [
+      "2.2"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Embedded Firmware",
+   "description": "ESP32 sensor node and valve controller firmware, plus provisioning tooling.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Sensor node firmware",
+     "description": "Firmware for the 40 temperature, humidity and soil moisture nodes.",
+     "children": [
+      {
+       "id": "3.1.1",
+       "name": "Board bring-up and sensor drivers",
+       "description": "Bring up ESP32 hardware and drivers for SHT3x and capacitive moisture sensor.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "esp32",
+       "depends_on": [
+        "2.2"
+       ]
+      },
+      {
+       "id": "3.1.2",
+       "name": "Sampling scheduler and configurable interval",
+       "description": "Periodic sampling, default 60 s, interval configurable remotely.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "c",
+       "depends_on": [
+        "3.1.1"
+       ]
+      },
+      {
+       "id": "3.1.3",
+       "name": "Wi-Fi, TLS MQTT and auto-reconnect",
+       "description": "Publish telemetry over TLS MQTT with per-device certificates and reconnect logic.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "mqtt",
+       "depends_on": [
+        "3.1.1",
+        "4.1.2"
+       ]
+      },
+      {
+       "id": "3.1.4",
+       "name": "Offline buffering of recent readings",
+       "description": "Buffer readings during outages and flush after reconnect.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 5.0
+       },
+       "skill": "c",
+       "depends_on": [
+        "3.1.2",
+        "3.1.3"
+       ]
+      },
+      {
+       "id": "3.1.5",
+       "name": "OTA firmware update capability",
+       "description": "Secure OTA update with rollback on failure.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "esp32",
+       "depends_on": [
+        "3.1.3"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.2",
+     "name": "Valve controller firmware",
+     "description": "Valve relay control firmware with local safety interlocks.",
+     "children": [
+      {
+       "id": "3.2.1",
+       "name": "Relay driver and valve command handling",
+       "description": "Drive valve relays and handle open/close commands over MQTT.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "esp32",
+       "depends_on": [
+        "3.1.3",
+        "2.4"
+       ]
+      },
+      {
+       "id": "3.2.2",
+       "name": "Local interlocks: max run time, moisture ceiling, fail-closed",
+       "description": "On-device interlock logic independent of cloud decisions.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "c",
+       "depends_on": [
+        "3.2.1"
+       ]
+      },
+      {
+       "id": "3.2.3",
+       "name": "Manual override detection",
+       "description": "Detect manual valve operation and report it.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "c",
+       "depends_on": [
+        "3.2.1"
+       ]
+      },
+      {
+       "id": "3.2.4",
+       "name": "Interlock status and audit event reporting",
+       "description": "Publish interlock state and command results for the audit log.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "mqtt",
+       "depends_on": [
+        "3.2.2",
+        "3.2.3"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.3",
+     "name": "Device provisioning and flashing tooling",
+     "description": "Scripts to create certificates and flash 40 nodes and valve controllers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "mqtt",
+     "depends_on": [
+      "4.1.2"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Cloud Backend",
+   "description": "AWS infrastructure, ingestion, APIs, alert engine and SMS.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "AWS foundation and ingestion",
+     "description": "Infrastructure-as-code, IoT Core and Timestream pipeline.",
+     "children": [
+      {
+       "id": "4.1.1",
+       "name": "Infrastructure-as-code baseline",
+       "description": "IaC templates for staging and production environments.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.3"
+       ]
+      },
+      {
+       "id": "4.1.2",
+       "name": "IoT Core registry, policies and rules",
+       "description": "Device registry, policies and rules routing telemetry to Timestream.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "4.1.1"
+       ]
+      },
+      {
+       "id": "4.1.3",
+       "name": "Timestream schema and retention",
+       "description": "Create database, tables and retention settings for telemetry.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 5.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "4.1.2"
+       ]
+      },
+      {
+       "id": "4.1.4",
+       "name": "Pipeline monitoring and alarms",
+       "description": "Basic CloudWatch monitoring of ingestion and error rates.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "4.1.3"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.2",
+     "name": "Backend APIs",
+     "description": "Authentication, data query and valve command APIs.",
+     "children": [
+      {
+       "id": "4.2.1",
+       "name": "Authentication and role-based access",
+       "description": "Login with viewer and operator roles.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "4.1.1"
+       ]
+      },
+      {
+       "id": "4.2.2",
+       "name": "Live and historical query APIs",
+       "description": "Timestream query APIs meeting latency and 90-day load targets.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "node",
+       "depends_on": [
+        "4.1.3"
+       ]
+      },
+      {
+       "id": "4.2.3",
+       "name": "Valve command API and audit log",
+       "description": "Operator-only valve commands, with every command logged by user and result.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "node",
+       "depends_on": [
+        "4.1.2",
+        "4.2.1",
+        "2.4"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.3",
+     "name": "Alerting and SMS",
+     "description": "Alert rules, evaluation and SMS delivery.",
+     "children": [
+      {
+       "id": "4.3.1",
+       "name": "Alert rule data model and CRUD API",
+       "description": "Per-node and per-zone threshold rules with cooldown settings.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "node",
+       "depends_on": [
+        "4.1.3",
+        "4.2.1"
+       ]
+      },
+      {
+       "id": "4.3.2",
+       "name": "Rule evaluation engine",
+       "description": "Evaluate thresholds, node-offline detection and per-rule cooldown.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "node",
+       "depends_on": [
+        "4.3.1"
+       ]
+      },
+      {
+       "id": "4.3.3",
+       "name": "SMS delivery via SNS and alert history",
+       "description": "Send SMS within 60 s and store alert history.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "4.3.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Web Dashboard",
+   "description": "React/TypeScript dashboard for monitoring, alerts and valve control.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "App shell, login and role-based UI",
+     "description": "React app skeleton, routing, login and role-aware navigation.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "4.2.1"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Node overview and live readings",
+     "description": "Node status overview and live readings view.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.1",
+      "4.2.2"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Historical charts up to 90 days",
+     "description": "Time-range charts for any node with fast loading.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.1",
+      "4.2.2"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Alert rule management and alert history UI",
+     "description": "Create, edit rules and recipients, and view alert history.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "5.1",
+      "4.3.1"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "Valve control UI with confirmation and audit view",
+     "description": "Valve open/close with confirmation, interlock status and audit log view.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "5.1",
+      "4.2.3"
+     ]
+    },
+    {
+     "id": "5.6",
+     "name": "Responsive layout and usability polish",
+     "description": "Tablet and phone layouts and fixes from head grower review.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.2",
+      "5.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing and Quality Assurance",
+   "description": "Bench rig, peer review, integration, performance, safety and soak testing.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Bench test rig and test plan",
+     "description": "Build bench rig and write test plan with interlock test cases.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "2.2",
+      "7.1"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Peer code review and integration testing",
+     "description": "Cross-review firmware and cloud code and test end to end in staging.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.3.3",
+      "5.4",
+      "5.5"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "72-hour soak test on 5 bench nodes",
+     "description": "Run and analyze soak test for 99% message storage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "mqtt",
+     "depends_on": [
+      "3.1.4",
+      "4.1.4",
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Latency and chart performance tests",
+     "description": "Verify live latency under 10 s p95 and 90-day charts under 3 s.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "5.2",
+      "5.3"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "SMS breach tests (50 scripted)",
+     "description": "Run 50 scripted breaches and measure SMS delivery time.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.3.3"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Interlock bench safety tests",
+     "description": "Execute all interlock cases including connectivity cut with valve open.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "c",
+     "depends_on": [
+      "3.2.4",
+      "4.2.3",
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.7",
+     "name": "OTA update verification",
+     "description": "Verify OTA update on at least 3 nodes without physical access.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "3.1.5",
+      "6.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Deployment, Pilot and Acceptance",
+   "description": "Hardware, installation, pilot, UAT and production cutover.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Hardware procurement and enclosure assembly",
+     "description": "Order and assemble 40 nodes, valve controllers and spares.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Provision and flash 40 nodes and controllers",
+     "description": "Generate certificates and flash release firmware on all devices.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "c",
+     "depends_on": [
+      "3.3",
+      "3.1.5",
+      "3.2.4",
+      "7.1"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "Production environment deployment",
+     "description": "Deploy backend and dashboard to production over HTTPS.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.1.4",
+      "6.2"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "On-site installation, calibration and commissioning",
+     "description": "Install, calibrate and commission all nodes and valve controllers on site.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "7.2",
+      "6.6",
+      "6.7",
+      "7.3"
+     ]
+    },
+    {
+     "id": "7.5",
+     "name": "14-day pilot monitoring and defect fixing",
+     "description": "Monitor uptime and data completeness and fix pilot defects.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.4"
+     ]
+    },
+    {
+     "id": "7.6",
+     "name": "UAT support and fixes",
+     "description": "Support head grower UAT scenarios and resolve findings.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "7.5",
+      "5.6",
+      "6.4",
+      "6.5"
+     ]
+    },
+    {
+     "id": "7.7",
+     "name": "Production cutover and go-live",
+     "description": "Final cutover, sponsor acceptance and go-live checks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "8",
+   "name": "Documentation and Handover",
+   "description": "Technical and user documentation, training and handover package.",
+   "children": [
+    {
+     "id": "8.1",
+     "name": "Architecture document",
+     "description": "Document system architecture, data flows and interlock design.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.1.4",
+      "3.2.4"
+     ]
+    },
+    {
+     "id": "8.2",
+     "name": "Installation and wiring guide",
+     "description": "Node and valve controller wiring, mounting and commissioning steps.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "esp32",
+     "depends_on": [
+      "7.4"
+     ]
+    },
+    {
+     "id": "8.3",
+     "name": "Operator manual",
+     "description": "Dashboard, alerts and valve control guide for growers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.5",
+      "5.4"
+     ]
+    },
+    {
+     "id": "8.4",
+     "name": "Admin runbook",
+     "description": "Operations, provisioning, OTA and troubleshooting procedures.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.3"
+     ]
+    },
+    {
+     "id": "8.5",
+     "name": "Training session preparation and delivery",
+     "description": "Prepare slides and deliver the 2-hour training session.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "8.3",
+      "7.6"
+     ]
+    },
+    {
+     "id": "8.6",
+     "name": "Handover package and AWS run-cost estimate",
+     "description": "Credentials, repository access, test report and run-cost document.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.5",
+      "8.4",
+      "8.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Kickoff and project plan",
+   "duration_days": 2.0,
+   "depends_on": [],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Tracking, risk and budget reporting",
+   "duration_days": 5.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-10",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-11",
+   "total_float": 1.0,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Project closure report",
+   "duration_days": 2.0,
+   "depends_on": [
+    "8.6"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.7"
+   ],
+   "early_start": "2027-07-27",
+   "early_finish": "2027-07-28",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-07-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-27",
+   "baseline_finish": "2027-07-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Site survey and Wi-Fi coverage assessment",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-03",
+   "late_finish": "2027-03-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Requirements and hardware selection",
+   "duration_days": 3.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-11",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "AWS architecture and data model design",
+   "duration_days": 3.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-11",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-11",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Interlock rules specification and sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.1"
+   ],
+   "early_start": "2027-03-19",
+   "early_finish": "2027-03-22",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-03-30",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-19",
+   "baseline_finish": "2027-03-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.1",
+   "name": "Board bring-up and sensor drivers",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-11",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-19",
+   "late_finish": "2027-03-26",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-11",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.2",
+   "name": "Sampling scheduler and configurable interval",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1.1"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.4"
+   ],
+   "early_start": "2027-06-07",
+   "early_finish": "2027-06-10",
+   "late_start": "2027-07-14",
+   "late_finish": "2027-07-19",
+   "total_float": 27.0,
+   "baseline_start": "2027-06-07",
+   "baseline_finish": "2027-06-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.3",
+   "name": "Wi-Fi, TLS MQTT and auto-reconnect",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.1.1",
+    "4.1.2"
+   ],
+   "skill": "mqtt",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1"
+   ],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-12",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.4",
+   "name": "Offline buffering of recent readings",
+   "duration_days": 3.5,
+   "depends_on": [
+    "3.1.2",
+    "3.1.3"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-10",
+   "early_finish": "2027-06-15",
+   "late_start": "2027-07-19",
+   "late_finish": "2027-07-22",
+   "total_float": 27.0,
+   "baseline_start": "2027-06-10",
+   "baseline_finish": "2027-06-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.5",
+   "name": "OTA firmware update capability",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.1.3"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-04-26",
+   "early_finish": "2027-05-03",
+   "late_start": "2027-05-04",
+   "late_finish": "2027-05-11",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-26",
+   "baseline_finish": "2027-05-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.1",
+   "name": "Relay driver and valve command handling",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.1.3",
+    "2.4"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-05",
+   "early_finish": "2027-04-09",
+   "late_start": "2027-04-12",
+   "late_finish": "2027-04-16",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-05",
+   "baseline_finish": "2027-04-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.2",
+   "name": "Local interlocks: max run time, moisture ceiling, fail-closed",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.2.1"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-09",
+   "early_finish": "2027-04-19",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-27",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-09",
+   "baseline_finish": "2027-04-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.3",
+   "name": "Manual override detection",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.2.1"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.5"
+   ],
+   "early_start": "2027-05-04",
+   "early_finish": "2027-05-05",
+   "late_start": "2027-05-11",
+   "late_finish": "2027-05-13",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-04",
+   "baseline_finish": "2027-05-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.4",
+   "name": "Interlock status and audit event reporting",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.2.2",
+    "3.2.3"
+   ],
+   "skill": "mqtt",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3"
+   ],
+   "early_start": "2027-05-12",
+   "early_finish": "2027-05-14",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-05-21",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-12",
+   "baseline_finish": "2027-05-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Device provisioning and flashing tooling",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1.2"
+   ],
+   "skill": "mqtt",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2.3"
+   ],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-12",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-19",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.1",
+   "name": "Infrastructure-as-code baseline",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.3"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-17",
+   "early_finish": "2027-03-23",
+   "late_start": "2027-03-17",
+   "late_finish": "2027-03-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-17",
+   "baseline_finish": "2027-03-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.2",
+   "name": "IoT Core registry, policies and rules",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-03-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.3",
+   "name": "Timestream schema and retention",
+   "duration_days": 3.5,
+   "depends_on": [
+    "4.1.2"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-03-31",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-03-31",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-03-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.4",
+   "name": "Pipeline monitoring and alarms",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1.3"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-05-24",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-05-24",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-05-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.1",
+   "name": "Authentication and role-based access",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1.3"
+   ],
+   "early_start": "2027-04-01",
+   "early_finish": "2027-04-05",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-01",
+   "baseline_finish": "2027-04-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.2",
+   "name": "Live and historical query APIs",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1.3"
+   ],
+   "skill": "node",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.3"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-06-01",
+   "late_start": "2027-05-26",
+   "late_finish": "2027-06-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-06-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.3",
+   "name": "Valve command API and audit log",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1.2",
+    "4.2.1",
+    "2.4"
+   ],
+   "skill": "node",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3.1"
+   ],
+   "early_start": "2027-04-09",
+   "early_finish": "2027-04-15",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-04-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-09",
+   "baseline_finish": "2027-04-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.1",
+   "name": "Alert rule data model and CRUD API",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1.3",
+    "4.2.1"
+   ],
+   "skill": "node",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.2",
+   "name": "Rule evaluation engine",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.3.1"
+   ],
+   "skill": "node",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-26",
+   "late_start": "2027-04-20",
+   "late_finish": "2027-04-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.3",
+   "name": "SMS delivery via SNS and alert history",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.3.2"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-12",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "App shell, login and role-based UI",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.2.1"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.3"
+   ],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-20",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Node overview and live readings",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.1",
+    "4.2.2"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-02",
+   "early_finish": "2027-06-08",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-02",
+   "baseline_finish": "2027-06-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Historical charts up to 90 days",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.1",
+    "4.2.2"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-06-08",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-06-08",
+   "late_finish": "2027-06-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-08",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Alert rule management and alert history UI",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.1",
+    "4.3.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.5"
+   ],
+   "early_start": "2027-05-03",
+   "early_finish": "2027-05-07",
+   "late_start": "2027-05-03",
+   "late_finish": "2027-05-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-03",
+   "baseline_finish": "2027-05-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "Valve control UI with confirmation and audit view",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.1",
+    "4.2.3"
+   ],
+   "skill": "typescript",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3.2"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-05-03",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-05-03",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-05-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.6",
+   "name": "Responsive layout and usability polish",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.2",
+    "5.3"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.4"
+   ],
+   "early_start": "2027-06-28",
+   "early_finish": "2027-06-30",
+   "late_start": "2027-06-28",
+   "late_finish": "2027-06-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-28",
+   "baseline_finish": "2027-06-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Bench test rig and test plan",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.2",
+    "7.1"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2.2"
+   ],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-26",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-05-03",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Peer code review and integration testing",
+   "duration_days": 5.5,
+   "depends_on": [
+    "4.3.3",
+    "5.4",
+    "5.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-13",
+   "early_finish": "2027-05-20",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-13",
+   "baseline_finish": "2027-05-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "72-hour soak test on 5 bench nodes",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.1.4",
+    "4.1.4",
+    "6.1"
+   ],
+   "skill": "mqtt",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-16",
+   "early_finish": "2027-06-17",
+   "late_start": "2027-07-23",
+   "late_finish": "2027-07-26",
+   "total_float": 27.0,
+   "baseline_start": "2027-06-16",
+   "baseline_finish": "2027-06-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Latency and chart performance tests",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.2",
+    "5.3"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.5"
+   ],
+   "early_start": "2027-06-23",
+   "early_finish": "2027-06-28",
+   "late_start": "2027-06-23",
+   "late_finish": "2027-06-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-23",
+   "baseline_finish": "2027-06-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "SMS breach tests (50 scripted)",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.3.3"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.6"
+   ],
+   "early_start": "2027-06-30",
+   "early_finish": "2027-07-02",
+   "late_start": "2027-06-30",
+   "late_finish": "2027-07-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-30",
+   "baseline_finish": "2027-07-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Interlock bench safety tests",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.2.4",
+    "4.2.3",
+    "6.1"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-14",
+   "early_finish": "2027-05-20",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-28",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-14",
+   "baseline_finish": "2027-05-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.7",
+   "name": "OTA update verification",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.1.5",
+    "6.1"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-05-27",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-04",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-05-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "Hardware procurement and enclosure assembly",
+   "duration_days": 3.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.4"
+   ],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-30",
+   "late_finish": "2027-04-02",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "Provision and flash 40 nodes and controllers",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.3",
+    "3.1.5",
+    "3.2.4",
+    "7.1"
+   ],
+   "skill": "c",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.6"
+   ],
+   "early_start": "2027-05-21",
+   "early_finish": "2027-05-25",
+   "late_start": "2027-05-28",
+   "late_finish": "2027-06-02",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-21",
+   "baseline_finish": "2027-05-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "Production environment deployment",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1.4",
+    "6.2"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-24",
+   "early_finish": "2027-05-26",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-24",
+   "baseline_finish": "2027-05-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "On-site installation, calibration and commissioning",
+   "duration_days": 6.5,
+   "depends_on": [
+    "7.2",
+    "6.6",
+    "6.7",
+    "7.3"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-28",
+   "early_finish": "2027-06-07",
+   "late_start": "2027-06-04",
+   "late_finish": "2027-06-14",
+   "total_float": 5.5,
+   "baseline_start": "2027-05-28",
+   "baseline_finish": "2027-06-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.5",
+   "name": "14-day pilot monitoring and defect fixing",
+   "duration_days": 6.5,
+   "depends_on": [
+    "7.4"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.3"
+   ],
+   "early_start": "2027-06-15",
+   "early_finish": "2027-06-23",
+   "late_start": "2027-06-15",
+   "late_finish": "2027-06-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-15",
+   "baseline_finish": "2027-06-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.6",
+   "name": "UAT support and fixes",
+   "duration_days": 3.5,
+   "depends_on": [
+    "7.5",
+    "5.6",
+    "6.4",
+    "6.5"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-02",
+   "early_finish": "2027-07-07",
+   "late_start": "2027-07-02",
+   "late_finish": "2027-07-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-02",
+   "baseline_finish": "2027-07-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.7",
+   "name": "Production cutover and go-live",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.6"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1"
+   ],
+   "early_start": "2027-07-23",
+   "early_finish": "2027-07-26",
+   "late_start": "2027-07-23",
+   "late_finish": "2027-07-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-23",
+   "baseline_finish": "2027-07-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1",
+   "name": "Architecture document",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1.4",
+    "3.2.4"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.6"
+   ],
+   "early_start": "2027-07-21",
+   "early_finish": "2027-07-22",
+   "late_start": "2027-07-21",
+   "late_finish": "2027-07-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-21",
+   "baseline_finish": "2027-07-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2",
+   "name": "Installation and wiring guide",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.4"
+   ],
+   "skill": "esp32",
+   "assignee": "Hugo",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-06-18",
+   "early_finish": "2027-06-21",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-07-28",
+   "total_float": 27.0,
+   "baseline_start": "2027-06-18",
+   "baseline_finish": "2027-06-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3",
+   "name": "Operator manual",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.5",
+    "5.4"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.6"
+   ],
+   "early_start": "2027-07-08",
+   "early_finish": "2027-07-09",
+   "late_start": "2027-07-08",
+   "late_finish": "2027-07-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-08",
+   "baseline_finish": "2027-07-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.4",
+   "name": "Admin runbook",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.3"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.5"
+   ],
+   "early_start": "2027-07-15",
+   "early_finish": "2027-07-16",
+   "late_start": "2027-07-15",
+   "late_finish": "2027-07-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-15",
+   "baseline_finish": "2027-07-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.5",
+   "name": "Training session preparation and delivery",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.3",
+    "7.6"
+   ],
+   "skill": "react",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-12",
+   "early_finish": "2027-07-14",
+   "late_start": "2027-07-12",
+   "late_finish": "2027-07-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-12",
+   "baseline_finish": "2027-07-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.6",
+   "name": "Handover package and AWS run-cost estimate",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.5",
+    "8.4",
+    "8.5"
+   ],
+   "skill": "aws",
+   "assignee": "Sara",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-19",
+   "early_finish": "2027-07-20",
+   "late_start": "2027-07-19",
+   "late_finish": "2027-07-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-19",
+   "baseline_finish": "2027-07-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T15:08:22.531594",
+  "start": "2027-03-01",
+  "finish": "2027-07-28",
+  "duration_workdays": 108.0,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "2.2",
+   "2.3",
+   "4.1.1",
+   "4.1.2",
+   "4.1.3",
+   "4.2.1",
+   "4.3.1",
+   "4.2.3",
+   "5.1",
+   "4.3.2",
+   "5.5",
+   "5.4",
+   "4.3.3",
+   "6.2",
+   "4.1.4",
+   "7.3",
+   "4.2.2",
+   "5.2",
+   "5.3",
+   "7.5",
+   "6.4",
+   "5.6",
+   "6.5",
+   "7.6",
+   "8.3",
+   "8.5",
+   "8.4",
+   "8.6",
+   "8.1",
+   "7.7",
+   "1.3"
+  ],
+  "overrun_workdays": 0.0,
+  "status_date": null,
+  "baseline_finish": "2027-07-28",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T15:08:22.519924",
+ "updated_at": "2026-11-19T15:08:22.519986"
+}

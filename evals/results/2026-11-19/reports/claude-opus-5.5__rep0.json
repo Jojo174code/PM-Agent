@@ -1,0 +1,35 @@
+{
+ "executive_summary": "The Campus Events App remains red as of 2027-02-22. Progress moved from 23.1% to 27.6% complete against a planned 33.4%, with SPI at 0.83 (down from 0.86) and a schedule variance of -13.2 person-days. The forecast finish is now 2027-06-09, 4 working days past the 2027-06-03 baseline and 27.17 working days after the 2027-04-30 deadline. The biggest issue is that the current scope cannot land by the deadline. We are asking you this week to approve a descoped MVP and a re-baseline, and to consider a launch-date move or limited soft launch if the re-baselined plan is still more than 5 days late.",
+ "accomplishments": [
+  "2.2.3 Design system and hi-fi mockups completed by Dev on 2027-02-19 (baseline 2027-02-16).",
+  "3.1.2 CI/CD pipeline completed by Ana on 2027-02-18 (baseline 2027-02-11).",
+  "3.2.3 Users, roles and authorization completed by Chloe on 2027-02-15 (baseline 2027-02-11).",
+  "3.3.1 Device token registration and preferences API completed by Chloe on 2027-02-19 (baseline 2027-02-15).",
+  "4.1.4 SSO login flow completed by Ben on 2027-02-16 (baseline 2027-02-11).",
+  "3.2.6 Organizer API (event management, attendee lists, CSV export) started by Ana and is 40% done, forecast to finish 2027-02-23.",
+  "Milestone 'Backend foundation on staging' is done with 16/16 tasks, though late against its 2027-02-12 target."
+ ],
+ "issues": [
+  "Deadline miss: the forecast finish of 2027-06-09 is 27.17 working days after the 2027-04-30 deadline. Without a scope or date decision, the launch commitment cannot be met.",
+  "Overdue backend work on Ana: 3.2.6 Organizer API (baseline finish 2027-02-16, 40% done) and 3.2.5 RSVP API (baseline finish 2027-02-19, 0% done). Ana also owns 3.4.1 Moderation workflow API starting 2027-02-26, so further slippage cascades into Alpha and Feature complete.",
+  "Critical-path slippage: 12 critical tasks are forecast after baseline, including 5.1.1 (2027-03-01 vs 2027-02-24), 5.1.2 (2027-03-11 vs 2027-03-05) and 1.3.1 (2027-06-09 vs 2027-06-03).",
+  "All remaining milestones are late. Alpha forecasts 2027-03-11 vs a 2027-03-05 target. Feature complete forecasts 2027-04-05 vs 2027-03-26. UAT complete and store submission forecasts 2027-04-21 vs 2027-04-16. Production launch and handover forecasts 2027-06-09 vs 2027-04-28.",
+  "Key-person dependencies on the critical path: only Chloe can do react work, and only Dev can do testing and ui-design work. Many tasks have almost no slack, so any absence directly delays the finish.",
+  "No team member has project-management skills for tasks 1.2.2 and 1.3.1. These duties risk consuming developer build hours.",
+  "University SSO configuration remains a high risk (score 16). Late or inconsistent SAML/OIDC setup between mobile and web would block end-to-end login testing and the Alpha milestone."
+ ],
+ "decisions_needed": [
+  "Approve a descoped MVP for 2027-04-30 this week. This defers CSV export, notification preferences and advanced search filters to a post-launch release, and reduces the manual regression matrix to 2 devices per platform.",
+  "Approve a re-baseline of the plan after the scope decision. If the forecast is still more than 5 days late, choose between moving the launch date and a limited-scope soft launch.",
+  "Approve redefining Alpha as the thinnest end-to-end slice: SSO login, event feed, event detail and RSVP. 'My Events' polish and search filters would move to Beta, with a sponsor demo by 2027-03-11.",
+  "Agree to a must-have/nice-to-have cut list by 2027-03-05, with QR check-in, push reminders and the moderation queue as must-haves, and scope locked after that date."
+ ],
+ "next_steps": [
+  "Ana: finish 3.2.6 Organizer API by 2027-02-23, then deliver 3.2.5 RSVP API (2027-02-23 to 2027-02-26) and start 3.4.1 Moderation workflow API on 2027-02-26.",
+  "Ben: build 4.1.2 Shared UI components and theming (2027-02-22 to 2027-02-25), then start 4.2.1 Event feed, search and category filters on 2027-02-26.",
+  "Chloe: deliver 5.1.1 Dashboard setup, SSO login and organizer role (2027-02-22 to 2027-03-01).",
+  "Dev: produce 6.1.1 Test plan and test cases (2027-02-22 to 2027-03-01).",
+  "Ana and Ben: agree the API contract for the Alpha flows this week.",
+  "Project Manager: run the root-cause review of the 0.83 SPI by 2027-02-26 and start daily 15-minute critical-path stand-ups. Take ownership of 1.2.2 and 1.3.1, and re-baseline once the sponsor scope decision is made."
+ ]
+}

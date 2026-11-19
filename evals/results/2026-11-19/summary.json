@@ -1,0 +1,246 @@
+{
+  "claude-opus-5.5": {
+    "plan": {
+      "runs": 10,
+      "success_pct": 100.0,
+      "first_pass_pct": 90.0,
+      "mean_attempts": 2.1,
+      "judge": {
+        "specificity": 5.0,
+        "completeness": 4.0,
+        "realism": 2.5,
+        "measurability": 4.1,
+        "consistency": 3.0,
+        "overall": 3.2
+      },
+      "work_packages": 57.3,
+      "load_ratio": 0.769,
+      "deps_per_wp": 1.527,
+      "skill_match_pct": 98.56,
+      "fits_deadline_pct": 20.0,
+      "mean_overrun_wd": 7.966,
+      "cost_usd": 0.384,
+      "wall_s_median": 179.3,
+      "completion_tokens": 17358.5,
+      "errors": []
+    },
+    "report": {
+      "runs": 3,
+      "success_pct": 100.0,
+      "grounded_first_try_pct": 100.0,
+      "residual_issues": 0.0,
+      "words": 684.0,
+      "judge": {
+        "accuracy": 3.667,
+        "clarity": 4.0,
+        "actionability": 4.667,
+        "concision": 2.667,
+        "overall": 3.667
+      },
+      "cost_usd": 0.058,
+      "wall_s_median": 21.7
+    },
+    "agent": {
+      "runs": 13,
+      "pass_pct": 100.0,
+      "by_scenario": {
+        "complete_yesterday": 100.0,
+        "partial_progress": 100.0,
+        "blocked_with_reason": 100.0,
+        "two_updates": 100.0,
+        "question_workload": 100.0,
+        "lowest_load_reassign": 100.0
+      },
+      "tool_calls": 3.231,
+      "cost_usd": 0.055,
+      "wall_s_median": 11.7,
+      "failures": []
+    }
+  },
+  "claude-sonnet-5.5": {
+    "plan": {
+      "runs": 10,
+      "success_pct": 100.0,
+      "first_pass_pct": 60.0,
+      "mean_attempts": 2.4,
+      "judge": {
+        "specificity": 5.0,
+        "completeness": 4.0,
+        "realism": 2.4,
+        "measurability": 4.1,
+        "consistency": 3.1,
+        "overall": 3.3
+      },
+      "work_packages": 61.5,
+      "load_ratio": 0.827,
+      "deps_per_wp": 1.602,
+      "skill_match_pct": 100.0,
+      "fits_deadline_pct": 10.0,
+      "mean_overrun_wd": 20.233,
+      "cost_usd": 0.279,
+      "wall_s_median": 932.4,
+      "completion_tokens": 25563.9,
+      "errors": []
+    },
+    "report": {
+      "runs": 0,
+      "success_pct": null,
+      "grounded_first_try_pct": null,
+      "residual_issues": null,
+      "words": null,
+      "judge": {
+        "accuracy": null,
+        "clarity": null,
+        "actionability": null,
+        "concision": null,
+        "overall": null
+      },
+      "cost_usd": null,
+      "wall_s_median": null
+    },
+    "agent": {
+      "runs": 3,
+      "pass_pct": 100.0,
+      "by_scenario": {
+        "already_done_trap": 100.0,
+        "relative_date": 100.0,
+        "unsupported_delete": 100.0
+      },
+      "tool_calls": 2.333,
+      "cost_usd": 0.021,
+      "wall_s_median": 7.4,
+      "failures": []
+    }
+  },
+  "claude-haiku-5.5": {
+    "plan": {
+      "runs": 10,
+      "success_pct": 100.0,
+      "first_pass_pct": 90.0,
+      "mean_attempts": 2.1,
+      "judge": {
+        "specificity": 4.9,
+        "completeness": 3.6,
+        "realism": 2.2,
+        "measurability": 4.0,
+        "consistency": 2.8,
+        "overall": 2.8
+      },
+      "work_packages": 51.5,
+      "load_ratio": 0.791,
+      "deps_per_wp": 1.439,
+      "skill_match_pct": 95.07,
+      "fits_deadline_pct": 20.0,
+      "mean_overrun_wd": 23.567,
+      "cost_usd": 0.01,
+      "wall_s_median": 67.05,
+      "completion_tokens": 19089.8,
+      "errors": []
+    },
+    "report": {
+      "runs": 3,
+      "success_pct": 100.0,
+      "grounded_first_try_pct": 100.0,
+      "residual_issues": 0.0,
+      "words": 700.0,
+      "judge": {
+        "accuracy": 3.0,
+        "clarity": 4.0,
+        "actionability": 4.0,
+        "concision": 2.0,
+        "overall": 3.0
+      },
+      "cost_usd": 0.001,
+      "wall_s_median": 8.0
+    },
+    "agent": {
+      "runs": 14,
+      "pass_pct": 100.0,
+      "by_scenario": {
+        "complete_yesterday": 100.0,
+        "question_workload": 100.0,
+        "partial_progress": 100.0,
+        "question_forecast": 100.0,
+        "already_done_trap": 100.0,
+        "relative_date": 100.0,
+        "lowest_load_reassign": 100.0,
+        "unsupported_delete": 100.0
+      },
+      "tool_calls": 2.071,
+      "cost_usd": 0.001,
+      "wall_s_median": 5.05,
+      "failures": []
+    }
+  },
+  "gemini-3.8-flash": {
+    "plan": {
+      "runs": 8,
+      "success_pct": 0.0,
+      "first_pass_pct": null,
+      "mean_attempts": null,
+      "judge": {
+        "specificity": null,
+        "completeness": null,
+        "realism": null,
+        "measurability": null,
+        "consistency": null,
+        "overall": null
+      },
+      "work_packages": null,
+      "load_ratio": null,
+      "deps_per_wp": null,
+      "skill_match_pct": null,
+      "fits_deadline_pct": null,
+      "mean_overrun_wd": null,
+      "cost_usd": null,
+      "wall_s_median": null,
+      "completion_tokens": null,
+      "errors": [
+        "03_data_pipeline: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.\n- Work package 1.1.2 has no estimat",
+        "05_internal_tool: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.\n- Work package 1.1.2 has no estimat",
+        "01_ecommerce: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.\n- Work package 1.2.1 has no estimat",
+        "02_mobile_fitness: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.\n- Work package 1.1.2 has no estimat",
+        "04_ml_classifier: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.",
+        "08_iot_dashboard: WBSResponse: no valid output after 4 attempts: - Work package 1.1.1 has no estimate.\n- Work package 1.1.2 has no estimat",
+        "10_tight_deadline: WBSResponse: no valid output after 4 attempts: - Work package 1.1 has no estimate.",
+        "06_saas_api: WBSResponse: no valid output after 4 attempts: output truncated at max_tokens=16000"
+      ]
+    },
+    "report": {
+      "runs": 0,
+      "success_pct": null,
+      "grounded_first_try_pct": null,
+      "residual_issues": null,
+      "words": null,
+      "judge": {
+        "accuracy": null,
+        "clarity": null,
+        "actionability": null,
+        "concision": null,
+        "overall": null
+      },
+      "cost_usd": null,
+      "wall_s_median": null
+    },
+    "agent": {
+      "runs": 6,
+      "pass_pct": 100.0,
+      "by_scenario": {
+        "question_workload": 100.0,
+        "ambiguous_task": 100.0,
+        "two_updates": 100.0,
+        "already_done_trap": 100.0
+      },
+      "tool_calls": 2.5,
+      "cost_usd": 0.006,
+      "wall_s_median": 8.3,
+      "failures": []
+    }
+  },
+  "_totals": {
+    "cost_usd": 9.45,
+    "judge_cost_usd": 0.64,
+    "runs": 80,
+    "infra_excluded": 116
+  }
+}

@@ -1,0 +1,4379 @@
+{
+ "id": "c856f4a6",
+ "input": {
+  "name": "Invoice API Platform",
+  "description": "Multi-tenant SaaS REST API for generating, sending and tracking invoices: tenant onboarding, API keys and OAuth2, PDF generation, email delivery with bounce handling, payment status webhooks from Stripe, rate limiting, usage-based billing, OpenAPI docs and a developer portal. Go services on Kubernetes (EKS), PostgreSQL, Redis. SOC 2 readiness required.",
+  "budget": 250000.0,
+  "start_date": "2027-01-04",
+  "end_date": "2027-07-02",
+  "team": [
+   {
+    "name": "Ivan",
+    "role": "Tech lead",
+    "skills": [
+     "go",
+     "kubernetes",
+     "postgresql",
+     "aws"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Lena",
+    "role": "Backend developer",
+    "skills": [
+     "go",
+     "postgresql"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Marcus",
+    "role": "Backend developer",
+    "skills": [
+     "go",
+     "redis"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Aisha",
+    "role": "DevOps / security",
+    "skills": [
+     "kubernetes",
+     "aws",
+     "security"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Ben",
+    "role": "Frontend developer",
+    "skills": [
+     "react",
+     "typescript"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Rosa",
+    "role": "QA engineer",
+    "skills": [
+     "testing",
+     "automation"
+    ],
+    "hours_per_week": 40.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver a production-ready, multi-tenant SaaS REST API platform that lets customers generate, send and track invoices programmatically, with SOC 2 readiness, so the sponsor can onboard paying tenants by 2027-07-02.",
+  "objectives": [
+   "Deliver tenant onboarding, API key management and OAuth2 (client credentials) authentication with full tenant data isolation, verified by automated cross-tenant access tests with zero leaks, by 2027-03-05.",
+   "Deliver invoice create/read/update/void APIs, PDF generation (p95 under 3 seconds per invoice) and email delivery with bounce and complaint handling, by 2027-04-16.",
+   "Process Stripe payment status webhooks idempotently, updating invoice status within 10 seconds of receipt at p95, with signature verification and retry handling, by 2027-04-16.",
+   "Implement per-tenant rate limiting (Redis-based) and usage-based billing metering, with metering accuracy within 0.5% against reference test data, by 2027-05-14.",
+   "Publish OpenAPI 3.x documentation and a React developer portal (signup, API key self-service, usage dashboard, interactive docs) by 2027-05-14.",
+   "Reach SOC 2 readiness by 2027-06-11: all in-scope controls documented and evidenced, an external readiness assessment completed, and no open critical or high findings from the penetration test."
+  ],
+  "success_criteria": [
+   "Production launch on EKS completed on or before 2027-07-02 with a signed go-live approval from the sponsor.",
+   "Load test sustains 200 requests per second on invoice APIs for 30 minutes with p95 latency under 400 ms (excluding PDF generation) and error rate under 0.5%.",
+   "At least 85% unit and integration test coverage on core billing, auth and webhook modules, with 100% of P1/P2 regression test cases passing in CI before release.",
+   "Zero open critical or high severity defects and zero open critical or high security findings at go-live.",
+   "Readiness assessment report shows 100% of in-scope SOC 2 Security criteria controls documented with evidence collected.",
+   "Platform availability of at least 99.5% during the 2-week post-launch stabilization period, with a 30-minute RTO verified by a restore drill.",
+   "Developer portal usability check: 3 of 3 pilot developers create a tenant, obtain an API key and send a first invoice in under 30 minutes using only the docs.",
+   "Total spend at or below $250,000 with contingency use approved by the sponsor."
+  ],
+  "stakeholders": [
+   "Executive Sponsor / Client (funds project, approves scope changes and go-live)",
+   "Product Owner (client side; prioritizes backlog and accepts deliverables)",
+   "Ivan - Tech Lead (architecture, technical decisions, code review standards)",
+   "Lena - Backend Developer (invoice, PDF and tenant services, PostgreSQL schema)",
+   "Marcus - Backend Developer (rate limiting, Redis, usage metering, webhooks and email delivery)",
+   "Aisha - DevOps / Security Engineer (EKS, CI/CD, observability, SOC 2 controls)",
+   "Ben - Frontend Developer (developer portal)",
+   "Rosa - QA Engineer (test strategy, automation, UAT support)",
+   "Compliance Officer / SOC 2 Auditor (readiness assessment)",
+   "Pilot customer developers (early API consumers and UAT participants)",
+   "Stripe and email delivery provider (third-party dependencies)"
+  ],
+  "milestones": [
+   {
+    "name": "Kickoff, architecture and infrastructure baseline",
+    "target_date": "2027-01-29",
+    "description": "Architecture and API design approved, EKS dev/staging environments, CI/CD pipeline, PostgreSQL and Redis provisioned, SOC 2 control mapping started."
+   },
+   {
+    "name": "Tenant onboarding and authentication complete",
+    "target_date": "2027-03-05",
+    "description": "Tenant onboarding, API keys, OAuth2 and core invoice CRUD APIs working in staging with tenant isolation tests passing."
+   },
+   {
+    "name": "Invoice delivery and payments complete",
+    "target_date": "2027-04-16",
+    "description": "PDF generation, email delivery with bounce handling and Stripe webhook processing deployed to staging and regression tested."
+   },
+   {
+    "name": "Feature complete: metering, rate limiting and developer portal",
+    "target_date": "2027-05-14",
+    "description": "Rate limiting, usage-based billing, OpenAPI docs and developer portal complete; code freeze for new features."
+   },
+   {
+    "name": "Security, performance and UAT sign-off",
+    "target_date": "2027-06-11",
+    "description": "Penetration test findings remediated, load test passed, SOC 2 readiness assessment complete, UAT signed off by the product owner."
+   },
+   {
+    "name": "Production launch",
+    "target_date": "2027-07-02",
+    "description": "Production deployment on EKS, runbooks handed over, go-live approved, stabilization period begins."
+   }
+  ],
+  "budget_summary": "Total $250,000: Labor (6-person team over 26 weeks, allocated project labor budget) $170,000; Cloud infrastructure (EKS, RDS PostgreSQL, ElastiCache Redis, S3, dev/staging/prod environments for 6 months) $22,000; SOC 2 readiness (compliance automation tooling, external readiness assessment, third-party penetration test) $28,000; Tools and services (CI/CD, monitoring and logging, transactional email provider, error tracking, licenses) $8,000; Management contingency reserve (about 9%) $22,000.",
+  "assumptions": [
+   "All six team members are available at 40 h/week for the full 130 working days, with leave planned around the sponsor's calendar and public holidays already reflected in the 130-day count.",
+   "The client provides a Stripe account (test and live), a verified sending domain with SPF/DKIM/DMARC access, and AWS account access by 2027-01-08.",
+   "The product owner is available for backlog decisions within 2 business days and for a review at the end of each 2-week sprint.",
+   "A third-party transactional email service (such as SES or SendGrid) will be used for delivery and bounce notifications rather than building a mail server.",
+   "PDF invoices use a single configurable template per tenant; custom per-tenant layout design is limited to logo, colors and footer text.",
+   "Usage-based billing means metering and invoicing the platform's own tenants for API usage, using plans defined by the client before 2027-02-12.",
+   "SOC 2 readiness covers the Security trust services criteria only, and the formal Type I or Type II audit will occur after this project.",
+   "The pilot period uses a small number of tenants, and expected initial load is under 100 requests per second sustained."
+  ],
+  "constraints": [
+   "Fixed end date of 2027-07-02 and fixed budget of $250,000; scope changes must be traded off against existing scope or funded from contingency with sponsor approval.",
+   "Technology stack is fixed: Go services, Kubernetes on AWS EKS, PostgreSQL and Redis; frontend limited to React and TypeScript.",
+   "Only one dedicated DevOps/security engineer (Aisha), so infrastructure, CI/CD and SOC 2 evidence work compete for the same capacity and must be sequenced.",
+   "Only one QA engineer (Rosa), so features must be delivered to QA continuously rather than in a late batch, and all code requires peer review before merge.",
+   "Stripe webhook and email provider behavior and rate limits are outside team control and must be handled by retries and idempotency.",
+   "Customer invoice and payment-related data must be encrypted in transit and at rest, with audit logging for access, to meet SOC 2 expectations.",
+   "Production changes after code freeze (2027-05-14) are limited to defect fixes and compliance remediation."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Tenant onboarding API and admin flow, including tenant creation, configuration and per-tenant data isolation in PostgreSQL",
+   "API key issuance, rotation and revocation, plus OAuth2 client credentials authentication and scoped permissions",
+   "Invoice REST API: create, read, update, list, filter, finalize and void invoices with line items, taxes and currency fields",
+   "PDF invoice generation with a per-tenant template (logo, colors, footer) and storage in S3",
+   "Email delivery of invoices with bounce and complaint handling, delivery status tracking and retry logic",
+   "Stripe payment status webhook ingestion with signature verification, idempotent processing and invoice status updates",
+   "Redis-backed per-tenant and per-key rate limiting with configurable plans and standard 429 responses",
+   "Usage-based billing: metering of API calls, monthly usage aggregation and generation of usage invoices for tenants",
+   "OpenAPI 3.x specification and generated reference documentation, plus getting-started guides",
+   "React developer portal: signup, API key management, usage dashboard and interactive API explorer",
+   "Go microservices deployed on EKS with Helm or equivalent manifests, CI/CD pipelines, autoscaling and infrastructure as code",
+   "Observability: structured logging, metrics, dashboards and alerting, plus backup and restore procedures",
+   "SOC 2 readiness work: control mapping, policies and procedures, access controls, audit logging, evidence collection, external readiness assessment and penetration test remediation",
+   "Automated unit, integration, end-to-end and load testing, UAT support, and runbooks with knowledge transfer"
+  ],
+  "out_of_scope": [
+   "Formal SOC 2 Type I or Type II audit and attestation report (only readiness is included)",
+   "Mobile applications or a full customer-facing invoicing web application beyond the developer portal",
+   "Payment processing gateways other than Stripe, and direct handling of card data (Stripe handles PCI scope)",
+   "Tax calculation engine or tax compliance filing (tax amounts are supplied or configured by the client)",
+   "Accounting system integrations such as QuickBooks, Xero or SAP, and general ledger export",
+   "Multi-region or active-active deployment and disaster recovery beyond backup and restore in a single AWS region",
+   "Custom per-tenant PDF layout design, multi-language invoice templates and localization of the portal",
+   "SDK or client library development in languages other than examples in documentation",
+   "Data migration from any existing invoicing system",
+   "Ongoing 24x7 production support and operations after the 2-week stabilization period",
+   "Customer-facing payment collection pages, dunning workflows and subscription management beyond usage-based billing of tenants",
+   "Enterprise SSO (SAML/SCIM) for the developer portal"
+  ],
+  "deliverables": [
+   "Source code for all Go services, the React developer portal and shared libraries in the client's repository",
+   "Deployed and running production, staging and dev environments on EKS with infrastructure as code and CI/CD pipelines",
+   "PostgreSQL schema with migration scripts and Redis configuration",
+   "OpenAPI 3.x specification, published API reference and getting-started guides",
+   "Developer portal deployed to production",
+   "Automated test suites (unit, integration, end-to-end, load) with test reports and coverage metrics",
+   "SOC 2 readiness package: control matrix, policies, evidence repository and external readiness assessment report",
+   "Penetration test report with remediation log",
+   "Operations runbooks, architecture documentation, monitoring dashboards and alert definitions",
+   "Knowledge transfer sessions and a project closure report with lessons learned"
+  ],
+  "acceptance_criteria": [
+   "All in-scope API endpoints match the OpenAPI specification, verified by contract tests passing in CI, and the full end-to-end suite passes in staging with 100% of P1/P2 test cases green.",
+   "Cross-tenant isolation tests confirm that no tenant can read or modify another tenant's data via API key or OAuth2 token, with zero failures.",
+   "Invoice PDFs generate in under 3 seconds at p95, and sample invoices render correctly with all required fields in UAT review.",
+   "Simulated hard bounces and complaints update the invoice delivery status within 60 seconds, and Stripe test-mode payment events update invoice status within 10 seconds at p95, with duplicate events causing no duplicate updates.",
+   "Rate limiting returns HTTP 429 with a Retry-After header when plan limits are exceeded, and usage metering totals are within 0.5% of reference data in a reconciliation test.",
+   "Load test of 200 requests per second for 30 minutes meets p95 latency under 400 ms and error rate under 0.5%.",
+   "Penetration test reports no open critical or high findings, and the readiness assessment confirms all in-scope Security criteria controls have documented evidence.",
+   "Three pilot developers complete signup, key creation and first invoice send in under 30 minutes using only the portal and docs.",
+   "Backup restore drill completes within 30 minutes, and runbooks are walked through with the client's operations staff.",
+   "The product owner signs the UAT report and the sponsor signs the go-live approval on or before 2027-07-02."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, sprint management, budget control and closure.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Initiation and Planning",
+     "description": "Kickoff and baseline plans.",
+     "children": [
+      {
+       "id": "1.1.1",
+       "name": "Kickoff, project plan and risk register",
+       "description": "Run kickoff, baseline schedule, budget and risks.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": []
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Sprint Management",
+     "description": "Sprint ceremonies and stakeholder reporting.",
+     "children": [
+      {
+       "id": "1.2.1",
+       "name": "Sprint management and reporting, Jan-Mar",
+       "description": "Planning, reviews, retros and status reports.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 9.0,
+        "pessimistic": 11.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "1.1.1"
+       ]
+      },
+      {
+       "id": "1.2.2",
+       "name": "Sprint management and reporting, Mar-May",
+       "description": "Planning, reviews, retros and status reports.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 9.0,
+        "pessimistic": 11.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "1.2.1"
+       ]
+      },
+      {
+       "id": "1.2.3",
+       "name": "Sprint management and reporting, May-Jul",
+       "description": "Planning, reviews, retros and go-live coordination.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 9.0,
+        "pessimistic": 11.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "1.2.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "1.3",
+     "name": "Control and Closure",
+     "description": "Budget, change control and closure.",
+     "children": [
+      {
+       "id": "1.3.1",
+       "name": "Budget tracking and change control",
+       "description": "Track spend, contingency and scope change requests.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "1.1.1"
+       ]
+      },
+      {
+       "id": "1.3.2",
+       "name": "Project closure report and lessons learned",
+       "description": "Closure report, lessons learned, sponsor handover.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "8.3.4"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Design and Infrastructure",
+   "description": "Architecture, design and EKS platform baseline.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Architecture and Design",
+     "description": "Architecture, data, API and security design.",
+     "children": [
+      {
+       "id": "2.1.1",
+       "name": "Architecture and service decomposition ADRs",
+       "description": "Define services, boundaries and key decisions.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": []
+      },
+      {
+       "id": "2.1.2",
+       "name": "Multi-tenant PostgreSQL schema design",
+       "description": "Tenant isolation model and core schema design.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "2.1.1"
+       ]
+      },
+      {
+       "id": "2.1.3",
+       "name": "API design and OpenAPI draft",
+       "description": "Resource model, endpoints and first OpenAPI draft.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "2.1.1"
+       ]
+      },
+      {
+       "id": "2.1.4",
+       "name": "Threat model and security architecture",
+       "description": "Threat model, data protection and audit logging design.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "2.1.1"
+       ]
+      },
+      {
+       "id": "2.1.5",
+       "name": "Test strategy and plan",
+       "description": "Test levels, tooling, environments and coverage targets.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "2.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "2.2",
+     "name": "Cloud Infrastructure and CI/CD",
+     "description": "EKS, data stores, pipelines and observability.",
+     "children": [
+      {
+       "id": "2.2.1",
+       "name": "IaC for AWS network and EKS dev/staging",
+       "description": "Terraform for VPC, EKS clusters and S3.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "aws",
+       "depends_on": []
+      },
+      {
+       "id": "2.2.2",
+       "name": "Provision RDS PostgreSQL and ElastiCache Redis",
+       "description": "Managed data stores with encryption and backups.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.1"
+       ]
+      },
+      {
+       "id": "2.2.3",
+       "name": "CI/CD pipeline build, test, scan, deploy",
+       "description": "Pipelines for Go services and portal.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "2.2.1"
+       ]
+      },
+      {
+       "id": "2.2.4",
+       "name": "Helm charts, autoscaling and service templates",
+       "description": "Reusable charts, HPA and deployment standards.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "2.2.3"
+       ]
+      },
+      {
+       "id": "2.2.5",
+       "name": "Observability: logs, metrics, dashboards, alerts",
+       "description": "Structured logging, metrics stack and alerting.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "2.2.4"
+       ]
+      },
+      {
+       "id": "2.2.6",
+       "name": "Go service skeleton and shared libraries",
+       "description": "Common config, logging, middleware and DB helpers.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "2.1.1"
+       ]
+      },
+      {
+       "id": "2.2.7",
+       "name": "Secrets management and encryption at rest",
+       "description": "KMS, secrets handling and encrypted storage.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.1"
+       ]
+      },
+      {
+       "id": "2.2.8",
+       "name": "Production environment provisioning",
+       "description": "Production EKS, data stores and networking.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.5",
+        "2.2.7"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Core Backend Services",
+   "description": "Tenants, authentication and invoice APIs.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Tenant Onboarding",
+     "description": "Tenant lifecycle and data isolation.",
+     "children": [
+      {
+       "id": "3.1.1",
+       "name": "Schema migrations and tenant isolation (RLS)",
+       "description": "Migrations and row-level security for tenant data.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 11.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "2.1.2",
+        "2.2.2"
+       ]
+      },
+      {
+       "id": "3.1.2",
+       "name": "Tenant onboarding API and configuration",
+       "description": "Create and configure tenants via API.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.1.1",
+        "2.2.6"
+       ]
+      },
+      {
+       "id": "3.1.3",
+       "name": "Tenant admin flow",
+       "description": "Admin operations for suspending and managing tenants.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.1.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.2",
+     "name": "Authentication and Authorization",
+     "description": "API keys, OAuth2 and permissions.",
+     "children": [
+      {
+       "id": "3.2.1",
+       "name": "API key issuance, rotation and revocation",
+       "description": "Hashed keys with lifecycle management.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.1.2"
+       ]
+      },
+      {
+       "id": "3.2.2",
+       "name": "OAuth2 client credentials token service",
+       "description": "Token issuance, validation and expiry handling.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.2.1"
+       ]
+      },
+      {
+       "id": "3.2.3",
+       "name": "Scoped permissions and authorization middleware",
+       "description": "Scope enforcement and tenant context on requests.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.2.2"
+       ]
+      },
+      {
+       "id": "3.2.4",
+       "name": "Audit logging service",
+       "description": "Immutable audit trail for access and changes.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "2.2.6",
+        "3.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.3",
+     "name": "Invoice API",
+     "description": "Invoice lifecycle REST endpoints.",
+     "children": [
+      {
+       "id": "3.3.1",
+       "name": "Invoice data model and migrations",
+       "description": "Invoices, line items, taxes and currency tables.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "3.1.1"
+       ]
+      },
+      {
+       "id": "3.3.2",
+       "name": "Invoice create, read and update endpoints",
+       "description": "Core invoice CRUD with validation.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.1",
+        "3.2.3"
+       ]
+      },
+      {
+       "id": "3.3.3",
+       "name": "Invoice list, filter and pagination",
+       "description": "Filtered, cursor-paginated list endpoint.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.2"
+       ]
+      },
+      {
+       "id": "3.3.4",
+       "name": "Finalize and void lifecycle state machine",
+       "description": "Status transitions with guard rules.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.2"
+       ]
+      },
+      {
+       "id": "3.3.5",
+       "name": "Line item, tax and currency validation",
+       "description": "Totals calculation and field validation.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.1"
+       ]
+      },
+      {
+       "id": "3.3.6",
+       "name": "Idempotency keys and standard error format",
+       "description": "Idempotent POSTs and consistent error responses.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Invoice Delivery and Payments",
+   "description": "PDF, email delivery and Stripe webhooks.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "PDF Generation",
+     "description": "Invoice PDF rendering and storage.",
+     "children": [
+      {
+       "id": "4.1.1",
+       "name": "PDF rendering engine and base template",
+       "description": "Render invoices to PDF from template.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.2"
+       ]
+      },
+      {
+       "id": "4.1.2",
+       "name": "Per-tenant branding and S3 storage",
+       "description": "Logo, colors, footer and encrypted S3 storage.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.1.1"
+       ]
+      },
+      {
+       "id": "4.1.3",
+       "name": "Async PDF worker and performance tuning",
+       "description": "Queue-based generation meeting p95 under 3 seconds.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.1.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.2",
+     "name": "Email Delivery",
+     "description": "Sending, bounces and delivery tracking.",
+     "children": [
+      {
+       "id": "4.2.1",
+       "name": "Email provider integration and send queue",
+       "description": "Send invoices through provider with queueing.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.4",
+        "4.2.4"
+       ]
+      },
+      {
+       "id": "4.2.2",
+       "name": "Bounce and complaint notification handler",
+       "description": "Ingest and verify provider bounce and complaint events.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.2.1"
+       ]
+      },
+      {
+       "id": "4.2.3",
+       "name": "Delivery status tracking and retry logic",
+       "description": "Track delivery states with backoff retries.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.2.2"
+       ]
+      },
+      {
+       "id": "4.2.4",
+       "name": "Sending domain setup: SPF, DKIM, DMARC",
+       "description": "Verify client domain with email provider.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.3",
+     "name": "Stripe Payment Webhooks",
+     "description": "Payment status ingestion.",
+     "children": [
+      {
+       "id": "4.3.1",
+       "name": "Webhook endpoint with signature verification",
+       "description": "Receive and verify Stripe events.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 6.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.3.4",
+        "3.3.4"
+       ]
+      },
+      {
+       "id": "4.3.2",
+       "name": "Idempotent event processing and status updates",
+       "description": "Dedupe events and update invoice payment status.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.3.1",
+        "3.3.6"
+       ]
+      },
+      {
+       "id": "4.3.3",
+       "name": "Retry, dead-letter queue and reconciliation",
+       "description": "Handle failures and reconcile missed events.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "4.3.2"
+       ]
+      },
+      {
+       "id": "4.3.4",
+       "name": "Stripe test-mode account and event setup",
+       "description": "Configure Stripe test account and webhook endpoints.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "2.2.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Rate Limiting and Usage Billing",
+   "description": "Redis rate limits and usage-based billing.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Rate Limiting",
+     "description": "Per-tenant and per-key throttling.",
+     "children": [
+      {
+       "id": "5.1.1",
+       "name": "Redis token bucket rate limiter",
+       "description": "Atomic distributed limiter using Redis scripts.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "2.2.2",
+        "3.2.3"
+       ]
+      },
+      {
+       "id": "5.1.2",
+       "name": "Plan configuration and per-key limits",
+       "description": "Configurable plan limits per tenant and key.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "5.1.1"
+       ]
+      },
+      {
+       "id": "5.1.3",
+       "name": "HTTP 429 responses and Retry-After headers",
+       "description": "Standard throttling responses and limit headers.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "5.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "5.2",
+     "name": "Usage Metering and Billing",
+     "description": "Metering, aggregation and usage invoices.",
+     "children": [
+      {
+       "id": "5.2.1",
+       "name": "API usage event capture pipeline",
+       "description": "Capture per-call usage events reliably.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "5.1.1"
+       ]
+      },
+      {
+       "id": "5.2.2",
+       "name": "Monthly usage aggregation jobs",
+       "description": "Aggregate usage per tenant and billing period.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "5.2.1",
+        "5.2.3"
+       ]
+      },
+      {
+       "id": "5.2.3",
+       "name": "Pricing plan and usage rate model",
+       "description": "Plan, tier and price schema from client plans.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "2.1.2"
+       ]
+      },
+      {
+       "id": "5.2.4",
+       "name": "Usage invoice generation for tenants",
+       "description": "Generate usage invoices from aggregated data.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "5.2.2",
+        "3.3.2"
+       ]
+      },
+      {
+       "id": "5.2.5",
+       "name": "Metering reconciliation tooling",
+       "description": "Verify metering within 0.5% of reference data.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "5.2.4"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "API Documentation and Developer Portal",
+   "description": "OpenAPI docs, guides and React portal.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "API Documentation",
+     "description": "Specification, reference and guides.",
+     "children": [
+      {
+       "id": "6.1.1",
+       "name": "Finalize OpenAPI 3.x specification",
+       "description": "Complete and validate spec against implementation.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "2.1.3",
+        "3.3.3"
+       ]
+      },
+      {
+       "id": "6.1.2",
+       "name": "Publish generated API reference",
+       "description": "Generate and host reference documentation.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "typescript",
+       "depends_on": [
+        "6.1.1"
+       ]
+      },
+      {
+       "id": "6.1.3",
+       "name": "Getting-started guides and code examples",
+       "description": "Quickstart guides with examples in documentation.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "6.1.1",
+        "3.2.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "6.2",
+     "name": "Developer Portal",
+     "description": "React portal for developers.",
+     "children": [
+      {
+       "id": "6.2.1",
+       "name": "Portal scaffold, design system and auth",
+       "description": "React app shell, components and login.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "2.2.3"
+       ]
+      },
+      {
+       "id": "6.2.2",
+       "name": "Signup and tenant onboarding UI",
+       "description": "Developer signup and tenant creation screens.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "6.2.1",
+        "6.2.6"
+       ]
+      },
+      {
+       "id": "6.2.3",
+       "name": "API key management UI",
+       "description": "Create, rotate and revoke keys self-service.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "6.2.2"
+       ]
+      },
+      {
+       "id": "6.2.4",
+       "name": "Usage dashboard",
+       "description": "Charts of usage, limits and billing totals.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "6.2.3",
+        "5.2.2"
+       ]
+      },
+      {
+       "id": "6.2.5",
+       "name": "Interactive API explorer",
+       "description": "Try-it console driven by OpenAPI spec.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "typescript",
+       "depends_on": [
+        "6.1.1",
+        "6.2.1"
+       ]
+      },
+      {
+       "id": "6.2.6",
+       "name": "Portal backend endpoints",
+       "description": "Backend-for-frontend APIs for signup, keys and usage.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.1.3",
+        "3.2.1"
+       ]
+      },
+      {
+       "id": "6.2.7",
+       "name": "Portal accessibility and cross-browser polish",
+       "description": "Fix accessibility and browser issues.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "6.2.4",
+        "6.2.5"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Security and SOC 2 Readiness",
+   "description": "Controls, evidence, hardening and penetration testing.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "SOC 2 Program",
+     "description": "Security criteria controls and evidence.",
+     "children": [
+      {
+       "id": "7.1.1",
+       "name": "Security criteria control mapping",
+       "description": "Map in-scope controls to systems and owners.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "2.1.4"
+       ]
+      },
+      {
+       "id": "7.1.2",
+       "name": "Policies and procedures",
+       "description": "Write security, access, change and incident policies.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "7.1.1"
+       ]
+      },
+      {
+       "id": "7.1.3",
+       "name": "Compliance tooling and evidence collection",
+       "description": "Set up automation and evidence repository.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "7.1.1",
+        "2.2.5"
+       ]
+      },
+      {
+       "id": "7.1.4",
+       "name": "IAM, MFA and least-privilege access controls",
+       "description": "Role-based AWS and cluster access with MFA.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.1"
+       ]
+      },
+      {
+       "id": "7.1.5",
+       "name": "Risk assessment, vendor review, incident response plan",
+       "description": "Risk register, vendor assessment and IR plan.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "7.1.1"
+       ]
+      },
+      {
+       "id": "7.1.6",
+       "name": "External readiness assessment support",
+       "description": "Support assessor and close evidence gaps.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "7.1.2",
+        "7.1.3",
+        "7.1.4",
+        "7.1.5"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "7.2",
+     "name": "Technical Security and Resilience",
+     "description": "Hardening, pen test and backup.",
+     "children": [
+      {
+       "id": "7.2.1",
+       "name": "Network policies, WAF and TLS hardening",
+       "description": "Cluster network policies, WAF rules and TLS.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "2.2.4"
+       ]
+      },
+      {
+       "id": "7.2.2",
+       "name": "SAST, dependency and container scanning in CI",
+       "description": "Automated security scans gating pipelines.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "2.2.3"
+       ]
+      },
+      {
+       "id": "7.2.3",
+       "name": "Penetration test coordination",
+       "description": "Scope, schedule and support third-party pen test.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "security",
+       "depends_on": [
+        "6.2.7",
+        "5.2.5",
+        "4.3.3",
+        "4.2.3",
+        "5.1.3"
+       ]
+      },
+      {
+       "id": "7.2.4",
+       "name": "Pen test finding remediation",
+       "description": "Fix critical and high findings and retest.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 12.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "7.2.3"
+       ]
+      },
+      {
+       "id": "7.2.5",
+       "name": "Backup, restore procedure and 30-minute restore drill",
+       "description": "Backups plus verified restore within RTO.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.2",
+        "2.2.5"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "8",
+   "name": "Testing and Deployment",
+   "description": "Quality assurance, UAT, release and handover.",
+   "children": [
+    {
+     "id": "8.1",
+     "name": "Test Automation and Quality",
+     "description": "Automated suites, performance and defects.",
+     "children": [
+      {
+       "id": "8.1.1",
+       "name": "Test framework and CI integration",
+       "description": "Set up test harness, data fixtures and reports.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "2.1.5",
+        "2.2.3"
+       ]
+      },
+      {
+       "id": "8.1.2",
+       "name": "Auth and tenant service integration tests",
+       "description": "Integration tests for onboarding, keys and OAuth2.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "8.1.1",
+        "3.2.3"
+       ]
+      },
+      {
+       "id": "8.1.3",
+       "name": "Cross-tenant isolation test suite",
+       "description": "Automated tests proving zero cross-tenant access.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "8.1.1",
+        "3.3.2",
+        "3.2.3"
+       ]
+      },
+      {
+       "id": "8.1.4",
+       "name": "Invoice, PDF and email integration tests",
+       "description": "Integration tests including bounce simulations.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "8.1.1",
+        "4.2.3",
+        "4.1.3"
+       ]
+      },
+      {
+       "id": "8.1.5",
+       "name": "Stripe webhook and idempotency tests",
+       "description": "Signature, duplicate and retry scenario tests.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "8.1.1",
+        "4.3.2"
+       ]
+      },
+      {
+       "id": "8.1.6",
+       "name": "Rate limiting and metering tests",
+       "description": "Verify 429 behavior and metering accuracy.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "8.1.1",
+        "5.1.2",
+        "5.2.5"
+       ]
+      },
+      {
+       "id": "8.1.7",
+       "name": "End-to-end regression suite for API flows",
+       "description": "P1/P2 end-to-end cases run in staging.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 12.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "8.1.4",
+        "8.1.5"
+       ]
+      },
+      {
+       "id": "8.1.8",
+       "name": "Portal end-to-end tests",
+       "description": "Browser automation of signup, keys and dashboard.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "6.2.7",
+        "8.1.1"
+       ]
+      },
+      {
+       "id": "8.1.9",
+       "name": "OpenAPI contract tests in CI",
+       "description": "Verify endpoints match the specification.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "automation",
+       "depends_on": [
+        "6.1.1",
+        "8.1.1"
+       ]
+      },
+      {
+       "id": "8.1.10",
+       "name": "Load test scripts and execution",
+       "description": "200 rps for 30 minutes with p95 under 400 ms.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "8.1.7",
+        "5.1.3"
+       ]
+      },
+      {
+       "id": "8.1.11",
+       "name": "Performance tuning from load results",
+       "description": "Optimize queries, pools and caching bottlenecks.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 12.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "8.1.10"
+       ]
+      },
+      {
+       "id": "8.1.12",
+       "name": "Unit tests to reach 85% core coverage",
+       "description": "Unit tests for billing, auth and webhook modules.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 13.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "3.3.6",
+        "4.3.2"
+       ]
+      },
+      {
+       "id": "8.1.13",
+       "name": "Defect fixing and regression cycle, mid-project",
+       "description": "Triage and fix defects found in testing.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 12.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "8.1.4",
+        "8.1.5"
+       ]
+      },
+      {
+       "id": "8.1.14",
+       "name": "Defect fixing and regression cycle, pre-release",
+       "description": "Fix remaining defects before release candidate.",
+       "children": [],
+       "estimate": {
+        "optimistic": 8.0,
+        "likely": 10.0,
+        "pessimistic": 12.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "8.1.7",
+        "8.1.8"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "8.2",
+     "name": "User Acceptance",
+     "description": "UAT and pilot usability check.",
+     "children": [
+      {
+       "id": "8.2.1",
+       "name": "UAT planning and pilot developer usability test",
+       "description": "Plan UAT and run 3-developer 30-minute onboarding test.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "8.1.8",
+        "6.1.3"
+       ]
+      },
+      {
+       "id": "8.2.2",
+       "name": "UAT execution support and fixes",
+       "description": "Support product owner UAT and resolve issues.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "8.2.1",
+        "7.2.4"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "8.3",
+     "name": "Release and Handover",
+     "description": "Production launch, runbooks and knowledge transfer.",
+     "children": [
+      {
+       "id": "8.3.5",
+       "name": "Release candidate staging deploy and smoke tests",
+       "description": "Deploy release candidate and verify smoke tests.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "8.1.14",
+        "8.1.11",
+        "7.2.4",
+        "8.2.2"
+       ]
+      },
+      {
+       "id": "8.3.1",
+       "name": "Production deployment and go-live checklist",
+       "description": "Deploy to production EKS with rollback plan.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "8.3.5",
+        "2.2.8",
+        "7.2.5"
+       ]
+      },
+      {
+       "id": "8.3.2",
+       "name": "Operations runbooks and architecture documentation",
+       "description": "Runbooks, architecture docs and alert definitions.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "aws",
+       "depends_on": [
+        "2.2.5",
+        "7.2.5"
+       ]
+      },
+      {
+       "id": "8.3.3",
+       "name": "Knowledge transfer sessions",
+       "description": "Walk client operations staff through runbooks.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "go",
+       "depends_on": [
+        "8.3.2"
+       ]
+      },
+      {
+       "id": "8.3.4",
+       "name": "Go-live support and stabilization monitoring",
+       "description": "Two-week monitoring and hotfix support post launch.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "kubernetes",
+       "depends_on": [
+        "8.3.1",
+        "8.3.3"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1.1",
+   "name": "Kickoff, project plan and risk register",
+   "duration_days": 5.5,
+   "depends_on": [],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-04",
+   "early_finish": "2027-01-11",
+   "late_start": "2027-01-07",
+   "late_finish": "2027-01-14",
+   "total_float": 3.0,
+   "baseline_start": "2027-01-04",
+   "baseline_finish": "2027-01-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2.1",
+   "name": "Sprint management and reporting, Jan-Mar",
+   "duration_days": 9.5,
+   "depends_on": [
+    "1.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.2"
+   ],
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-02-22",
+   "late_finish": "2027-03-05",
+   "total_float": 2.5,
+   "baseline_start": "2027-02-17",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2.2",
+   "name": "Sprint management and reporting, Mar-May",
+   "duration_days": 9.5,
+   "depends_on": [
+    "1.2.1"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2.2"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-29",
+   "late_start": "2027-03-19",
+   "late_finish": "2027-04-01",
+   "total_float": 3.5,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2.3",
+   "name": "Sprint management and reporting, May-Jul",
+   "duration_days": 9.5,
+   "depends_on": [
+    "1.2.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2.5"
+   ],
+   "early_start": "2027-06-21",
+   "early_finish": "2027-07-02",
+   "late_start": "2027-07-09",
+   "late_finish": "2027-07-22",
+   "total_float": 14.0,
+   "baseline_start": "2027-06-21",
+   "baseline_finish": "2027-07-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3.1",
+   "name": "Budget tracking and change control",
+   "duration_days": 8.0,
+   "depends_on": [
+    "1.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.1"
+   ],
+   "early_start": "2027-02-05",
+   "early_finish": "2027-02-17",
+   "late_start": "2027-02-10",
+   "late_finish": "2027-02-19",
+   "total_float": 2.5,
+   "baseline_start": "2027-02-05",
+   "baseline_finish": "2027-02-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3.2",
+   "name": "Project closure report and lessons learned",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.3.4"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.13"
+   ],
+   "early_start": "2027-09-13",
+   "early_finish": "2027-09-16",
+   "late_start": "2027-09-13",
+   "late_finish": "2027-09-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-09-13",
+   "baseline_finish": "2027-09-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.1",
+   "name": "Architecture and service decomposition ADRs",
+   "duration_days": 8.0,
+   "depends_on": [],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-04",
+   "early_finish": "2027-01-13",
+   "late_start": "2027-01-04",
+   "late_finish": "2027-01-14",
+   "total_float": 0.5,
+   "baseline_start": "2027-01-04",
+   "baseline_finish": "2027-01-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.2",
+   "name": "Multi-tenant PostgreSQL schema design",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-21",
+   "late_start": "2027-01-18",
+   "late_finish": "2027-01-25",
+   "total_float": 2.5,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.3",
+   "name": "API design and OpenAPI draft",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3.4"
+   ],
+   "early_start": "2027-01-27",
+   "early_finish": "2027-02-04",
+   "late_start": "2027-01-28",
+   "late_finish": "2027-02-05",
+   "total_float": 0.5,
+   "baseline_start": "2027-01-27",
+   "baseline_finish": "2027-02-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.4",
+   "name": "Threat model and security architecture",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2.5"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-22",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-23",
+   "total_float": 24.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.5",
+   "name": "Test strategy and plan",
+   "duration_days": 4.0,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "testing",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-19",
+   "late_start": "2027-04-16",
+   "late_finish": "2027-04-22",
+   "total_float": 66.5,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.1",
+   "name": "IaC for AWS network and EKS dev/staging",
+   "duration_days": 10.5,
+   "depends_on": [],
+   "skill": "aws",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-04",
+   "early_finish": "2027-01-18",
+   "late_start": "2027-01-04",
+   "late_finish": "2027-01-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-04",
+   "baseline_finish": "2027-01-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.2",
+   "name": "Provision RDS PostgreSQL and ElastiCache Redis",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "aws",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.1.1"
+   ],
+   "early_start": "2027-01-18",
+   "early_finish": "2027-01-25",
+   "late_start": "2027-01-18",
+   "late_finish": "2027-01-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-18",
+   "baseline_finish": "2027-01-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.3",
+   "name": "CI/CD pipeline build, test, scan, deploy",
+   "duration_days": 10.5,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-18",
+   "early_finish": "2027-02-01",
+   "late_start": "2027-01-22",
+   "late_finish": "2027-02-05",
+   "total_float": 3.5,
+   "baseline_start": "2027-01-18",
+   "baseline_finish": "2027-02-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.4",
+   "name": "Helm charts, autoscaling and service templates",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.3"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-02",
+   "early_finish": "2027-02-11",
+   "late_start": "2027-02-05",
+   "late_finish": "2027-02-17",
+   "total_float": 3.5,
+   "baseline_start": "2027-02-02",
+   "baseline_finish": "2027-02-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.5",
+   "name": "Observability: logs, metrics, dashboards, alerts",
+   "duration_days": 10.5,
+   "depends_on": [
+    "2.2.4"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-12",
+   "early_finish": "2027-02-26",
+   "late_start": "2027-02-17",
+   "late_finish": "2027-03-03",
+   "total_float": 3.5,
+   "baseline_start": "2027-02-12",
+   "baseline_finish": "2027-02-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.6",
+   "name": "Go service skeleton and shared libraries",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.1.1"
+   ],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-22",
+   "late_start": "2027-01-14",
+   "late_finish": "2027-01-22",
+   "total_float": 0.5,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.7",
+   "name": "Secrets management and encryption at rest",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "aws",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.5"
+   ],
+   "early_start": "2027-02-26",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-11",
+   "total_float": 3.5,
+   "baseline_start": "2027-02-26",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.8",
+   "name": "Production environment provisioning",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.2.5",
+    "2.2.7"
+   ],
+   "skill": "aws",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2.6"
+   ],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-19",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.1",
+   "name": "Schema migrations and tenant isolation (RLS)",
+   "duration_days": 8.5,
+   "depends_on": [
+    "2.1.2",
+    "2.2.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-26",
+   "early_finish": "2027-02-05",
+   "late_start": "2027-01-26",
+   "late_finish": "2027-02-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-26",
+   "baseline_finish": "2027-02-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.2",
+   "name": "Tenant onboarding API and configuration",
+   "duration_days": 8.0,
+   "depends_on": [
+    "3.1.1",
+    "2.2.6"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.1.3"
+   ],
+   "early_start": "2027-02-05",
+   "early_finish": "2027-02-17",
+   "late_start": "2027-02-05",
+   "late_finish": "2027-02-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-05",
+   "baseline_finish": "2027-02-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.3",
+   "name": "Tenant admin flow",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.1.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.3.1"
+   ],
+   "early_start": "2027-02-17",
+   "early_finish": "2027-02-24",
+   "late_start": "2027-02-22",
+   "late_finish": "2027-03-01",
+   "total_float": 2.5,
+   "baseline_start": "2027-02-17",
+   "baseline_finish": "2027-02-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.1",
+   "name": "API key issuance, rotation and revocation",
+   "duration_days": 8.0,
+   "depends_on": [
+    "3.1.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3.1"
+   ],
+   "early_start": "2027-02-17",
+   "early_finish": "2027-03-01",
+   "late_start": "2027-02-17",
+   "late_finish": "2027-03-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-17",
+   "baseline_finish": "2027-03-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.2",
+   "name": "OAuth2 client credentials token service",
+   "duration_days": 10.5,
+   "depends_on": [
+    "3.2.1"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.3"
+   ],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-15",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.3",
+   "name": "Scoped permissions and authorization middleware",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.2.2"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2.4"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-24",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.4",
+   "name": "Audit logging service",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.2.6",
+    "3.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2.1"
+   ],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-15",
+   "total_float": 2.5,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.1",
+   "name": "Invoice data model and migrations",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2.3"
+   ],
+   "early_start": "2027-02-05",
+   "early_finish": "2027-02-12",
+   "late_start": "2027-02-10",
+   "late_finish": "2027-02-17",
+   "total_float": 2.5,
+   "baseline_start": "2027-02-05",
+   "baseline_finish": "2027-02-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.2",
+   "name": "Invoice create, read and update endpoints",
+   "duration_days": 10.5,
+   "depends_on": [
+    "3.3.1",
+    "3.2.3"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-24",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-03-24",
+   "late_finish": "2027-04-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-24",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.3",
+   "name": "Invoice list, filter and pagination",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.3"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-26",
+   "late_start": "2027-06-01",
+   "late_finish": "2027-06-08",
+   "total_float": 9.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.4",
+   "name": "Finalize and void lifecycle state machine",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.3"
+   ],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.5",
+   "name": "Line item, tax and currency validation",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.3.1"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.2"
+   ],
+   "early_start": "2027-03-30",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-08",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-30",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3.6",
+   "name": "Idempotency keys and standard error format",
+   "duration_days": 4.0,
+   "depends_on": [
+    "3.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-12",
+   "late_finish": "2027-04-16",
+   "total_float": 2.5,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.1",
+   "name": "PDF rendering engine and base template",
+   "duration_days": 10.5,
+   "depends_on": [
+    "3.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3.5"
+   ],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-22",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-22",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.2",
+   "name": "Per-tenant branding and S3 storage",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3.4"
+   ],
+   "early_start": "2027-04-22",
+   "early_finish": "2027-04-30",
+   "late_start": "2027-04-23",
+   "late_finish": "2027-05-03",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-22",
+   "baseline_finish": "2027-04-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.3",
+   "name": "Async PDF worker and performance tuning",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.1.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3.1"
+   ],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-19",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-20",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.1",
+   "name": "Email provider integration and send queue",
+   "duration_days": 8.0,
+   "depends_on": [
+    "3.3.4",
+    "4.2.4"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3.6"
+   ],
+   "early_start": "2027-04-16",
+   "early_finish": "2027-04-28",
+   "late_start": "2027-04-16",
+   "late_finish": "2027-04-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-16",
+   "baseline_finish": "2027-04-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.2",
+   "name": "Bounce and complaint notification handler",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.2.1"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1.1"
+   ],
+   "early_start": "2027-04-28",
+   "early_finish": "2027-05-10",
+   "late_start": "2027-05-05",
+   "late_finish": "2027-05-17",
+   "total_float": 5.0,
+   "baseline_start": "2027-04-28",
+   "baseline_finish": "2027-05-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.3",
+   "name": "Delivery status tracking and retry logic",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.2.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-18",
+   "late_start": "2027-05-17",
+   "late_finish": "2027-05-25",
+   "total_float": 5.0,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.4",
+   "name": "Sending domain setup: SPF, DKIM, DMARC",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "aws",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.2"
+   ],
+   "early_start": "2027-01-26",
+   "early_finish": "2027-01-28",
+   "late_start": "2027-01-28",
+   "late_finish": "2027-02-02",
+   "total_float": 2.5,
+   "baseline_start": "2027-01-26",
+   "baseline_finish": "2027-01-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.1",
+   "name": "Webhook endpoint with signature verification",
+   "duration_days": 5.0,
+   "depends_on": [
+    "4.3.4",
+    "3.3.4"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1.2"
+   ],
+   "early_start": "2027-05-03",
+   "early_finish": "2027-05-07",
+   "late_start": "2027-05-03",
+   "late_finish": "2027-05-10",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-03",
+   "baseline_finish": "2027-05-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.2",
+   "name": "Idempotent event processing and status updates",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.3.1",
+    "3.3.6"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2.1"
+   ],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-06-01",
+   "late_start": "2027-05-28",
+   "late_finish": "2027-06-09",
+   "total_float": 6.0,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-06-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.3",
+   "name": "Retry, dead-letter queue and reconciliation",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-09",
+   "late_start": "2027-07-08",
+   "late_finish": "2027-07-16",
+   "total_float": 26.5,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.4",
+   "name": "Stripe test-mode account and event setup",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.6"
+   ],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-01-27",
+   "late_start": "2027-01-25",
+   "late_finish": "2027-01-27",
+   "total_float": 0.5,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-01-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.1",
+   "name": "Redis token bucket rate limiter",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.2",
+    "3.2.3"
+   ],
+   "skill": "redis",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.1"
+   ],
+   "early_start": "2027-04-28",
+   "early_finish": "2027-05-10",
+   "late_start": "2027-04-28",
+   "late_finish": "2027-05-10",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-28",
+   "baseline_finish": "2027-05-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.2",
+   "name": "Plan configuration and per-key limits",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.1.1"
+   ],
+   "skill": "redis",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3.3"
+   ],
+   "early_start": "2027-06-10",
+   "early_finish": "2027-06-17",
+   "late_start": "2027-08-23",
+   "late_finish": "2027-08-30",
+   "total_float": 52.0,
+   "baseline_start": "2027-06-10",
+   "baseline_finish": "2027-06-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.3",
+   "name": "HTTP 429 responses and Retry-After headers",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.1.1"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1.1"
+   ],
+   "early_start": "2027-06-03",
+   "early_finish": "2027-06-07",
+   "late_start": "2027-07-07",
+   "late_finish": "2027-07-09",
+   "total_float": 24.0,
+   "baseline_start": "2027-06-03",
+   "baseline_finish": "2027-06-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.1",
+   "name": "API usage event capture pipeline",
+   "duration_days": 8.0,
+   "depends_on": [
+    "5.1.1"
+   ],
+   "skill": "redis",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-20",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.2",
+   "name": "Monthly usage aggregation jobs",
+   "duration_days": 8.0,
+   "depends_on": [
+    "5.2.1",
+    "5.2.3"
+   ],
+   "skill": "postgresql",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1.3"
+   ],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-06-01",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-06-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-06-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.3",
+   "name": "Pricing plan and usage rate model",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.4"
+   ],
+   "early_start": "2027-01-29",
+   "early_finish": "2027-02-05",
+   "late_start": "2027-02-02",
+   "late_finish": "2027-02-09",
+   "total_float": 2.5,
+   "baseline_start": "2027-01-29",
+   "baseline_finish": "2027-02-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.4",
+   "name": "Usage invoice generation for tenants",
+   "duration_days": 8.0,
+   "depends_on": [
+    "5.2.2",
+    "3.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-11",
+   "late_start": "2027-06-21",
+   "late_finish": "2027-07-01",
+   "total_float": 14.0,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.5",
+   "name": "Metering reconciliation tooling",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.2.4"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-11",
+   "early_finish": "2027-06-18",
+   "late_start": "2027-07-01",
+   "late_finish": "2027-07-08",
+   "total_float": 14.0,
+   "baseline_start": "2027-06-11",
+   "baseline_finish": "2027-06-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.1",
+   "name": "Finalize OpenAPI 3.x specification",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1.3",
+    "3.3.3"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-06-02",
+   "late_start": "2027-06-08",
+   "late_finish": "2027-06-15",
+   "total_float": 9.0,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-06-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.2",
+   "name": "Publish generated API reference",
+   "duration_days": 4.0,
+   "depends_on": [
+    "6.1.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2.7"
+   ],
+   "early_start": "2027-07-02",
+   "early_finish": "2027-07-07",
+   "late_start": "2027-09-10",
+   "late_finish": "2027-09-16",
+   "total_float": 50.5,
+   "baseline_start": "2027-07-02",
+   "baseline_finish": "2027-07-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.3",
+   "name": "Getting-started guides and code examples",
+   "duration_days": 6.5,
+   "depends_on": [
+    "6.1.1",
+    "3.2.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1.3"
+   ],
+   "early_start": "2027-06-08",
+   "early_finish": "2027-06-16",
+   "late_start": "2027-07-12",
+   "late_finish": "2027-07-20",
+   "total_float": 24.0,
+   "baseline_start": "2027-06-08",
+   "baseline_finish": "2027-06-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.1",
+   "name": "Portal scaffold, design system and auth",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.3"
+   ],
+   "skill": "react",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-02",
+   "early_finish": "2027-02-11",
+   "late_start": "2027-04-30",
+   "late_finish": "2027-05-11",
+   "total_float": 63.0,
+   "baseline_start": "2027-02-02",
+   "baseline_finish": "2027-02-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.2",
+   "name": "Signup and tenant onboarding UI",
+   "duration_days": 8.0,
+   "depends_on": [
+    "6.2.1",
+    "6.2.6"
+   ],
+   "skill": "react",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-05-12",
+   "late_finish": "2027-05-21",
+   "total_float": 45.0,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.3",
+   "name": "API key management UI",
+   "duration_days": 6.5,
+   "depends_on": [
+    "6.2.2"
+   ],
+   "skill": "react",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-06-01",
+   "total_float": 45.0,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.4",
+   "name": "Usage dashboard",
+   "duration_days": 10.5,
+   "depends_on": [
+    "6.2.3",
+    "5.2.2"
+   ],
+   "skill": "react",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-15",
+   "late_start": "2027-06-01",
+   "late_finish": "2027-06-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.5",
+   "name": "Interactive API explorer",
+   "duration_days": 8.0,
+   "depends_on": [
+    "6.1.1",
+    "6.2.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2.4"
+   ],
+   "early_start": "2027-06-16",
+   "early_finish": "2027-06-25",
+   "late_start": "2027-06-16",
+   "late_finish": "2027-06-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-16",
+   "baseline_finish": "2027-06-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.6",
+   "name": "Portal backend endpoints",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.1.3",
+    "3.2.1"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-03",
+   "late_finish": "2027-03-11",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.7",
+   "name": "Portal accessibility and cross-browser polish",
+   "duration_days": 4.0,
+   "depends_on": [
+    "6.2.4",
+    "6.2.5"
+   ],
+   "skill": "react",
+   "assignee": "Ben",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-28",
+   "early_finish": "2027-07-01",
+   "late_start": "2027-06-28",
+   "late_finish": "2027-07-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-28",
+   "baseline_finish": "2027-07-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.1",
+   "name": "Security criteria control mapping",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.1.4"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-31",
+   "late_start": "2027-04-26",
+   "late_finish": "2027-05-04",
+   "total_float": 24.0,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.2",
+   "name": "Policies and procedures",
+   "duration_days": 10.5,
+   "depends_on": [
+    "7.1.1"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-05-04",
+   "late_finish": "2027-05-18",
+   "total_float": 24.0,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.3",
+   "name": "Compliance tooling and evidence collection",
+   "duration_days": 10.5,
+   "depends_on": [
+    "7.1.1",
+    "2.2.5"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.2"
+   ],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-29",
+   "late_start": "2027-05-19",
+   "late_finish": "2027-06-02",
+   "total_float": 24.0,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.4",
+   "name": "IAM, MFA and least-privilege access controls",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.1"
+   ],
+   "skill": "aws",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.3"
+   ],
+   "early_start": "2027-04-29",
+   "early_finish": "2027-05-11",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-14",
+   "total_float": 24.0,
+   "baseline_start": "2027-04-29",
+   "baseline_finish": "2027-05-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.5",
+   "name": "Risk assessment, vendor review, incident response plan",
+   "duration_days": 5.5,
+   "depends_on": [
+    "7.1.1"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.4"
+   ],
+   "early_start": "2027-05-11",
+   "early_finish": "2027-05-18",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-21",
+   "total_float": 24.0,
+   "baseline_start": "2027-05-11",
+   "baseline_finish": "2027-05-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.6",
+   "name": "External readiness assessment support",
+   "duration_days": 6.5,
+   "depends_on": [
+    "7.1.2",
+    "7.1.3",
+    "7.1.4",
+    "7.1.5"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2.1"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-08",
+   "late_start": "2027-07-02",
+   "late_finish": "2027-07-12",
+   "total_float": 24.0,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.1",
+   "name": "Network policies, WAF and TLS hardening",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.4"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.5"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-28",
+   "late_start": "2027-06-22",
+   "late_finish": "2027-07-01",
+   "total_float": 24.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.2",
+   "name": "SAST, dependency and container scanning in CI",
+   "duration_days": 4.0,
+   "depends_on": [
+    "2.2.3"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.6"
+   ],
+   "early_start": "2027-06-08",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-07-12",
+   "late_finish": "2027-07-16",
+   "total_float": 24.0,
+   "baseline_start": "2027-06-08",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.3",
+   "name": "Penetration test coordination",
+   "duration_days": 4.0,
+   "depends_on": [
+    "6.2.7",
+    "5.2.5",
+    "4.3.3",
+    "4.2.3",
+    "5.1.3"
+   ],
+   "skill": "security",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2.2"
+   ],
+   "early_start": "2027-07-02",
+   "early_finish": "2027-07-07",
+   "late_start": "2027-07-16",
+   "late_finish": "2027-07-22",
+   "total_float": 10.5,
+   "baseline_start": "2027-07-02",
+   "baseline_finish": "2027-07-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.4",
+   "name": "Pen test finding remediation",
+   "duration_days": 10.0,
+   "depends_on": [
+    "7.2.3"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2.3"
+   ],
+   "early_start": "2027-07-08",
+   "early_finish": "2027-07-21",
+   "late_start": "2027-07-22",
+   "late_finish": "2027-08-05",
+   "total_float": 10.5,
+   "baseline_start": "2027-07-08",
+   "baseline_finish": "2027-07-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.5",
+   "name": "Backup, restore procedure and 30-minute restore drill",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.2.2",
+    "2.2.5"
+   ],
+   "skill": "aws",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.7"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-19",
+   "total_float": 3.5,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.1",
+   "name": "Test framework and CI integration",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.1.5",
+    "2.2.3"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-02",
+   "early_finish": "2027-02-10",
+   "late_start": "2027-04-22",
+   "late_finish": "2027-04-30",
+   "total_float": 57.5,
+   "baseline_start": "2027-02-02",
+   "baseline_finish": "2027-02-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.2",
+   "name": "Auth and tenant service integration tests",
+   "duration_days": 10.5,
+   "depends_on": [
+    "8.1.1",
+    "3.2.3"
+   ],
+   "skill": "testing",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-24",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-05-03",
+   "late_finish": "2027-05-17",
+   "total_float": 27.5,
+   "baseline_start": "2027-03-24",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.3",
+   "name": "Cross-tenant isolation test suite",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.1.1",
+    "3.3.2",
+    "3.2.3"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.2"
+   ],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-05-17",
+   "late_finish": "2027-05-25",
+   "total_float": 27.5,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.4",
+   "name": "Invoice, PDF and email integration tests",
+   "duration_days": 10.5,
+   "depends_on": [
+    "8.1.1",
+    "4.2.3",
+    "4.1.3"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.3"
+   ],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-06-03",
+   "late_start": "2027-05-26",
+   "late_finish": "2027-06-09",
+   "total_float": 4.0,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-06-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.5",
+   "name": "Stripe webhook and idempotency tests",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.1.1",
+    "4.3.2"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.4"
+   ],
+   "early_start": "2027-06-03",
+   "early_finish": "2027-06-11",
+   "late_start": "2027-06-09",
+   "late_finish": "2027-06-17",
+   "total_float": 4.0,
+   "baseline_start": "2027-06-03",
+   "baseline_finish": "2027-06-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.6",
+   "name": "Rate limiting and metering tests",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.1.1",
+    "5.1.2",
+    "5.2.5"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.2.2"
+   ],
+   "early_start": "2027-08-18",
+   "early_finish": "2027-08-26",
+   "late_start": "2027-08-31",
+   "late_finish": "2027-09-08",
+   "total_float": 9.5,
+   "baseline_start": "2027-08-18",
+   "baseline_finish": "2027-08-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.7",
+   "name": "End-to-end regression suite for API flows",
+   "duration_days": 10.0,
+   "depends_on": [
+    "8.1.4",
+    "8.1.5"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-25",
+   "late_start": "2027-06-18",
+   "late_finish": "2027-07-01",
+   "total_float": 4.0,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.8",
+   "name": "Portal end-to-end tests",
+   "duration_days": 8.0,
+   "depends_on": [
+    "6.2.7",
+    "8.1.1"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.7"
+   ],
+   "early_start": "2027-07-02",
+   "early_finish": "2027-07-13",
+   "late_start": "2027-07-02",
+   "late_finish": "2027-07-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-02",
+   "baseline_finish": "2027-07-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.9",
+   "name": "OpenAPI contract tests in CI",
+   "duration_days": 5.5,
+   "depends_on": [
+    "6.1.1",
+    "8.1.1"
+   ],
+   "skill": "automation",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.6"
+   ],
+   "early_start": "2027-08-26",
+   "early_finish": "2027-09-02",
+   "late_start": "2027-09-09",
+   "late_finish": "2027-09-16",
+   "total_float": 9.5,
+   "baseline_start": "2027-08-26",
+   "baseline_finish": "2027-09-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.10",
+   "name": "Load test scripts and execution",
+   "duration_days": 10.5,
+   "depends_on": [
+    "8.1.7",
+    "5.1.3"
+   ],
+   "skill": "testing",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.8"
+   ],
+   "early_start": "2027-07-14",
+   "early_finish": "2027-07-28",
+   "late_start": "2027-07-14",
+   "late_finish": "2027-07-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-14",
+   "baseline_finish": "2027-07-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.11",
+   "name": "Performance tuning from load results",
+   "duration_days": 8.5,
+   "depends_on": [
+    "8.1.10"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2.4"
+   ],
+   "early_start": "2027-07-28",
+   "early_finish": "2027-08-09",
+   "late_start": "2027-08-05",
+   "late_finish": "2027-08-17",
+   "total_float": 6.0,
+   "baseline_start": "2027-07-28",
+   "baseline_finish": "2027-08-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.12",
+   "name": "Unit tests to reach 85% core coverage",
+   "duration_days": 10.5,
+   "depends_on": [
+    "3.3.6",
+    "4.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1.3"
+   ],
+   "early_start": "2027-06-16",
+   "early_finish": "2027-06-30",
+   "late_start": "2027-07-20",
+   "late_finish": "2027-08-03",
+   "total_float": 24.0,
+   "baseline_start": "2027-06-16",
+   "baseline_finish": "2027-06-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.13",
+   "name": "Defect fixing and regression cycle, mid-project",
+   "duration_days": 10.0,
+   "depends_on": [
+    "8.1.4",
+    "8.1.5"
+   ],
+   "skill": "go",
+   "assignee": "Marcus",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1.2"
+   ],
+   "early_start": "2027-06-17",
+   "early_finish": "2027-07-01",
+   "late_start": "2027-08-30",
+   "late_finish": "2027-09-13",
+   "total_float": 52.0,
+   "baseline_start": "2027-06-17",
+   "baseline_finish": "2027-07-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.14",
+   "name": "Defect fixing and regression cycle, pre-release",
+   "duration_days": 10.0,
+   "depends_on": [
+    "8.1.7",
+    "8.1.8"
+   ],
+   "skill": "go",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.12"
+   ],
+   "early_start": "2027-07-14",
+   "early_finish": "2027-07-27",
+   "late_start": "2027-08-04",
+   "late_finish": "2027-08-17",
+   "total_float": 15.0,
+   "baseline_start": "2027-07-14",
+   "baseline_finish": "2027-07-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.1",
+   "name": "UAT planning and pilot developer usability test",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.1.8",
+    "6.1.3"
+   ],
+   "skill": "testing",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.10"
+   ],
+   "early_start": "2027-07-28",
+   "early_finish": "2027-08-05",
+   "late_start": "2027-07-28",
+   "late_finish": "2027-08-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-28",
+   "baseline_finish": "2027-08-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.2",
+   "name": "UAT execution support and fixes",
+   "duration_days": 8.0,
+   "depends_on": [
+    "8.2.1",
+    "7.2.4"
+   ],
+   "skill": "testing",
+   "assignee": "Rosa",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-08-06",
+   "early_finish": "2027-08-17",
+   "late_start": "2027-08-06",
+   "late_finish": "2027-08-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-08-06",
+   "baseline_finish": "2027-08-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.5",
+   "name": "Release candidate staging deploy and smoke tests",
+   "duration_days": 4.0,
+   "depends_on": [
+    "8.1.14",
+    "8.1.11",
+    "7.2.4",
+    "8.2.2"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2.3"
+   ],
+   "early_start": "2027-08-18",
+   "early_finish": "2027-08-23",
+   "late_start": "2027-08-18",
+   "late_finish": "2027-08-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-08-18",
+   "baseline_finish": "2027-08-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.1",
+   "name": "Production deployment and go-live checklist",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.3.5",
+    "2.2.8",
+    "7.2.5"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-08-24",
+   "early_finish": "2027-09-01",
+   "late_start": "2027-08-24",
+   "late_finish": "2027-09-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-08-24",
+   "baseline_finish": "2027-09-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.2",
+   "name": "Operations runbooks and architecture documentation",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.5",
+    "7.2.5"
+   ],
+   "skill": "aws",
+   "assignee": "Ivan",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.8"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-31",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.3",
+   "name": "Knowledge transfer sessions",
+   "duration_days": 4.0,
+   "depends_on": [
+    "8.3.2"
+   ],
+   "skill": "go",
+   "assignee": "Lena",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2.2"
+   ],
+   "early_start": "2027-03-30",
+   "early_finish": "2027-04-05",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-07",
+   "total_float": 2.5,
+   "baseline_start": "2027-03-30",
+   "baseline_finish": "2027-04-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.4",
+   "name": "Go-live support and stabilization monitoring",
+   "duration_days": 8.0,
+   "depends_on": [
+    "8.3.1",
+    "8.3.3"
+   ],
+   "skill": "kubernetes",
+   "assignee": "Aisha",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-09-01",
+   "early_finish": "2027-09-13",
+   "late_start": "2027-09-01",
+   "late_finish": "2027-09-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-09-01",
+   "baseline_finish": "2027-09-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T15:10:18.629598",
+  "start": "2027-01-04",
+  "finish": "2027-09-16",
+  "duration_workdays": 183.5,
+  "critical_path": [
+   "2.2.1",
+   "2.2.2",
+   "3.1.1",
+   "3.1.2",
+   "3.2.1",
+   "3.2.2",
+   "3.2.3",
+   "3.3.2",
+   "3.3.4",
+   "4.2.1",
+   "5.1.1",
+   "5.2.1",
+   "5.2.2",
+   "6.2.4",
+   "6.2.5",
+   "6.2.7",
+   "8.1.8",
+   "8.1.10",
+   "8.2.1",
+   "8.2.2",
+   "8.3.5",
+   "8.3.1",
+   "8.3.4",
+   "1.3.2"
+  ],
+  "overrun_workdays": 53.5,
+  "status_date": null,
+  "baseline_finish": "2027-09-16",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T15:10:18.603689",
+ "updated_at": "2026-11-19T15:10:18.603742"
+}

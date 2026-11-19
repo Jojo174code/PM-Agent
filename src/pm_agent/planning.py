@@ -9,7 +9,7 @@ import json
 from collections.abc import Iterator
 from datetime import date, timedelta
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import llm
 from .models import Charter, Estimate, Project, ProjectInput, ScopeStatement, Task, WBSNode
@@ -26,14 +26,26 @@ class CharterAndScope(BaseModel):
 
 class WBSItem(BaseModel):
     """Flat WBS row sent to/from the LLM. Providers reject recursive JSON schemas,
-    so the model returns a flat list and `build_tree` assembles the hierarchy."""
+    so the model returns a flat list and `build_tree` assembles the hierarchy.
+    Estimates are plain numbers (0 = not a work package) rather than a nested
+    optional object: some providers' structured-output modes drop optional
+    $ref/anyOf fields, which left every estimate empty."""
     id: str
-    parent_id: str | None = None
+    parent_id: str = Field("", description="Empty for top-level items")
     name: str
     description: str = ""
-    estimate: Estimate | None = None
+    optimistic: float = Field(0, ge=0, description="Person-days; leaves only, else 0")
+    likely: float = Field(0, ge=0, description="Person-days; leaves only, else 0")
+    pessimistic: float = Field(0, ge=0, description="Person-days; leaves only, else 0")
     skill: str = ""
-    depends_on: list[str] = []
+    depends_on: list[str] = Field(default_factory=list)
+
+    @property
+    def estimate(self) -> Estimate | None:
+        if self.optimistic > 0 and self.likely > 0 and self.pessimistic > 0:
+            return Estimate(optimistic=self.optimistic, likely=self.likely,
+                            pessimistic=self.pessimistic)
+        return None
 
 
 class WBSResponse(BaseModel):
