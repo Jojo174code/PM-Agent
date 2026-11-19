@@ -8,3 +8,4 @@
 | 2026-11-19 | risks | Initial version: mitigations for rule risks + 4-10 new project risks, fixed owner list | Phase 5 |
 | 2026-11-19 | status_report | Initial version: narrative only from fact sheet, YYYY-MM-DD dates, no derived numbers | Phase 6; grounding check enforces it |
 | 2026-11-19 | agent | Initial agent system prompt (tool use rules, relative dates) | Phase 7 |
+| 2026-11-19 | system_pm, agent | Never use emojis | UI has no emoji |

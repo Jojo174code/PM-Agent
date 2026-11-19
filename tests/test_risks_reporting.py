@@ -148,6 +148,6 @@ def test_full_report_with_fake_llm(monkeypatch, project_input, tmp_path):
                              and not r.mitigation}))
     r = reporting.generate_report(p, date(2026, 12, 11), store=store)
     assert calls and "number 99" in calls[0][0]
-    assert r.grounding_issues and "Unverified" in r.markdown
+    assert r.grounding_issues and "unverified in narrative" in r.markdown
     assert "# Weekly status report" in r.markdown and "| SPI |" in r.markdown
     assert store.get(p.id).reports[-1].as_of == date(2026, 12, 11)

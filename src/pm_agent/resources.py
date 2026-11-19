@@ -272,7 +272,7 @@ def workload_markdown(project: Project, result: LevelResult | None = None) -> st
     for m in project.input.team:
         L = loads[m.name]
         load = "∞" if L["load"] == float("inf") else f"{100 * L['load']:.0f}%"
-        flag = " ⚠️" if L["load"] > 1 else ""
+        flag = " (over capacity)" if L["load"] > 1 else ""
         lines.append(f"| {m.name} | {m.role} | {m.hours_per_week / 40:.2f} | "
                      f"{L['open']:.0f}/{L['tasks']:.0f} | {L['remaining']:.1f} | "
                      f"{L['capacity']:.1f} | {load}{flag} |")

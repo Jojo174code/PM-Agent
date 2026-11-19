@@ -240,8 +240,8 @@ def schedule_markdown(project: Project) -> str:
         f"**Duration:** {s.duration_workdays:g} working days · "
         f"**Deadline:** {project.input.end_date}",
         "",
-        (f"⚠️ **Overruns the deadline by {s.overrun_workdays:g} working days.**"
-         if s.overrun_workdays > 0 else "✅ Fits within the deadline"
+        (f"**Warning: overruns the deadline by {s.overrun_workdays:g} working days.**"
+         if s.overrun_workdays > 0 else "Fits within the deadline"
          + (" (resource-leveled)." if s.resource_leveled else " (before resource leveling).")),
         "",
         f"**Critical tasks — zero float ({len(s.critical_path)}), in dependency order:** "

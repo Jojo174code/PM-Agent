@@ -279,8 +279,8 @@ def heatmap_markdown(risks: list[Risk]) -> str:
         cells = []
         for i in range(1, 6):
             n = grid.get((p, i), 0)
-            mark = "🔴" if p * i >= 15 else "🟠" if p * i >= 8 else "🟢"
-            cells.append(f"{mark} {n}" if n else "·")
+            lvl = "H" if p * i >= 15 else "M" if p * i >= 8 else "L"
+            cells.append(f"{n} ({lvl})" if n else "·")
         lines.append(f"| **{p}** | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 

@@ -1,6 +1,6 @@
 import {
   BotMessageSquare, CalendarRange, ChevronsUpDown, Copy, FileText, FolderKanban, LayoutDashboard,
-  ListTree, Moon, Plus, ShieldAlert, Sun, Users,
+  ListTree, Moon, Network, Plus, ShieldAlert, Sun, Users,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { NewProjectDialog } from "@/components/new-project";
@@ -23,6 +23,7 @@ export const NAV = [
   { id: "reports", label: "Reports", icon: FileText },
   { id: "plan", label: "Plan", icon: ListTree },
   { id: "assistant", label: "Assistant", icon: BotMessageSquare },
+  { id: "architecture", label: "Architecture", icon: Network },
 ];
 
 function useDarkMode() {
