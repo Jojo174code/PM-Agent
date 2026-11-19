@@ -238,29 +238,39 @@ def chat(project_id: str,
 
 
 @app.command()
-def ui(port: int = typer.Option(None, help="Port (default: first free from 8501)")) -> None:
-    """Open the Streamlit web app."""
+def ui(port: int = typer.Option(None, help="Port (default: first free from 8501)"),
+       build: bool = typer.Option(False, help="Rebuild the frontend first (needs Node/npm)")) -> None:
+    """Open the web app (FastAPI + React frontend)."""
     import socket
     import subprocess
-    import sys
+    import threading
+    import webbrowser
     from pathlib import Path
 
-    def free(p: int) -> bool:
-        with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as sock:
-            return sock.connect_ex(("::1", p)) != 0 and _free4(p)
+    import uvicorn
 
-    def _free4(p: int) -> bool:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-            return sock.connect_ex(("127.0.0.1", p)) != 0
+    web = Path(__file__).resolve().parents[2] / "web"
+    if build or not (web / "dist" / "index.html").exists():
+        typer.echo("Building the frontend…")
+        if not (web / "node_modules").exists():
+            subprocess.run(["npm", "ci"], cwd=web, check=True)
+        subprocess.run(["npm", "run", "build"], cwd=web, check=True)
+
+    def free(p: int) -> bool:
+        for fam, host in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+            with socket.socket(fam, socket.SOCK_STREAM) as sock:
+                if sock.connect_ex((host, p)) == 0:
+                    return False
+        return True
 
     if port is None:
         port = next(p for p in range(8501, 8600) if free(p))
     elif not free(port):
         raise typer.BadParameter(f"port {port} is already in use")
-    typer.echo(f"PM-Agent UI: http://localhost:{port}")
-    app_path = Path(__file__).with_name("app.py")
-    raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(app_path),
-                                      "--server.port", str(port)]))
+    url = f"http://localhost:{port}"
+    typer.echo(f"PM-Agent: {url}")
+    threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    uvicorn.run("pm_agent.api:app", host="127.0.0.1", port=port, log_level="warning")
 
 
 def _write_charts(project, path: str) -> None:

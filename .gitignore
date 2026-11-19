@@ -6,3 +6,5 @@ __pycache__/
 llm_calls.jsonl
 .pm-agent/
 .pytest_cache/
+web/node_modules/
+web/dist/
