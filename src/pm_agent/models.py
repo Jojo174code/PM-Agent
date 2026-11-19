@@ -148,6 +148,8 @@ class Risk(BaseModel):
     owner: str = ""
     source: str = Field("llm", description="'llm' or the name of the rule that raised it")
     status: RiskStatus = RiskStatus.open
+    evidence: str = Field("", description="Facts that triggered a rule-based risk")
+    updated: date | None = None
 
     @property
     def score(self) -> int:
@@ -155,9 +157,12 @@ class Risk(BaseModel):
 
 
 class StatusReport(BaseModel):
-    week_ending: date
+    as_of: date
     rag: str = Field(pattern="^(red|amber|green)$")
     markdown: str
+    model: str = ""
+    grounding_issues: list[str] = Field(default_factory=list,
+                                        description="Unverified claims left after retries")
     created_at: datetime = Field(default_factory=datetime.now)
 
 

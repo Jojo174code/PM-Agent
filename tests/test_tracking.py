@@ -132,3 +132,12 @@ def test_requires_baseline(project_input):
     p = Project(input=project_input, tasks=[T("1", 2)])
     with pytest.raises(TrackingError, match="baseline"):
         summarize(p, date(2026, 12, 2))
+
+
+def test_final_milestone_covers_all_tasks(project):
+    # Launch target Dec 18; move it before the baseline finish (Dec 16) to Dec 10:
+    # tasks planned after it must still count toward the final milestone.
+    project.charter.milestones[1].target_date = date(2026, 12, 10)
+    ms = {m.name: m for m in milestone_status(project, date(2026, 12, 2))}
+    assert ms["Launch"].tasks_total == 4
+    assert ms["Launch"].forecast == date(2026, 12, 16) and ms["Launch"].status == "late"

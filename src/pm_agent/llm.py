@@ -136,15 +136,22 @@ def _extract_json(text: str) -> str:
     return text[start:end + 1] if start != -1 and end > start else text
 
 
-def structured(messages: list[dict[str, Any]], schema: type[T], *,
+def structured_with_issues(messages: list[dict[str, Any]], schema: type[T], *,
                model: str | None = None, retries: int = 2, cache: bool = False,
                tag: str = "", max_tokens: int = 8000,
-               check: Callable[[T], list[str]] | None = None) -> T:
+               check: Callable[[T], list[str]] | None = None,
+               accept_failed_check: bool = False) -> tuple[T, list[str]]:
     """Completion parsed into `schema`. On invalid output the validation error
     is sent back to the model and it gets `retries` more attempts.
 
     `check` adds semantic validation beyond the schema: it returns a list of
-    problems (empty = OK), which are fed back to the model the same way."""
+    problems (empty = OK), which are fed back to the model the same way.
+
+    Returns (object, remaining issues). With accept_failed_check=True, an
+    object that is schema-valid but still fails `check` after all retries is
+    returned with its issues instead of raising."""
+    last_obj: T | None = None
+    last_issues: list[str] = []
     rf = {"type": "json_schema",
           "json_schema": {"name": schema.__name__, "strict": False,
                           "schema": schema.model_json_schema()}}
@@ -169,7 +176,8 @@ def structured(messages: list[dict[str, Any]], schema: type[T], *,
         else:
             issues = check(obj) if check else []
             if not issues:
-                return obj
+                return obj, []
+            last_obj, last_issues = obj, issues
             problems = "\n".join(f"- {i}" for i in issues)
             last_err = LLMError(problems)
             feedback = "That JSON is well-formed but has these problems:\n"
@@ -178,4 +186,15 @@ def structured(messages: list[dict[str, Any]], schema: type[T], *,
             {"role": "user", "content":
                 f"{feedback}{problems}\nReturn only the corrected, complete JSON object."},
         ]
+    if accept_failed_check and last_obj is not None:
+        return last_obj, last_issues
     raise LLMError(f"{schema.__name__}: no valid output after {retries + 1} attempts: {last_err}")
+
+
+def structured(messages: list[dict[str, Any]], schema: type[T], *,
+               model: str | None = None, retries: int = 2, cache: bool = False,
+               tag: str = "", max_tokens: int = 8000,
+               check: Callable[[T], list[str]] | None = None) -> T:
+    """Completion parsed into `schema`; see structured_with_issues."""
+    return structured_with_issues(messages, schema, model=model, retries=retries, cache=cache,
+                                  tag=tag, max_tokens=max_tokens, check=check)[0]

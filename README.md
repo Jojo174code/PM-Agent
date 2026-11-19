@@ -37,6 +37,12 @@ uv run pm-agent update <id> 3.2.2 --status blocked --note "Waiting on IT for SSO
 uv run pm-agent update <id> 1.1.1 --status done --finish 2027-01-13
 uv run pm-agent progress <id> --as-of 2027-02-01 --snapshot
 
+# Risks: rule-based detection + AI-identified risks and mitigations
+uv run pm-agent risks <id> --as-of 2027-02-22 --out risks.md
+
+# Weekly status report (facts from data, narrative by the LLM, grounding-checked)
+uv run pm-agent report <id> --as-of 2027-02-22 --out status.md
+
 # Demo data: simulate 6 weeks of progress on a copy
 uv run pm-agent copy <id> --name "Demo"
 uv run python examples/simulate_progress.py <copy-id> --weeks 6
