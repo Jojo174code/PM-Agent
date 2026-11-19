@@ -10,6 +10,7 @@ See [PLAN.md](PLAN.md) for the design and build schedule.
 
 ```bash
 uv sync
+cd web && npm ci && cd ..   # frontend dependencies
 cp .env.example .env      # add your OPENROUTER_API_KEY
 uv run pm-agent ping      # smoke test against OpenRouter
 uv run pytest             # offline tests
@@ -21,12 +22,17 @@ uv run pytest -m live     # tests that call OpenRouter
 ### Web app
 
 ```bash
-uv run pm-agent ui        # opens http://localhost:8501
+uv run pm-agent ui        # builds the frontend on first run (needs Node 20+), opens the browser
 ```
 
-Tabs: Overview (KPIs, milestones, attention list) · Plan · Schedule (Gantt) ·
-Resources (load + heatmap) · Tracking (edit progress) · Risks · Reports ·
-Assistant (chat with the PM agent).
+React + TypeScript frontend (`web/`, Vite, Tailwind, shadcn/ui, Recharts) served by a
+FastAPI backend (`src/pm_agent/api.py`). Pages: Overview · Schedule (Gantt) · Board ·
+Team · Risks · Reports · Plan · Assistant. Frontend dev mode with hot reload:
+
+```bash
+uv run uvicorn pm_agent.api:app --port 8000   # API
+cd web && npm run dev                          # http://localhost:5173 (proxies /api)
+```
 
 ### Chat with the agent
 

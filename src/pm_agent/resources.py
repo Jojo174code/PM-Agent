@@ -188,8 +188,8 @@ def _daily_load(project: Project) -> dict[str, dict[date, float]]:
     load: dict[str, dict[date, float]] = {m.name: {} for m in project.input.team}
     times = compute_times(project, project.schedule.status_date if project.schedule else None)
     for t in project.tasks:
-        if not t.assignee or t.assignee not in load or t.status == TaskStatus.done:
-            continue
+        if not t.assignee or t.assignee not in load:
+            continue  # finished tasks count on their actual dates
         es, ef = times[t.id]["es"], times[t.id]["ef"]
         i = int(es + EPS)
         while i < ef - EPS:

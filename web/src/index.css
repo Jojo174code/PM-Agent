@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 243 75% 59%;
+    --radius: 0.65rem;
+    --sidebar: 240 5% 97.5%;
+    --crit: 350 80% 56%;
+    --ok: 152 60% 40%;
+    --warn: 35 92% 50%;
+  }
+  .dark {
+    --background: 240 10% 4.5%;
+    --foreground: 0 0% 96%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 243 85% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 4% 14%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 16%;
+    --input: 240 4% 18%;
+    --ring: 243 85% 68%;
+    --sidebar: 240 9% 6%;
+    --crit: 350 85% 62%;
+    --ok: 152 55% 48%;
+    --warn: 38 92% 55%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01"; }
+}
+
+/* Rendered Markdown (plans, reports) */
+.markdown { @apply text-sm leading-relaxed; }
+.markdown h1 { @apply text-xl font-semibold mt-2 mb-4; }
+.markdown h2 { @apply text-base font-semibold mt-8 mb-3 pb-2 border-b; }
+.markdown h3 { @apply text-sm font-semibold mt-6 mb-2; }
+.markdown p { @apply my-3; }
+.markdown ul { @apply list-disc pl-5 my-3 space-y-1.5; }
+.markdown ol { @apply list-decimal pl-5 my-3 space-y-1.5; }
+.markdown strong { @apply font-semibold; }
+.markdown em { @apply text-muted-foreground; }
+.markdown hr { @apply my-6; }
+.markdown code { @apply rounded bg-muted px-1 py-0.5 text-xs; }
+.markdown table { @apply w-full text-xs my-4 border-separate border-spacing-0 rounded-md border; }
+.markdown th:not(:first-child), .markdown td:not(:first-child) { @apply border-l-0; }
+.markdown thead { @apply bg-muted/60; }
+.markdown th { @apply text-left font-medium px-3 py-2 whitespace-nowrap; }
+.markdown td { @apply px-3 py-2 border-t align-top; }
+
+.scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-border; }
