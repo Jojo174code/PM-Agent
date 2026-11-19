@@ -237,6 +237,18 @@ def chat(project_id: str,
     typer.echo(f"\nLLM: {llm.STATS['calls']:.0f} calls, ${llm.STATS['cost_usd']:.4f}")
 
 
+@app.command()
+def ui(port: int = typer.Option(8501, help="Port for the web UI")) -> None:
+    """Open the Streamlit web app."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    app_path = Path(__file__).with_name("app.py")
+    raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(app_path),
+                                      "--server.port", str(port)]))
+
+
 def _write_charts(project, path: str) -> None:
     from .gantt import plotly_figure
     from .resources import utilization_figure
