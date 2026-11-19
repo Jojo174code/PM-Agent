@@ -89,3 +89,7 @@ def test_plan_job(client, project_input, monkeypatch):
     api._pool.shutdown(wait=True)
     api._pool = api.ThreadPoolExecutor(max_workers=2)
     assert client.get(f"/api/jobs/{jid}").json()["result"] == {"project_id": "x"}
+
+
+def test_no_emoji():
+    assert api.no_emoji("**Overall:** 🔴 RED ✅ done ⚠️ note → next") == "**Overall:** RED done note → next"

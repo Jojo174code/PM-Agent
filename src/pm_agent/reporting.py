@@ -219,7 +219,7 @@ def write_narrative(facts_text: str, *, model: str | None = None) -> tuple[Statu
 
 # ---------- assembly ----------
 
-_RAG = {"red": "🔴 RED", "amber": "🟠 AMBER", "green": "🟢 GREEN"}
+_RAG = {"red": "RED", "amber": "AMBER", "green": "GREEN"}
 
 
 def render(f: ReportFacts, n: StatusNarrative, model: str, issues: list[str]) -> str:
@@ -269,7 +269,7 @@ def render(f: ReportFacts, n: StatusNarrative, model: str, issues: list[str]) ->
             f"_Figures and RAG status are computed from project data. Narrative written by "
             f"{model} from those figures and checked for unsupported numbers and dates._"]
     if issues:
-        out.append("_⚠️ Unverified in narrative: " + "; ".join(issues) + "._")
+        out.append("_Note: unverified in narrative: " + "; ".join(issues) + "._")
     return "\n".join(out)
 
 

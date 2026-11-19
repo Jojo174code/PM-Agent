@@ -233,7 +233,8 @@ def summarize(project: Project, as_of: date) -> ProgressSummary:
     )
 
 
-_ICON = {"done": "✅", "done_late": "☑️", "on_track": "🟢", "late": "🟠", "missed": "🔴", "no_tasks": "⚪"}
+_LABEL = {"done": "Done", "done_late": "Done late", "on_track": "On track", "late": "Late",
+          "missed": "Missed", "no_tasks": "-"}
 
 
 def progress_markdown(project: Project, s: ProgressSummary) -> str:
@@ -251,11 +252,11 @@ def progress_markdown(project: Project, s: ProgressSummary) -> str:
         f"- **Tasks:** {len(s.done)} done · {len(s.in_progress)} in progress · "
         f"{len(s.blocked)} blocked · {len(project.tasks)} total", "",
         "### Milestones", "",
-        "| | Milestone | Target | Forecast | Tasks done |",
-        "|-|-----------|--------|----------|-----------:|",
+        "| Status | Milestone | Target | Forecast | Tasks done |",
+        "|--------|-----------|--------|----------|-----------:|",
     ]
     for m in s.milestones:
-        lines.append(f"| {_ICON[m.status]} | {m.name} | {m.target} | {m.forecast or '—'} | "
+        lines.append(f"| {_LABEL[m.status]} | {m.name} | {m.target} | {m.forecast or '—'} | "
                      f"{m.tasks_done}/{m.tasks_total} |")
 
     def section(title: str, tasks: list[Task], extra) -> None:

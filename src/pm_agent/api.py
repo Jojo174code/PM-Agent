@@ -24,6 +24,14 @@ from .models import Project, ProjectInput, RiskStatus, TaskStatus
 from .store import Store
 
 app = FastAPI(title="PM-Agent API")
+
+_EMOJI = __import__("re").compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\u2B50\u2B55\uFE0F\u200D]")
+
+
+def no_emoji(text: str) -> str:
+    """The UI never shows emoji: strip them from stored or model-written text."""
+    return _EMOJI.sub("", text).replace("  ", " ")
 _jobs: dict[str, dict[str, Any]] = {}
 _pool = ThreadPoolExecutor(max_workers=2)
 _sessions: dict[str, Any] = {}
@@ -308,14 +316,14 @@ def create_report(pid: str, body: AsOf) -> dict[str, Any]:
     s = store()
     p = s.get(pid)
     r = generate_report(p, body.as_of or date.today(), store=s, model=body.model)
-    return r.model_dump(mode="json")
+    return {**r.model_dump(mode="json"), "markdown": no_emoji(r.markdown)}
 
 
 @app.get("/api/projects/{pid}/reports/{as_of}")
 def get_report(pid: str, as_of: date) -> dict[str, Any]:
     for r in store().get(pid).reports:
         if r.as_of == as_of:
-            return r.model_dump(mode="json")
+            return {**r.model_dump(mode="json"), "markdown": no_emoji(r.markdown)}
     raise HTTPException(404, f"No report for {as_of}")
 
 
@@ -339,7 +347,7 @@ def chat(pid: str, body: ChatIn) -> dict[str, Any]:
             session = _sessions[key] = AgentSession(pid, as_of=body.as_of, model=body.model)
     n = len(session.actions)
     answer = session.ask(body.message)
-    return {"answer": answer, "actions": session.actions[n:]}
+    return {"answer": no_emoji(answer), "actions": session.actions[n:]}
 
 
 # ---------------------------------------------------------------- frontend
@@ -351,4 +359,7 @@ if DIST.exists():
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
         f = DIST / path
-        return FileResponse(f if path and f.is_file() else DIST / "index.html")
+        if path and f.is_file():
+            return FileResponse(f)
+        # index.html must not be cached, or browsers keep loading an old build
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})

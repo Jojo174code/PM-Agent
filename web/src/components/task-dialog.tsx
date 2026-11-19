@@ -119,7 +119,7 @@ export function TaskDialog({ task, data, asOf, onClose }: {
             <div className="flex flex-wrap gap-1.5">{deps.map((d) => (
               <span key={d.id} className="rounded-md border px-2 py-0.5 text-xs">
                 <span className="font-mono text-muted-foreground">{d.id}</span> {d.name}
-                {d.status === "done" ? " ✓" : ""}</span>))}</div>
+                {d.status === "done" ? " (done)" : ""}</span>))}</div>
           </div>
         )}
         {task.notes && (

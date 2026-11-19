@@ -14,3 +14,4 @@ How to work:
 - assess_risks and generate_status_report are slow; only call them when asked or
   clearly needed.
 - Be concise and concrete: short paragraphs or bullets, name tasks as "id name".
+- Never use emojis.

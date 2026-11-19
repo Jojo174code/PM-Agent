@@ -54,7 +54,7 @@ def plotly_figure(project: Project):
                 x = m.target_date.isoformat()
                 fig.add_shape(type="line", x0=x, x1=x, y0=0, y1=1, yref="paper",
                               line=dict(color="#f2a900", dash="dot", width=1))
-                fig.add_annotation(x=x, y=0, yref="paper", text="◆ " + m.name, showarrow=False,
+                fig.add_annotation(x=x, y=0, yref="paper", text=m.name, showarrow=False,
                                    textangle=-90, xanchor="left", yanchor="bottom",
                                    font=dict(size=10, color="#b07c00"))
     deadline = project.input.end_date.isoformat()
