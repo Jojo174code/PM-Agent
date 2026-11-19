@@ -144,15 +144,17 @@ class MilestoneStatus:
 
 def milestone_status(project: Project, as_of: date) -> list[MilestoneStatus]:
     """A milestone covers every task the baseline planned to finish by its
-    target date. Its forecast is the latest forecast finish of those tasks."""
+    target date; the final milestone (delivery) covers all tasks, so work the
+    baseline planned after the last target is not lost. A milestone's forecast
+    is the latest forecast finish of its tasks."""
     if not project.charter:
         return []
+    dated = [m for m in project.charter.milestones if m.target_date]
+    last = max(dated, key=lambda m: m.target_date) if dated else None
     out = []
-    for m in project.charter.milestones:
-        if m.target_date is None:
-            continue
+    for m in dated:
         ts = [t for t in project.tasks
-              if t.baseline_finish and t.baseline_finish <= m.target_date]
+              if m is last or (t.baseline_finish and t.baseline_finish <= m.target_date)]
         if not ts:
             out.append(MilestoneStatus(m.name, m.target_date, None, "no_tasks", 0, 0))
             continue

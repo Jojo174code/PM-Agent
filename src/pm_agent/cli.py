@@ -164,6 +164,55 @@ def assign_cmd(project_id: str, task_id: str,
     typer.echo(f"{t.id} -> {t.assignee}; finish now {result.finish_after}.")
 
 
+@app.command()
+def risks(project_id: str,
+          as_of: str = typer.Option(None, help="Status date (adds progress-based rules)"),
+          refresh: bool = typer.Option(False, help="Regenerate AI-identified risks"),
+          no_llm: bool = typer.Option(False, "--no-llm", help="Rule-based detection only"),
+          model: str = typer.Option(None, help="OpenRouter model slug"),
+          out: str = typer.Option(None, help="Write the register as Markdown")) -> None:
+    """Update and show the risk register (rules + AI risks and mitigations)."""
+    from .risks import assess, register_markdown
+
+    store = Store()
+    project = store.get(project_id)
+    stats = assess(project, as_of=_date(as_of), use_llm=not no_llm, refresh_llm=refresh,
+                   model=model)
+    store.save(project)
+    md = register_markdown(project)
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(md)
+    typer.echo(f"Rules: {stats['rule_new']} new, {stats['rule_closed']} closed · "
+               f"AI: {stats['llm_new']} new risks, {stats['mitigated']} mitigations · "
+               f"LLM ${llm.STATS['cost_usd']:.4f}")
+
+
+@app.command()
+def report(project_id: str,
+           as_of: str = typer.Option(None, help="Status date (default: today)"),
+           model: str = typer.Option(None, help="OpenRouter model slug"),
+           out: str = typer.Option(None, help="Write the report as Markdown")) -> None:
+    """Generate the weekly status report (facts from data, narrative by the LLM)."""
+    from .reporting import generate_report
+
+    store = Store()
+    project = store.get(project_id)
+    r = generate_report(project, _date(as_of) or date.today(), store=store, model=model)
+    if out:
+        with open(out, "w") as f:
+            f.write(r.markdown)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(r.markdown)
+    note = f", {len(r.grounding_issues)} unverified claims" if r.grounding_issues else ""
+    typer.echo(f"Status {r.rag.upper()}{note} · LLM {llm.STATS['calls']:.0f} calls, "
+               f"${llm.STATS['cost_usd']:.4f}")
+
+
 def _write_charts(project, path: str) -> None:
     from .gantt import plotly_figure
     from .resources import utilization_figure
