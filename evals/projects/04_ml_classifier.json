@@ -1,0 +1,40 @@
+{
+  "name": "Support Ticket Router",
+  "description": "Machine-learning service that classifies incoming customer support tickets into 12 categories and urgency levels and routes them in Zendesk. Includes labeling 5,000 historical tickets, training and evaluating a fine-tuned transformer classifier, a FastAPI inference service on AWS SageMaker, a Zendesk webhook integration, monitoring for drift, and a human-review fallback for low-confidence predictions.",
+  "budget": 120000,
+  "start_date": "2027-01-18",
+  "end_date": "2027-05-28",
+  "team": [
+    {
+      "name": "Dr. Chen",
+      "role": "ML engineer",
+      "skills": [
+        "python",
+        "pytorch",
+        "nlp",
+        "aws"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Jo",
+      "role": "Backend developer",
+      "skills": [
+        "python",
+        "fastapi",
+        "aws"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Nia",
+      "role": "Data analyst",
+      "skills": [
+        "sql",
+        "labeling",
+        "python"
+      ],
+      "hours_per_week": 30
+    }
+  ]
+}

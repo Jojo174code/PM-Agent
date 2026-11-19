@@ -1,0 +1,48 @@
+{
+  "name": "Legacy CRM Migration",
+  "description": "Migrate a 12-year-old on-premise CRM (PHP 5, MySQL, 2M customer records) to Salesforce: data mapping and cleansing, migrating custom workflows to Salesforce Flows, integrating with the billing system via MuleSoft, user acceptance testing with 3 sales teams, training, cutover with a rollback plan, and decommissioning the old servers.",
+  "budget": 140000,
+  "start_date": "2027-01-25",
+  "end_date": "2027-06-04",
+  "team": [
+    {
+      "name": "Paula",
+      "role": "Salesforce architect",
+      "skills": [
+        "salesforce",
+        "apex",
+        "flows"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Dev",
+      "role": "Integration developer",
+      "skills": [
+        "mulesoft",
+        "java",
+        "sql"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Tom",
+      "role": "Data migration specialist",
+      "skills": [
+        "sql",
+        "etl",
+        "data-quality"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Lucy",
+      "role": "Business analyst / trainer",
+      "skills": [
+        "requirements",
+        "training"
+      ],
+      "hours_per_week": 30
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Arena Multiplayer Backend",
+  "description": "Backend for a mobile multiplayer arena game: player accounts, matchmaking by skill rating, real-time game sessions over WebSockets for up to 8 players, leaderboards, an in-game store with virtual currency, anti-cheat validation of match results, and live-ops admin tools. Elixir/Phoenix, PostgreSQL, Redis, hosted on Fly.io. Must handle 20,000 concurrent players at launch.",
+  "budget": 150000,
+  "start_date": "2027-02-15",
+  "end_date": "2027-08-13",
+  "team": [
+    {
+      "name": "Kai",
+      "role": "Backend lead",
+      "skills": [
+        "elixir",
+        "postgresql",
+        "redis"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Zoe",
+      "role": "Backend developer",
+      "skills": [
+        "elixir",
+        "websockets"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Finn",
+      "role": "Tools developer",
+      "skills": [
+        "react",
+        "typescript",
+        "elixir"
+      ],
+      "hours_per_week": 30
+    },
+    {
+      "name": "Mira",
+      "role": "QA / load testing",
+      "skills": [
+        "testing",
+        "load-testing"
+      ],
+      "hours_per_week": 30
+    }
+  ]
+}

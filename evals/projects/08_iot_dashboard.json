@@ -1,0 +1,30 @@
+{
+  "name": "Greenhouse Monitor",
+  "description": "IoT system for a commercial greenhouse: firmware for 40 ESP32 sensor nodes (temperature, humidity, soil moisture), MQTT ingestion into a time-series database, alert rules with SMS notifications, a web dashboard with live and historical charts, and remote control of irrigation valves with safety interlocks. AWS IoT Core, Timestream, React dashboard.",
+  "budget": 60000,
+  "start_date": "2027-03-01",
+  "end_date": "2027-07-30",
+  "team": [
+    {
+      "name": "Hugo",
+      "role": "Embedded engineer",
+      "skills": [
+        "c",
+        "esp32",
+        "mqtt"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Sara",
+      "role": "Full-stack developer",
+      "skills": [
+        "react",
+        "typescript",
+        "aws",
+        "node"
+      ],
+      "hours_per_week": 40
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Invoice API Platform",
+  "description": "Multi-tenant SaaS REST API for generating, sending and tracking invoices: tenant onboarding, API keys and OAuth2, PDF generation, email delivery with bounce handling, payment status webhooks from Stripe, rate limiting, usage-based billing, OpenAPI docs and a developer portal. Go services on Kubernetes (EKS), PostgreSQL, Redis. SOC 2 readiness required.",
+  "budget": 250000,
+  "start_date": "2027-01-04",
+  "end_date": "2027-07-02",
+  "team": [
+    {
+      "name": "Ivan",
+      "role": "Tech lead",
+      "skills": [
+        "go",
+        "kubernetes",
+        "postgresql",
+        "aws"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Lena",
+      "role": "Backend developer",
+      "skills": [
+        "go",
+        "postgresql"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Marcus",
+      "role": "Backend developer",
+      "skills": [
+        "go",
+        "redis"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Aisha",
+      "role": "DevOps / security",
+      "skills": [
+        "kubernetes",
+        "aws",
+        "security"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Ben",
+      "role": "Frontend developer",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Rosa",
+      "role": "QA engineer",
+      "skills": [
+        "testing",
+        "automation"
+      ],
+      "hours_per_week": 40
+    }
+  ]
+}

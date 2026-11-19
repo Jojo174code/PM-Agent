@@ -1,0 +1,28 @@
+{
+  "name": "Conference Check-in App",
+  "description": "Check-in app for a 3,000-attendee tech conference: attendee import from the ticketing platform, QR badge scanning on iPads (offline-capable), badge printing integration, session room capacity tracking, and a live dashboard for organizers. React Native for iPad, Supabase backend. The conference date is fixed, so the deadline cannot move.",
+  "budget": 25000,
+  "start_date": "2027-03-01",
+  "end_date": "2027-04-09",
+  "team": [
+    {
+      "name": "Alex",
+      "role": "Mobile developer",
+      "skills": [
+        "react-native",
+        "typescript"
+      ],
+      "hours_per_week": 40
+    },
+    {
+      "name": "Jamie",
+      "role": "Backend developer",
+      "skills": [
+        "supabase",
+        "postgresql",
+        "typescript"
+      ],
+      "hours_per_week": 20
+    }
+  ]
+}
