@@ -20,7 +20,8 @@ from pydantic import BaseModel, Field
 from . import llm
 from .models import Project, Risk, RiskStatus, TaskStatus
 from .planning import describe
-from .scheduling import EPS, WorkCalendar
+from .resources import member_load
+from .scheduling import EPS
 from .tracking import ProgressSummary, summarize
 
 
@@ -35,20 +36,6 @@ class Finding:
     probability: int
     impact: int
     evidence: str
-
-
-def _member_load(project: Project) -> dict[str, tuple[float, float]]:
-    """member -> (assigned effort, capacity to deadline) in person-days."""
-    cal = WorkCalendar(project.input.start_date, project.input.holidays)
-    span = cal.workdays_between(project.input.start_date, project.input.end_date)
-    effort: dict[str, float] = defaultdict(float)
-    for t in project.tasks:
-        if t.assignee and t.status != TaskStatus.done:
-            effort[t.assignee] += t.duration_days * (1 - t.percent_complete / 100)
-    out = {}
-    for m in project.input.team:
-        out[m.name] = (effort[m.name], span * m.hours_per_week / 40)
-    return out
 
 
 def detect(project: Project, progress: ProgressSummary | None = None) -> list[Finding]:
@@ -68,15 +55,16 @@ def detect(project: Project, progress: ProgressSummary | None = None) -> list[Fi
             f"deadline {project.input.end_date}."))
 
     # 2. Over-allocated people (remaining effort vs capacity to the deadline)
-    for name, (effort, cap) in _member_load(project).items():
-        if cap and effort / cap > 0.9:
-            ratio = effort / cap
+    for name, L in member_load(project).items():
+        effort, cap, ratio = L["remaining"], L["capacity"], L["load"]
+        if effort > 0 and ratio > 0.9:
             found.append(Finding(
                 f"overallocated:{name}", "overallocated_member",
                 f"{name} is over-allocated" if ratio > 1 else f"{name} is near full capacity",
                 "resources", 4 if ratio > 1 else 3, 4 if ratio > 1 else 3,
                 f"{name} has {effort:.1f} person-days of remaining work against "
-                f"{cap:.1f} available before the deadline ({ratio:.0%})."))
+                f"{cap:.1f} available before the deadline"
+                + (f" ({ratio:.0%})." if cap else " (no capacity left).")))
 
     # 3. Skills nobody on the team has
     gaps = Counter(t.skill for t in open_tasks if t.skill and t.skill.lower() not in team_skills)

@@ -231,14 +231,31 @@ def weekly_utilization(project: Project) -> tuple[list[date], dict[str, list[flo
     return weeks, util
 
 
+def member_load(project: Project, as_of: date | None = None) -> dict[str, dict[str, float]]:
+    """Per member: total effort, remaining effort, remaining capacity to the
+    deadline (from the status date) and load = remaining / capacity."""
+    cal = WorkCalendar(project.input.start_date, project.input.holidays)
+    as_of = as_of or (project.schedule.status_date if project.schedule else None)
+    start = max(as_of, project.input.start_date) if as_of else project.input.start_date
+    span = (cal.workdays_between(start, project.input.end_date)
+            if start <= project.input.end_date else 0)
+    out = {}
+    for m in project.input.team:
+        mine = [t for t in project.tasks if t.assignee == m.name]
+        total = sum(t.duration_days for t in mine)
+        remaining = sum(t.duration_days * (1 - t.percent_complete / 100) for t in mine
+                        if t.status != TaskStatus.done)
+        cap = span * m.hours_per_week / 40
+        out[m.name] = {"tasks": len(mine), "open": sum(t.status != TaskStatus.done for t in mine),
+                       "total": total, "remaining": remaining, "capacity": cap,
+                       "load": remaining / cap if cap else (float("inf") if remaining else 0.0)}
+    return out
+
+
 def workload_markdown(project: Project, result: LevelResult | None = None) -> str:
     weeks, util = weekly_utilization(project)
-    effort: dict[str, float] = {}
-    for t in project.tasks:
-        if t.assignee:
-            effort[t.assignee] = effort.get(t.assignee, 0) + t.duration_days
-    cal = WorkCalendar(project.input.start_date, project.input.holidays)
-    span = cal.workdays_between(project.input.start_date, project.input.end_date)
+    loads = member_load(project)
+    as_of = project.schedule.status_date if project.schedule else None
     lines = ["## Resource allocation", ""]
     if result:
         lines += [f"- **Finish before leveling:** {result.finish_before} · "
@@ -246,15 +263,19 @@ def workload_markdown(project: Project, result: LevelResult | None = None) -> st
                   f"**deadline:** {project.input.end_date}",
                   "- **Peak daily load before leveling** (1 = fully booked): "
                   + ", ".join(f"{m} {v:g}" for m, v in result.peak_load_before.items()), ""]
-    lines += ["| Member | Role | FTE | Tasks | Effort (person-days) | Capacity to deadline | Load |",
-              "|--------|------|----:|------:|---------------------:|---------------------:|-----:|"]
+    lines += [f"Load = remaining effort ÷ capacity from {as_of or project.input.start_date} "
+              f"to the deadline ({project.input.end_date}).", "",
+              "| Member | Role | FTE | Open/total tasks | Remaining effort (pd) | "
+              "Capacity to deadline (pd) | Load |",
+              "|--------|------|----:|-----------------:|----------------------:|"
+              "--------------------------:|-----:|"]
     for m in project.input.team:
-        f = m.hours_per_week / 40
-        n = sum(t.assignee == m.name for t in project.tasks)
-        e = effort.get(m.name, 0)
-        cap = span * f
-        lines.append(f"| {m.name} | {m.role} | {f:.2f} | {n} | {e:.1f} | {cap:.0f} | "
-                     f"{100 * e / cap if cap else 0:.0f}% |")
+        L = loads[m.name]
+        load = "∞" if L["load"] == float("inf") else f"{100 * L['load']:.0f}%"
+        flag = " ⚠️" if L["load"] > 1 else ""
+        lines.append(f"| {m.name} | {m.role} | {m.hours_per_week / 40:.2f} | "
+                     f"{L['open']:.0f}/{L['tasks']:.0f} | {L['remaining']:.1f} | "
+                     f"{L['capacity']:.1f} | {load}{flag} |")
     if result and result.skill_gaps:
         lines += ["", "### Skill gaps", "",
                   "Nobody on the team lists these skills; tasks were given to the "

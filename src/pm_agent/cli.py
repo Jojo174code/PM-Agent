@@ -213,6 +213,30 @@ def report(project_id: str,
                f"${llm.STATS['cost_usd']:.4f}")
 
 
+@app.command()
+def chat(project_id: str,
+         message: str = typer.Argument(None, help="One-shot question (omit for interactive)"),
+         as_of: str = typer.Option(None, help="Status date (default: today)"),
+         model: str = typer.Option(None, help="OpenRouter model slug")) -> None:
+    """Talk to the PM agent about a project (natural-language updates and questions)."""
+    from .agent import AgentSession
+
+    session = AgentSession(project_id, as_of=_date(as_of) or date.today(), model=model)
+    if message:
+        typer.echo(session.ask(message))
+        return
+    typer.echo(f"PM-Agent on {session._load().name}, status date {session.as_of}. "
+               "Ctrl-D to quit.")
+    while True:
+        try:
+            text = input("\nyou> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if text:
+            typer.echo("\n" + session.ask(text))
+    typer.echo(f"\nLLM: {llm.STATS['calls']:.0f} calls, ${llm.STATS['cost_usd']:.4f}")
+
+
 def _write_charts(project, path: str) -> None:
     from .gantt import plotly_figure
     from .resources import utilization_figure
