@@ -18,6 +18,25 @@ uv run pytest -m live     # tests that call OpenRouter
 
 ## Usage
 
+### Web app
+
+```bash
+uv run pm-agent ui        # opens http://localhost:8501
+```
+
+Tabs: Overview (KPIs, milestones, attention list) · Plan · Schedule (Gantt) ·
+Resources (load + heatmap) · Tracking (edit progress) · Risks · Reports ·
+Assistant (chat with the PM agent).
+
+### Chat with the agent
+
+```bash
+uv run pm-agent chat <id> --as-of 2027-02-24 "Ana finished the organizer API yesterday"
+uv run pm-agent chat <id>          # interactive
+```
+
+### Command line
+
 ```bash
 # Plan: charter, scope, WBS, CPM schedule, baseline
 uv run pm-agent new examples/campus_events.json --out plan.md
