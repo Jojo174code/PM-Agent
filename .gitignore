@@ -8,3 +8,4 @@ llm_calls.jsonl
 .pytest_cache/
 web/node_modules/
 web/dist/
+web/*.tsbuildinfo
