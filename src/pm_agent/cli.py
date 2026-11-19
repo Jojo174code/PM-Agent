@@ -238,12 +238,26 @@ def chat(project_id: str,
 
 
 @app.command()
-def ui(port: int = typer.Option(8501, help="Port for the web UI")) -> None:
+def ui(port: int = typer.Option(None, help="Port (default: first free from 8501)")) -> None:
     """Open the Streamlit web app."""
+    import socket
     import subprocess
     import sys
     from pathlib import Path
 
+    def free(p: int) -> bool:
+        with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as sock:
+            return sock.connect_ex(("::1", p)) != 0 and _free4(p)
+
+    def _free4(p: int) -> bool:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            return sock.connect_ex(("127.0.0.1", p)) != 0
+
+    if port is None:
+        port = next(p for p in range(8501, 8600) if free(p))
+    elif not free(port):
+        raise typer.BadParameter(f"port {port} is already in use")
+    typer.echo(f"PM-Agent UI: http://localhost:{port}")
     app_path = Path(__file__).with_name("app.py")
     raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(app_path),
                                       "--server.port", str(port)]))
