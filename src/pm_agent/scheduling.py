@@ -74,7 +74,20 @@ class WorkCalendar:
         return self.index_of(end + timedelta(days=1)) - self.index_of(start)
 
 
-def topo_order(tasks: list[Task]) -> list[Task]:
+def preds(t: Task, resource_links: bool = True) -> list[str]:
+    """Logical dependencies plus (optionally) the assignee's previous task."""
+    if not resource_links or not t.resource_after:
+        return t.depends_on
+    return t.depends_on + [r for r in t.resource_after if r not in t.depends_on]
+
+
+def durations(project: Project) -> dict[str, float]:
+    """Working days each task takes: effort / assignee FTE (40 h/week = 1.0)."""
+    fte = {m.name: m.hours_per_week / 40 for m in project.input.team}
+    return {t.id: t.duration_days / fte.get(t.assignee or "", 1.0) for t in project.tasks}
+
+
+def topo_order(tasks: list[Task], resource_links: bool = True) -> list[Task]:
     """Kahn's algorithm. Raises ScheduleError on unknown deps or cycles."""
     by_id = {t.id: t for t in tasks}
     if len(by_id) != len(tasks):
@@ -82,7 +95,7 @@ def topo_order(tasks: list[Task]) -> list[Task]:
     indeg = {t.id: 0 for t in tasks}
     succ: dict[str, list[str]] = defaultdict(list)
     for t in tasks:
-        for d in t.depends_on:
+        for d in preds(t, resource_links):
             if d not in by_id:
                 raise ScheduleError(f"Task {t.id} depends on unknown task {d!r}.")
             succ[d].append(t.id)
@@ -98,32 +111,38 @@ def topo_order(tasks: list[Task]) -> list[Task]:
                 queue.append(v)
     if len(order) != len(tasks):
         stuck = sorted(k for k, v in indeg.items() if v > 0)
-        raise ScheduleError(f"Dependency cycle among tasks: {', '.join(stuck)}")
+        hint = " (re-run resource leveling)" if resource_links and any(
+            t.resource_after for t in tasks) else ""
+        raise ScheduleError(f"Dependency cycle among tasks: {', '.join(stuck)}{hint}")
     return order
 
 
 def cpm(tasks: list[Task], *, floor: float = 0.0,
-        pinned: dict[str, tuple[float, float]] | None = None) -> dict[str, dict[str, float]]:
+        pinned: dict[str, tuple[float, float]] | None = None,
+        dur: dict[str, float] | None = None,
+        resource_links: bool = True) -> dict[str, dict[str, float]]:
     """Forward/backward pass. Returns {id: {es, ef, ls, lf, float}} in workdays.
 
     floor:  no unpinned task may start before this index (the status date).
     pinned: tasks whose (es, ef) are already known from actual progress.
+    dur:    working-day durations (default: duration_days, i.e. 1.0 FTE).
     Float is lf - ef, so it is also meaningful for pinned tasks."""
     pinned = pinned or {}
-    order = topo_order(tasks)
+    dur = dur or {t.id: t.duration_days for t in tasks}
+    order = topo_order(tasks, resource_links)
     es: dict[str, float] = {}
     ef: dict[str, float] = {}
     for t in order:
         if t.id in pinned:
             es[t.id], ef[t.id] = pinned[t.id]
         else:
-            es[t.id] = max([floor] + [ef[d] for d in t.depends_on])
-            ef[t.id] = es[t.id] + t.duration_days
+            es[t.id] = max([floor] + [ef[d] for d in preds(t, resource_links)])
+            ef[t.id] = es[t.id] + dur[t.id]
     finish = max(ef.values(), default=0.0)
 
     succ: dict[str, list[str]] = defaultdict(list)
     for t in tasks:
-        for d in t.depends_on:
+        for d in preds(t, resource_links):
             succ[d].append(t.id)
     ls: dict[str, float] = {}
     lf: dict[str, float] = {}
@@ -134,8 +153,10 @@ def cpm(tasks: list[Task], *, floor: float = 0.0,
                    "float": round(lf[t.id] - ef[t.id], 6)} for t in order}
 
 
-def _progress_pins(project: Project, cal: WorkCalendar, floor: float) -> dict[str, tuple[float, float]]:
+def progress_pins(project: Project, cal: WorkCalendar, floor: float,
+                  dur: dict[str, float] | None = None) -> dict[str, tuple[float, float]]:
     """(es, ef) for tasks that have started, from their actual dates/progress."""
+    dur = dur or durations(project)
     pins: dict[str, tuple[float, float]] = {}
     for t in project.tasks:
         if t.status == TaskStatus.done:
@@ -146,9 +167,18 @@ def _progress_pins(project: Project, cal: WorkCalendar, floor: float) -> dict[st
             pins[t.id] = (s_idx, max(cal.index_of(end + timedelta(days=1)), s_idx + 0.5))
         elif t.status in (TaskStatus.in_progress, TaskStatus.blocked) or t.percent_complete > 0:
             s_idx = cal.index_of(t.actual_start) if t.actual_start else floor
-            remaining = t.duration_days * (1 - t.percent_complete / 100)
+            remaining = dur[t.id] * (1 - t.percent_complete / 100)
             pins[t.id] = (s_idx, max(floor, s_idx) + max(remaining, 0.5 if remaining else 0))
     return pins
+
+
+def compute_times(project: Project, as_of: date | None = None) -> dict[str, dict[str, float]]:
+    """CPM times in working-day units, honoring progress, FTE and resource links."""
+    cal = WorkCalendar(project.input.start_date, project.input.holidays)
+    floor = float(cal.index_of(as_of)) if as_of else 0.0
+    dur = durations(project)
+    return cpm(project.tasks, floor=floor, pinned=progress_pins(project, cal, floor, dur),
+               dur=dur)
 
 
 def schedule_project(project: Project, as_of: date | None = None) -> ScheduleSummary:
@@ -162,8 +192,7 @@ def schedule_project(project: Project, as_of: date | None = None) -> ScheduleSum
         raise ScheduleError("Project has no tasks; generate a WBS first.")
     inp = project.input
     cal = WorkCalendar(inp.start_date, inp.holidays)
-    floor = float(cal.index_of(as_of)) if as_of else 0.0
-    times = cpm(project.tasks, floor=floor, pinned=_progress_pins(project, cal, floor))
+    times = compute_times(project, as_of)
 
     for t in project.tasks:
         v = times[t.id]
@@ -186,6 +215,7 @@ def schedule_project(project: Project, as_of: date | None = None) -> ScheduleSum
         overrun_workdays=round(max(0.0, duration - available), 2),
         status_date=as_of,
         baseline_finish=previous.baseline_finish if previous else None,
+        resource_leveled=any(t.resource_after for t in project.tasks),
     )
     project.schedule = summary
     return summary
@@ -211,16 +241,18 @@ def schedule_markdown(project: Project) -> str:
         f"**Deadline:** {project.input.end_date}",
         "",
         (f"⚠️ **Overruns the deadline by {s.overrun_workdays:g} working days.**"
-         if s.overrun_workdays > 0 else "✅ Fits within the deadline (before resource leveling)."),
+         if s.overrun_workdays > 0 else "✅ Fits within the deadline"
+         + (" (resource-leveled)." if s.resource_leveled else " (before resource leveling).")),
         "",
         f"**Critical tasks — zero float ({len(s.critical_path)}), in dependency order:** "
         + ", ".join(s.critical_path),
         "",
-        "| ID | Task | Days | Start | Finish | Float | Depends on |",
-        "|----|------|-----:|-------|--------|------:|------------|",
+        "| ID | Task | Effort (d) | Assignee | Start | Finish | Float | Depends on |",
+        "|----|------|-----------:|----------|-------|--------|------:|------------|",
     ]
     for t in topo_order(project.tasks):
         crit = "**" if (t.total_float or 0) <= EPS else ""
-        lines.append(f"| {crit}{t.id}{crit} | {t.name} | {t.duration_days:g} | {t.early_start} | "
+        lines.append(f"| {crit}{t.id}{crit} | {t.name} | {t.duration_days:g} | "
+                     f"{t.assignee or '—'} | {t.early_start} | "
                      f"{t.early_finish} | {t.total_float:g} | {', '.join(t.depends_on)} |")
     return "\n".join(lines)
