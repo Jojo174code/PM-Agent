@@ -37,7 +37,9 @@ _log_lock = threading.Lock()
 
 
 class LLMError(RuntimeError):
-    pass
+    def __init__(self, message: str, raw: str = ""):
+        super().__init__(message)
+        self.raw = raw  # last model output, for diagnosing validation failures
 
 
 def client() -> OpenAI:
@@ -196,7 +198,8 @@ def structured_with_issues(messages: list[dict[str, Any]], schema: type[T], *,
         ]
     if accept_failed_check and last_obj is not None:
         return last_obj, last_issues
-    raise LLMError(f"{schema.__name__}: no valid output after {retries + 1} attempts: {last_err}")
+    raise LLMError(f"{schema.__name__}: no valid output after {retries + 1} attempts: {last_err}",
+                   raw=locals().get("raw", ""))
 
 
 def structured(messages: list[dict[str, Any]], schema: type[T], *,

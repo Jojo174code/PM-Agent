@@ -35,6 +35,25 @@ REPORT_REPEATS = 3
 AGENT_REPEATS = 3
 
 _write_lock = threading.Lock()
+_stop = threading.Event()
+
+# Errors that say nothing about the model (billing, rate limits, outages): such runs
+# are not counted as done, so a resumed run retries them.
+INFRA_MARKERS = ("Error code: 402", "Error code: 429", "Error code: 502", "Error code: 503",
+                 "unreachable", "timed out", "Connection error")
+
+
+def infra_error(rec: dict) -> bool:
+    return any(m in str(rec.get("error", "")) for m in INFRA_MARKERS)
+
+
+def _err(e: Exception) -> dict:
+    out = {"error": str(e)[:500]}
+    if getattr(e, "raw", ""):
+        out["raw_tail"] = e.raw[-2000:]
+    if "Error code: 402" in str(e):
+        _stop.set()   # out of credits: stop starting new runs
+    return out
 
 
 def slug(model: str) -> str:
@@ -129,7 +148,7 @@ def run_plan(model: str, project_file: Path, out: Path, log_path: Path) -> dict:
     try:
         p = plan_project(inp, model=model)
     except Exception as e:  # validation never passed, provider error, ...
-        rec.update(ok=False, error=str(e)[:500], wall_s=round(time.monotonic() - t0, 1),
+        rec.update(ok=False, **_err(e), wall_s=round(time.monotonic() - t0, 1),
                    usage=usage(log_path, run_id))
         return rec
     rec["wall_s"] = round(time.monotonic() - t0, 1)
@@ -182,7 +201,7 @@ def run_report(model: str, rep: int, out: Path, log_path: Path) -> dict:
     try:
         narrative, issues = write_narrative(facts, model=model)
     except Exception as e:
-        rec.update(ok=False, error=str(e)[:500], usage=usage(log_path, run_id))
+        rec.update(ok=False, **_err(e), usage=usage(log_path, run_id))
         return rec
     rec["wall_s"] = round(time.monotonic() - t0, 1)
     rec["usage"] = usage(log_path, run_id)
@@ -221,7 +240,7 @@ def run_agent(model: str, scenario, rep: int, out: Path, log_path: Path) -> dict
         try:
             answer = session.ask(scenario.message)
         except Exception as e:
-            rec.update(ok=False, passed=False, error=str(e)[:500], usage=usage(log_path, run_id))
+            rec.update(ok=False, passed=False, **_err(e), usage=usage(log_path, run_id))
             return rec
         after = store.get(base.id)
     passed, why = scenario.check(before, after, answer)
@@ -254,7 +273,8 @@ def main() -> None:
     if runs_path.exists():
         for line in runs_path.read_text().splitlines():
             r = json.loads(line)
-            done.add((r["suite"], r["model"], r["case"], r.get("rep")))
+            if not infra_error(r):
+                done.add((r["suite"], r["model"], r["case"], r.get("rep")))
 
     from agent_scenarios import SCENARIOS
 
@@ -279,11 +299,18 @@ def main() -> None:
 
     t_start = time.monotonic()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(fn, *a): key for key, fn, a in todo}
+        def guarded(fn, *a):
+            if _stop.is_set():
+                return None
+            return fn(*a)
+
+        futs = {pool.submit(guarded, fn, *a): key for key, fn, a in todo}
         for i, fut in enumerate(as_completed(futs), 1):
             key = futs[fut]
             try:
                 rec = fut.result()
+                if rec is None:   # skipped after running out of credits
+                    continue
             except Exception:
                 rec = {"suite": key[0], "model": key[1], "case": key[2], "rep": key[3], "ok": False,
                        "error": traceback.format_exc()[-800:]}
@@ -293,6 +320,9 @@ def main() -> None:
                 ("ok" if rec.get("ok") else "ERROR")
             print(f"[{i}/{len(todo)} {time.monotonic() - t_start:6.0f}s] {key[0]:6} {slug(key[1]):18} "
                   f"{key[2]:22} {status} ${rec.get('usage', {}).get('cost_usd', 0):.3f}", flush=True)
+    if _stop.is_set():
+        print("STOPPED: OpenRouter credits exhausted (402). Add credits and re-run the same "
+              "command; finished runs are kept.", flush=True)
     print("done", flush=True)
 
 

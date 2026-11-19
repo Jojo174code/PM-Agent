@@ -44,8 +44,19 @@ def pct(n, d):
     return round(100 * n / d, 1) if d else None
 
 
-def load(out: Path) -> list[dict]:
-    return [json.loads(line) for line in (out / "runs.jsonl").read_text().splitlines()]
+INFRA_MARKERS = ("Error code: 402", "Error code: 429", "Error code: 502", "Error code: 503",
+                 "unreachable", "timed out", "Connection error")
+
+
+def load(out: Path) -> tuple[list[dict], int]:
+    """Latest record per run key; runs that failed for infrastructure reasons
+    (credits, rate limits, outages) are excluded and counted separately."""
+    latest: dict[tuple, dict] = {}
+    for line in (out / "runs.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        latest[(r["suite"], r["model"], r["case"], r.get("rep"))] = r
+    infra = [r for r in latest.values() if any(m in str(r.get("error", "")) for m in INFRA_MARKERS)]
+    return [r for r in latest.values() if r not in infra], len(infra)
 
 
 def aggregate(runs: list[dict], out: Path) -> dict:
@@ -122,7 +133,9 @@ def markdown(res: dict) -> str:
     ms = [m for m in res if not m.startswith("_")]
     t = res["_totals"]
     L = [f"# Evaluation results", "",
-         f"{t['runs']} runs · total spend ${t['cost_usd']:.2f} (judge ${t['judge_cost_usd']:.2f}). "
+         f"{t['runs']} runs · total spend ${t['cost_usd']:.2f} (judge ${t['judge_cost_usd']:.2f})"
+         + (f" · {t['infra_excluded']} runs excluded for infrastructure errors (credits/rate limits)" if t.get('infra_excluded') else "")
+         + ". "
          "Judge scores are 1-5 from a blind LLM judge of a different model family.", "",
          f"## Planning ({max(res[m]['plan']['runs'] for m in ms)} projects per model)", "",
          "| Model | Success | First-pass valid | Judge overall | Specificity | Completeness | Realism | Measurability | Consistency | Work packages | Effort/capacity | Fits deadline (leveled) | Cost/plan | Median time |",
@@ -248,7 +261,9 @@ def fig_agent(res, path):
 
 def main() -> None:
     out = Path(sys.argv[1])
-    res = aggregate(load(out), out)
+    runs, infra = load(out)
+    res = aggregate(runs, out)
+    res["_totals"]["infra_excluded"] = infra
     (out / "summary.json").write_text(json.dumps(res, indent=2))
     figs = out / "figures"
     figs.mkdir(exist_ok=True)

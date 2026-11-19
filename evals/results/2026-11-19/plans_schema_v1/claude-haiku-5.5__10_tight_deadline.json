@@ -1,0 +1,1613 @@
+{
+ "id": "dd48fc1c",
+ "input": {
+  "name": "Conference Check-in App",
+  "description": "Check-in app for a 3,000-attendee tech conference: attendee import from the ticketing platform, QR badge scanning on iPads (offline-capable), badge printing integration, session room capacity tracking, and a live dashboard for organizers. React Native for iPad, Supabase backend. The conference date is fixed, so the deadline cannot move.",
+  "budget": 25000.0,
+  "start_date": "2027-03-01",
+  "end_date": "2027-04-09",
+  "team": [
+   {
+    "name": "Alex",
+    "role": "Mobile developer",
+    "skills": [
+     "react-native",
+     "typescript"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Jamie",
+    "role": "Backend developer",
+    "skills": [
+     "supabase",
+     "postgresql",
+     "typescript"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver a check-in application for a 3,000-attendee tech conference that imports attendees from the ticketing platform, scans QR badges on iPads with offline capability, prints badges, tracks session room capacity, and gives organizers a live dashboard, delivered before the fixed conference date.",
+  "objectives": [
+   "Import 100% of the ticketing platform attendee export (target 3,000 records) into Supabase with zero duplicate attendee IDs and an automated reconciliation report showing matched and unmatched counts",
+   "Scan a valid QR badge on an iPad in under 1.5 seconds median with the device in airplane mode, and sync all offline check-ins to Supabase within 60 seconds of network reconnection without data loss",
+   "Print a badge via the supported thermal label printer in under 5 seconds per badge, with at least 98% first-attempt print success across the rehearsal test run",
+   "Display real-time room occupancy for every session room with updates visible on the organizer dashboard within 5 seconds of a scan",
+   "Deliver the production system to the client on or before 2027-04-07, leaving at least two working days of buffer before 2027-04-09"
+  ],
+  "success_criteria": [
+   "Import of a 3,000-record test export completes in under 10 minutes with 0 failed rows and a reconciliation report delivered to the client",
+   "Offline scan test: 500 consecutive scans with the iPad in airplane mode produce 0 lost or duplicated check-ins after reconnection",
+   "Load test: 10 concurrent iPads scanning and 2 dashboard viewers for 30 minutes with 0 errors and API p95 latency under 800 ms",
+   "Badge print test: 200 consecutive prints on each supported printer model with at least 196 successful on first attempt",
+   "Room capacity counts match a manual headcount in every room within plus or minus 2 percent during the onsite rehearsal",
+   "Production go-live checklist signed off by the client on or before 2027-04-07 with all critical and high-severity defects closed"
+  ],
+  "stakeholders": [
+   "Conference Sponsor and Client: executive owner, approves scope changes and accepts delivery",
+   "Conference Operations Lead: day-to-day client contact, owns attendee data and onsite check-in procedures",
+   "Ticketing Platform Administrator: provides attendee export access and export format details",
+   "Onsite Check-in Staff: primary end users of the iPad app during the event",
+   "Alex (Mobile Developer): React Native iPad application, offline sync, badge printing integration",
+   "Jamie (Backend Developer): Supabase schema, import pipeline, row-level security, real-time dashboard API",
+   "Project Manager: planning, scheduling, risk and stakeholder communication, acceptance coordination",
+   "Event Security or IT Contact: approves network and device policies for the venue"
+  ],
+  "milestones": [
+   {
+    "name": "Requirements and data model locked",
+    "target_date": "2027-03-05",
+    "description": "Ticketing export field mapping, Supabase schema, QR payload format, and printer models confirmed in writing with the client"
+   },
+   {
+    "name": "Attendee import and backend API complete",
+    "target_date": "2027-03-12",
+    "description": "Import pipeline processes a 3,000-record sample export with reconciliation report; core Supabase tables and row-level security in place"
+   },
+   {
+    "name": "Offline scanning and sync working on iPad",
+    "target_date": "2027-03-19",
+    "description": "QR scanning, local queue, and conflict-free sync validated in airplane-mode tests on two iPad models"
+   },
+   {
+    "name": "Badge printing, room capacity, and dashboard complete",
+    "target_date": "2027-03-26",
+    "description": "Badge printing integrated with supported printers; room capacity tracking and live organizer dashboard functional in staging"
+   },
+   {
+    "name": "Load test and onsite rehearsal passed",
+    "target_date": "2027-04-01",
+    "description": "Load test success criteria met and a full-scale rehearsal completed with client check-in staff using the venue network and devices"
+   },
+   {
+    "name": "Production delivery and launch handover",
+    "target_date": "2027-04-07",
+    "description": "Production deployment, device provisioning, runbook and training delivered; client go-live sign-off obtained"
+   }
+  ],
+  "budget_summary": "Total budget 25000 USD: Labor 18500 USD (Alex and Jamie, approximately 240 and 120 hours respectively across six weeks); Infrastructure 1500 USD (Supabase Pro plan, Apple Developer Program enrollment, TestFlight distribution, build service minutes); Tools 700 USD (source control, error monitoring, and test management subscriptions); Test hardware and consumables 1300 USD (two spare iPads for testing, supported printer test units, badge label and ribbon stock for rehearsal); Contingency 3000 USD (held for onsite issues, extra printer or label support, and rework; released only with sponsor approval). Sum equals 25000 USD.",
+  "assumptions": [
+   "The ticketing platform can export attendee data as CSV or via an API with stable attendee IDs and QR payload fields",
+   "Conference venue provides stable Wi-Fi at check-in desks for initial sync, and the offline mode covers outages",
+   "The client supplies the iPads for the event and the thermal label printer models used onsite",
+   "Apple TestFlight distribution is available to the client's staff for installing the app on the iPads",
+   "Attendee personal data is limited to name, email, ticket type, and badge identifiers and is processed under the client's existing privacy terms",
+   "Alex works 40 hours per week and Jamie works 20 hours per week for the full six-week period",
+   "The client provides decisions on badge layout and session room list within the first week"
+  ],
+  "constraints": [
+   "Fixed conference date: the production launch must be complete on or before 2027-04-09 and cannot move",
+   "Fixed timeline of 30 working days from 2027-03-01 to 2027-04-09 with no added headcount",
+   "Total budget capped at 25000 USD including contingency",
+   "Team capacity is two developers only, with Jamie available at 50 percent of a full-time load",
+   "Platform constrained to React Native for iPad and Supabase as backend",
+   "Must run on iPad only; no Android or web check-in support in this release",
+   "Badge printing limited to printer models with a confirmed integration path before the 2027-03-05 milestone"
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "React Native iPad application for iOS with QR badge scanning via camera",
+   "Offline-capable check-in with local storage, queued sync, and conflict handling when connectivity returns",
+   "Attendee import from ticketing platform CSV export or API into Supabase, including validation and reconciliation report",
+   "Supabase schema, row-level security, and authenticated staff roles (check-in staff and organizer)",
+   "Badge printing integration with up to two supported thermal label printer models",
+   "Session room capacity tracking with check-in counts per room and configurable room limits",
+   "Live organizer dashboard showing total check-ins, room occupancy, and scan error counts",
+   "Load testing, offline testing, and onsite rehearsal with the client",
+   "Deployment to production Supabase project, TestFlight distribution to iPads, and staff training session",
+   "Operational runbook for setup, import, device provisioning, and troubleshooting"
+  ],
+  "out_of_scope": [
+   "Ticket sales, payment processing, or refunds (the ticketing platform remains the system of record)",
+   "Changes to the ticketing platform, including custom export fields or webhooks built by the vendor",
+   "Badge design or layout tool; badge templates are supplied by the client in the printer's native format",
+   "Android, Windows, or web-based check-in clients",
+   "Self-service kiosk check-in for attendees",
+   "Email, SMS, or push notifications to attendees",
+   "Post-event analytics, reporting beyond the live dashboard, or data warehouse integration",
+   "Procurement, shipping, or ownership of iPads, printers, label stock beyond the test allocation, or venue Wi-Fi equipment",
+   "Mobile Device Management (MDM) setup and enterprise device enrollment beyond TestFlight installation",
+   "Support for printer models beyond the two confirmed in the requirements milestone",
+   "On-site staffing at the venue or 24/7 support during the conference beyond the agreed handover period",
+   "Badge pickup by proxy, on-site registration of new paying attendees, or walk-up ticket sales"
+  ],
+  "deliverables": [
+   "iOS React Native app for iPad distributed via TestFlight",
+   "Supabase project with schema, migrations, row-level security policies, and seed data",
+   "Attendee import script or service with validation and reconciliation report output",
+   "Badge printing integration module for the two confirmed printer models",
+   "Room capacity tracking module and configuration screens",
+   "Live organizer dashboard (web view or in-app organizer mode)",
+   "Automated test suite and load test scripts with results report",
+   "Operational runbook and staff quick-reference guide",
+   "Source code repository with README and deployment instructions",
+   "Signed go-live checklist and handover record"
+  ],
+  "acceptance_criteria": [
+   "Client imports the 3,000-record sample export and confirms the reconciliation report shows 0 failed rows and no duplicate attendee IDs",
+   "Client scans 20 badges in airplane mode on two iPad models and confirms all check-ins appear on the dashboard within 60 seconds of reconnection",
+   "Client prints one badge per supported printer model from the production app and approves print quality",
+   "Client verifies organizer dashboard room counts against a manual headcount in at least three session rooms within plus or minus 2 percent",
+   "Client completes the onsite rehearsal scenario checklist (import, scan, offline scan, print, capacity check) with all steps passing",
+   "Client signs the go-live checklist on or before 2027-04-07 with no open critical or high-severity defects"
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, client decisions, status reporting and risk control.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project plan and schedule baseline",
+     "description": "Baseline the six-week schedule, milestones and resource plan.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Client decision tracking and change control",
+     "description": "Track badge layout and room list decisions; manage scope changes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "1.3",
+     "name": "Status reporting and risk log",
+     "description": "Weekly status to sponsor, risk log and stakeholder communication.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 2.0
+     },
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Requirements & Design",
+   "description": "Export mapping, data model, QR payload and printer confirmation.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Ticketing export field mapping",
+     "description": "Confirm CSV or API field mapping and stable attendee IDs with vendor.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "postgresql",
+     "depends_on": []
+    },
+    {
+     "id": "2.2",
+     "name": "Supabase schema and RLS design",
+     "description": "Design core tables, roles and row-level security policies.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "QR payload and printer integration spike",
+     "description": "Define QR payload format and verify two printer integration paths.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "react-native",
+     "depends_on": []
+    },
+    {
+     "id": "2.4",
+     "name": "Requirements and data model sign-off",
+     "description": "Obtain written client confirmation of mapping, schema, QR and printers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "",
+     "depends_on": [
+      "2.1",
+      "2.2",
+      "2.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Backend & Import",
+   "description": "Supabase schema, RLS, import pipeline, sync API and capacity API.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Supabase project setup and migrations",
+     "description": "Set up project, migration tooling and environments.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Core tables and seed data",
+     "description": "Create attendee, session room, check-in and staff tables with seed data.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Row-level security and staff roles",
+     "description": "Implement check-in staff and organizer roles with RLS policies.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Attendee import pipeline with validation",
+     "description": "Import CSV or API export with validation and duplicate ID checks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "2.1",
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Reconciliation report generation",
+     "description": "Produce matched and unmatched counts report for each import run.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.4"
+     ]
+    },
+    {
+     "id": "3.6",
+     "name": "Check-in sync API and conflict handling",
+     "description": "Build idempotent batch sync endpoint for offline check-in queues.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.3",
+      "2.4"
+     ]
+    },
+    {
+     "id": "3.7",
+     "name": "Room capacity and realtime data API",
+     "description": "Expose room occupancy counts and realtime subscriptions for dashboard.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "iPad Check-in App",
+   "description": "React Native scanning, validation and offline sync on iPad.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "React Native project and TestFlight pipeline",
+     "description": "Set up iPad app project, build service and TestFlight builds.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "2.3"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "QR camera scanning and local store",
+     "description": "Implement camera QR scanning and local attendee cache storage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 2.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.1",
+      "2.2"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Badge validation and check-in screen",
+     "description": "Validate scanned badges locally and show check-in result states.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.2",
+      "3.4"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Offline queue and sync on reconnection",
+     "description": "Queue check-ins offline and sync without loss after network returns.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.3",
+      "3.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Printing, Capacity & Dashboard",
+   "description": "Badge printing, room capacity screens and organizer dashboard.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Badge printing module for two printer models",
+     "description": "Integrate thermal label printers with client-supplied badge templates.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "2.3",
+      "4.3"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Room capacity tracking screens",
+     "description": "Build room limit configuration and per-room check-in count screens.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "3.7",
+      "4.1"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Live organizer dashboard",
+     "description": "Build dashboard for total check-ins, room occupancy and scan errors.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing",
+   "description": "Automated tests, import, offline, print and load testing.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Automated test suite",
+     "description": "Unit and integration tests for app, sync logic and import pipeline.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 2.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.4",
+      "3.5"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "3,000-record import test",
+     "description": "Run full import and verify reconciliation with zero failed rows.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "3.5"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Offline airplane-mode scan test",
+     "description": "Run 500 offline scans on two iPad models and verify no loss.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.4"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Badge print test on each printer model",
+     "description": "Run 200 consecutive prints per model and record first-attempt success.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "5.1"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Load test and results report",
+     "description": "Run 10 iPads and 2 viewers for 30 minutes; report p95 latency.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.6",
+      "3.7",
+      "5.3"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Defect triage and fixes",
+     "description": "Fix critical and high defects found in testing before rehearsal.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "6.1",
+      "6.2",
+      "6.3",
+      "6.4",
+      "6.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Deployment & Handover",
+   "description": "Production release, TestFlight, rehearsal, training and sign-off.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Production Supabase deployment",
+     "description": "Apply migrations, configure RLS and secrets in production project.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "6.5"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "TestFlight distribution and iPad setup",
+     "description": "Distribute builds to client staff and install on iPads.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "6.6"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "Onsite rehearsal with client staff",
+     "description": "Run full rehearsal on venue network and devices; fix issues found.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "6.6",
+      "7.1"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "Operational runbook and quick-reference guide",
+     "description": "Write setup, import, provisioning and troubleshooting runbook.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "",
+     "depends_on": [
+      "6.6"
+     ]
+    },
+    {
+     "id": "7.5",
+     "name": "Staff training session",
+     "description": "Train check-in staff and organizers on app and procedures.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "",
+     "depends_on": [
+      "7.3",
+      "7.4"
+     ]
+    },
+    {
+     "id": "7.6",
+     "name": "Go-live checklist sign-off and handover",
+     "description": "Obtain client go-live sign-off and complete handover record.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 0.5,
+      "pessimistic": 1.0
+     },
+     "skill": "",
+     "depends_on": [
+      "7.3",
+      "7.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project plan and schedule baseline",
+   "duration_days": 1.0,
+   "depends_on": [],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.3"
+   ],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-09",
+   "total_float": 2.0,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Client decision tracking and change control",
+   "duration_days": 1.0,
+   "depends_on": [],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.4"
+   ],
+   "early_start": "2027-03-11",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-15",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-11",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Status reporting and risk log",
+   "duration_days": 1.5,
+   "depends_on": [],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1"
+   ],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-08",
+   "total_float": 2.0,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Ticketing export field mapping",
+   "duration_days": 1.0,
+   "depends_on": [],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Supabase schema and RLS design",
+   "duration_days": 1.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-03",
+   "late_finish": "2027-03-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "QR payload and printer integration spike",
+   "duration_days": 1.0,
+   "depends_on": [],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-01",
+   "late_start": "2027-03-03",
+   "late_finish": "2027-03-03",
+   "total_float": 2.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Requirements and data model sign-off",
+   "duration_days": 1.0,
+   "depends_on": [
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2"
+   ],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-10",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-12",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "Supabase project setup and migrations",
+   "duration_days": 1.0,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "Core tables and seed data",
+   "duration_days": 1.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-03-10",
+   "late_finish": "2027-03-11",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Row-level security and staff roles",
+   "duration_days": 1.0,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-15",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Attendee import pipeline with validation",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.1",
+    "3.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-15",
+   "late_finish": "2027-03-17",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Reconciliation report generation",
+   "duration_days": 1.0,
+   "depends_on": [
+    "3.4"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-19",
+   "late_finish": "2027-03-22",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.6",
+   "name": "Check-in sync API and conflict handling",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.3",
+    "2.4"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.7",
+   "name": "Room capacity and realtime data API",
+   "duration_days": 1.5,
+   "depends_on": [
+    "3.3"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.6"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-24",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "React Native project and TestFlight pipeline",
+   "duration_days": 1.0,
+   "depends_on": [
+    "2.3"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-04",
+   "total_float": 2.0,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "QR camera scanning and local store",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1",
+    "2.2"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.1"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-09",
+   "late_finish": "2027-03-11",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Badge validation and check-in screen",
+   "duration_days": 1.5,
+   "depends_on": [
+    "4.2",
+    "3.4"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-19",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Offline queue and sync on reconnection",
+   "duration_days": 2.5,
+   "depends_on": [
+    "4.3",
+    "3.6"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.5"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-24",
+   "total_float": 0.5,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Badge printing module for two printer models",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.3",
+    "4.3"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.3"
+   ],
+   "early_start": "2027-03-29",
+   "early_finish": "2027-03-31",
+   "late_start": "2027-03-29",
+   "late_finish": "2027-03-31",
+   "total_float": 0.5,
+   "baseline_start": "2027-03-29",
+   "baseline_finish": "2027-03-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Room capacity tracking screens",
+   "duration_days": 1.5,
+   "depends_on": [
+    "3.7",
+    "4.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.4"
+   ],
+   "early_start": "2027-04-05",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-06",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-05",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Live organizer dashboard",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.7"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-03-29",
+   "total_float": 0.5,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Automated test suite",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.4",
+    "3.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.7"
+   ],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-03-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "3,000-record import test",
+   "duration_days": 1.0,
+   "depends_on": [
+    "3.5"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.5"
+   ],
+   "early_start": "2027-04-05",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-05",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Offline airplane-mode scan test",
+   "duration_days": 1.5,
+   "depends_on": [
+    "4.4"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-02",
+   "total_float": 0.5,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Badge print test on each printer model",
+   "duration_days": 1.0,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-05",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "Load test and results report",
+   "duration_days": 1.5,
+   "depends_on": [
+    "3.6",
+    "3.7",
+    "5.3"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-03-31",
+   "late_finish": "2027-04-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Defect triage and fixes",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "Production Supabase deployment",
+   "duration_days": 1.0,
+   "depends_on": [
+    "6.5"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "TestFlight distribution and iPad setup",
+   "duration_days": 1.0,
+   "depends_on": [
+    "6.6"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.3"
+   ],
+   "early_start": "2027-04-12",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-13",
+   "late_finish": "2027-04-13",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-12",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "Onsite rehearsal with client staff",
+   "duration_days": 1.5,
+   "depends_on": [
+    "6.6",
+    "7.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-09",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-04-12",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-09",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "Operational runbook and quick-reference guide",
+   "duration_days": 1.5,
+   "depends_on": [
+    "6.6"
+   ],
+   "skill": "",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1"
+   ],
+   "early_start": "2027-04-09",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-04-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-09",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.5",
+   "name": "Staff training session",
+   "duration_days": 1.0,
+   "depends_on": [
+    "7.3",
+    "7.4"
+   ],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2"
+   ],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-04-14",
+   "late_finish": "2027-04-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.6",
+   "name": "Go-live checklist sign-off and handover",
+   "duration_days": 1.0,
+   "depends_on": [
+    "7.3",
+    "7.5"
+   ],
+   "skill": "",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-15",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T15:11:04.349974",
+  "start": "2027-03-01",
+  "finish": "2027-04-15",
+  "duration_workdays": 34.0,
+  "critical_path": [
+   "2.1",
+   "2.2",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.6",
+   "3.7",
+   "6.1",
+   "6.5",
+   "6.2",
+   "7.1",
+   "6.6",
+   "7.4",
+   "7.5",
+   "7.6"
+  ],
+  "overrun_workdays": 4.0,
+  "status_date": null,
+  "baseline_finish": "2027-04-15",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T15:11:04.344920",
+ "updated_at": "2026-11-19T15:11:04.344974"
+}

@@ -18,7 +18,10 @@ def good_wbs():
 def flatten(wbs, parent=None):
     out = []
     for n in wbs:
-        out.append(WBSItem(id=n.id, parent_id=parent, name=n.name, estimate=n.estimate,
+        e = n.estimate
+        out.append(WBSItem(id=n.id, parent_id=parent or "", name=n.name,
+                           optimistic=e.optimistic if e else 0, likely=e.likely if e else 0,
+                           pessimistic=e.pessimistic if e else 0,
                            skill=n.skill, depends_on=n.depends_on))
         out += flatten(n.children, n.id)
     return out

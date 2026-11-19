@@ -1,0 +1,3670 @@
+{
+ "id": "b61f0a92",
+ "input": {
+  "name": "StrideTrack Fitness App",
+  "description": "Cross-platform fitness tracking app: workout logging, GPS run tracking, Apple Health and Google Fit integration, weekly goals, social feed with friends, and premium subscriptions via in-app purchase. Flutter app, Firebase backend (Auth, Firestore, Cloud Functions). Launch on both app stores.",
+  "budget": 90000.0,
+  "start_date": "2027-01-11",
+  "end_date": "2027-06-25",
+  "team": [
+   {
+    "name": "Sam",
+    "role": "Mobile lead",
+    "skills": [
+     "flutter",
+     "dart",
+     "firebase"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Ana",
+    "role": "Mobile developer",
+    "skills": [
+     "flutter",
+     "dart"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Raj",
+    "role": "Backend developer",
+    "skills": [
+     "firebase",
+     "node",
+     "typescript"
+    ],
+    "hours_per_week": 30.0
+   },
+   {
+    "name": "Elle",
+    "role": "Product designer",
+    "skills": [
+     "ui-design",
+     "ux-research"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Design, build and launch StrideTrack, a cross-platform (iOS and Android) fitness tracking app built in Flutter on a Firebase backend, covering workout logging, GPS run tracking, health platform sync, weekly goals, a friends social feed and premium subscriptions via in-app purchase. The project runs from 2027-01-11 to 2027-06-25 and ends with public release on the Apple App Store and Google Play.",
+  "objectives": [
+   "Deliver a single Flutter codebase that builds and runs on iOS 16+ and Android 9+ (API 28+), with 100% of the in-scope features released on both stores by 2027-06-23.",
+   "Ship workout logging (create, edit, delete, history) and GPS run tracking (distance, pace, route map, background tracking) that records a 5 km test run with distance error of 2% or less versus a reference measurement.",
+   "Integrate Apple Health (HealthKit) and Android health data (Health Connect, replacing the deprecated Google Fit APIs) so completed workouts are written to and step/heart-rate summaries are read from the platform store, with a sync success rate of 98% or higher in beta testing.",
+   "Deliver weekly goals (distance, duration or workout-count targets) and a friends social feed (add friend, post workout, like, comment) running on Firestore with security rules and Cloud Functions, with feed load time under 2 seconds at p95 on a 4G connection.",
+   "Implement premium subscriptions (monthly and annual) through Apple and Google in-app purchase with server-side receipt validation in Cloud Functions, verified end to end in both sandbox environments before submission.",
+   "Reach release quality: crash-free sessions of 99.0% or higher during a 3-week closed beta of at least 50 testers, zero open Severity 1 or Severity 2 defects at submission, and 70% or higher unit/widget test coverage on business logic."
+  ],
+  "success_criteria": [
+   "Both store builds are approved and publicly available on or before 2027-06-23, with 2 days of schedule buffer before the 2027-06-25 deadline.",
+   "Total spend at launch is at or below $90,000, including contingency.",
+   "All acceptance test cases (approximately 120) are executed, with 100% of Must-have cases passing and no open Severity 1 or Severity 2 defects.",
+   "Crash-free sessions are 99.0% or higher and ANR/crash-free users are 99.0% or higher across the closed beta, as reported by Firebase Crashlytics.",
+   "GPS 5 km reference run shows distance within 2% of the reference on at least 3 iOS and 3 Android test devices.",
+   "A sandbox subscription purchase, renewal, cancellation and restore each succeed on both platforms, and premium entitlements update within 30 seconds of purchase.",
+   "Firestore security rules pass an automated test suite verifying that users cannot read or write other users' private data (100% pass).",
+   "Client signs off on the user-facing documentation and handover package by 2027-06-25."
+  ],
+  "stakeholders": [
+   "Client / Project Sponsor (business owner of StrideTrack; approves scope, budget, store accounts and release)",
+   "Project Manager (plans, tracks risks, budget and schedule, and coordinates the team and the client)",
+   "Sam, Mobile Lead (Flutter architecture, GPS tracking, code review, release builds)",
+   "Ana, Mobile Developer (workout logging, goals, social feed UI, health integrations support)",
+   "Raj, Backend Developer (Firebase Auth, Firestore data model and rules, Cloud Functions, subscription validation)",
+   "Elle, Product Designer (UX research, UI design system, app store assets)",
+   "Beta testers and early adopters (validate usability and stability before launch)",
+   "End users (runners and gym-goers on iOS and Android)",
+   "Apple App Review and Google Play review teams (external approval gatekeepers)"
+  ],
+  "milestones": [
+   {
+    "name": "Kickoff, design foundations and architecture approved",
+    "target_date": "2027-02-05",
+    "description": "Requirements baselined, clickable prototype of core flows and design system approved by client, Flutter project scaffold with CI, Firestore data model, and Apple/Google developer and Firebase accounts set up."
+   },
+   {
+    "name": "Alpha 1: Auth and workout logging",
+    "target_date": "2027-03-05",
+    "description": "Email, Apple and Google sign-in, user profile, workout logging with history, and Firestore security rules v1 working in internal builds on both platforms."
+   },
+   {
+    "name": "Alpha 2: GPS run tracking and health integrations",
+    "target_date": "2027-04-09",
+    "description": "Foreground and background GPS run tracking with route map, Apple Health and Health Connect read/write, and permission flows complete."
+   },
+   {
+    "name": "Feature complete: goals, social feed and subscriptions",
+    "target_date": "2027-05-07",
+    "description": "Weekly goals, friends and social feed, push notifications for friend activity and goals, and in-app purchase with server-side validation all functional in sandbox."
+   },
+   {
+    "name": "Closed beta start and feature freeze",
+    "target_date": "2027-05-21",
+    "description": "TestFlight and Google Play internal/closed testing builds distributed to 50+ testers, feature freeze in effect, only defect fixes after this date."
+   },
+   {
+    "name": "Store submission",
+    "target_date": "2027-06-04",
+    "description": "Release candidate passes regression testing, store listings, privacy policy, screenshots and data-safety forms complete, and builds submitted to both stores, leaving about 3 weeks for review and rejection rework."
+   },
+   {
+    "name": "Public launch and handover",
+    "target_date": "2027-06-23",
+    "description": "App live on the App Store and Google Play, production Firebase environment monitored, documentation and source handover completed, and project closed by 2027-06-25."
+   }
+  ],
+  "budget_summary": "Total budget $90,000: Labor $64,000 (Sam, Ana, Raj and Elle at about 3,100 available team hours over 24 weeks, plus project management effort); Cloud infrastructure $4,500 (Firebase Blaze plan across dev, staging and production, Maps/map tile usage, Cloud Functions and Firestore usage through beta and launch month); Tools and licenses $5,000 (Apple Developer Program, Google Play Console, CI/CD such as Codemagic, Figma, crash and performance monitoring, push and analytics tooling); Test devices and beta testing services $3,500 (physical iOS and Android devices for GPS field testing, device-farm time); Legal and compliance review $4,000 (privacy policy, terms of service, health data and subscription disclosure review); Contingency reserve $9,000 (10%, released only with sponsor approval). Total: 64,000 + 4,500 + 5,000 + 3,500 + 4,000 + 9,000 = $90,000.",
+  "assumptions": [
+   "The team is available at the stated weekly hours (Sam 40, Ana 40, Raj 30, Elle 20, about 130 hours per week) for all 24 weeks with no planned leave beyond public holidays.",
+   "The client provides, or authorizes creation of, the Apple Developer and Google Play developer accounts by 2027-01-22, and a single point of contact who responds to review requests within 2 business days.",
+   "Google Fit APIs are being retired, so the Android health integration is built on Health Connect; the client accepts this as satisfying the Google Fit requirement.",
+   "Premium is a single subscription product with monthly and annual plans, unlocking advanced statistics and extended history; the exact premium feature list and pricing are confirmed by the client by 2027-02-05.",
+   "The app is English-only and targets smartphones in portrait orientation at launch.",
+   "Firebase services (Auth, Firestore, Cloud Functions, Cloud Messaging, Crashlytics) meet performance needs at launch scale of up to 10,000 monthly active users without a re-architecture.",
+   "Apple and Google store review each take 7 days or less per submission, and at most one rejection and resubmission cycle is needed.",
+   "A third-party map SDK with a free or low-cost tier (Google Maps or Mapbox) is acceptable for route display within the infrastructure budget.",
+   "Design assets, brand colors and logo are supplied by the client or created by Elle within her 20 h/week allocation."
+  ],
+  "constraints": [
+   "Fixed delivery date of 2027-06-25 (120 working days) and a fixed budget of $90,000, with contingency only usable with sponsor approval.",
+   "Raj is the only backend developer at 30 h/week and Elle is at 20 h/week, so backend work and design reviews can become bottlenecks and must be sequenced ahead of dependent mobile work.",
+   "Only two Flutter developers are available, so scope changes require trading off existing features rather than adding capacity.",
+   "Apple and Google review timelines, HealthKit/Health Connect permission policies, background location rules and in-app purchase policies are outside the team's control and must be followed for approval.",
+   "The Flutter and Firebase stack is fixed; no custom servers or non-Firebase backend services are permitted.",
+   "Health and location data are sensitive; the app must provide a privacy policy, in-app permission rationales and user data deletion to comply with store policies and applicable privacy law (GDPR/CCPA).",
+   "Feature freeze on 2027-05-21 is firm; after that date only defect fixes are accepted."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Flutter mobile app for iOS 16+ and Android 9+ (API 28+), phone form factor, English language only",
+   "User authentication with email/password, Sign in with Apple and Google Sign-In via Firebase Auth, plus profile (name, avatar, units) and account deletion",
+   "Workout logging for predefined activity types (run, ride, walk, strength, other) with manual entry of duration, distance, sets/reps and notes, and workout history list with edit and delete",
+   "GPS run tracking with start/pause/resume/stop, live distance, pace and duration, route map display, background tracking, and saved route per run",
+   "Apple Health (HealthKit) integration to write workouts and read step and heart-rate summaries",
+   "Android health data integration through Health Connect (replacing the deprecated Google Fit APIs) with equivalent read/write support",
+   "Weekly goals (distance, duration or workout count) with progress tracking and a weekly summary view",
+   "Social feed: add and remove friends by username or invite link, share workouts to a friends-only feed, likes and comments, and basic content reporting and blocking",
+   "Push notifications for friend requests, comments, likes and goal reminders via Firebase Cloud Messaging",
+   "Premium subscription (monthly and annual) via Apple and Google in-app purchase, with restore purchases, paywall screen and server-side receipt validation in Cloud Functions",
+   "Firebase backend: Firestore data model and security rules, Cloud Functions (feed fan-out, subscription validation, notifications, account deletion), dev/staging/production environments",
+   "UX research (up to 5 user interviews or usability sessions), UI design system and designs for all in-scope screens",
+   "Automated tests (unit, widget and Firestore rules tests), manual regression and device testing, and a closed beta of 50+ testers",
+   "CI/CD pipeline for builds and beta distribution, crash and analytics monitoring (Crashlytics, Firebase Analytics)",
+   "App store listings, screenshots, privacy policy and data-safety/privacy label submission support, and store submission for both platforms",
+   "Technical documentation, user help content, and handover, plus 2 weeks of launch-support defect fixing included before closure"
+  ],
+  "out_of_scope": [
+   "Apple Watch, Wear OS or other wearable companion apps and direct Bluetooth device pairing (heart-rate straps, bike sensors)",
+   "Web app, admin dashboard or moderation console (content moderation is limited to in-app report and block, with reports reviewed manually in the Firebase console)",
+   "Direct messaging or chat between users, public profiles, public or global leaderboards, groups, clubs and challenges",
+   "Third-party integrations such as Strava, Garmin, Fitbit or Spotify, and importing data from other fitness apps",
+   "Nutrition, calorie or meal tracking, sleep tracking, guided workouts, video content, and personalized coaching or training plans",
+   "Languages other than English, right-to-left layouts, and tablet, foldable or landscape-optimized layouts",
+   "Offline map tiles and full offline-first sync beyond Firestore's built-in local cache",
+   "Web-based payments, promotional codes, family sharing, free trials with custom logic, multiple premium tiers and in-app purchases other than the single subscription",
+   "Marketing, App Store Optimization campaigns, paid user acquisition, and email or push marketing campaigns",
+   "Ongoing hosting costs, maintenance, support and feature development after the 2 week post-launch window, and operating system updates after launch",
+   "Legal sign-off beyond the budgeted privacy policy and terms review, including medical or health-claim compliance (the app is not a medical device)",
+   "Data migration from any existing system and load testing beyond 10,000 monthly active users"
+  ],
+  "deliverables": [
+   "Flutter source code for the iOS and Android app in the client's Git repository, with README and build instructions",
+   "Firebase project configuration as code: Firestore security rules, indexes, and Cloud Functions (TypeScript) deployed to dev, staging and production",
+   "Production iOS and Android app builds published on the Apple App Store and Google Play",
+   "UI design files (Figma) with design system and all in-scope screen designs, and the UX research summary",
+   "Automated test suites (unit, widget, Firestore rules), and a test plan with test case results and defect log",
+   "CI/CD pipeline configuration for build, test and beta distribution",
+   "Architecture and data model documentation, API/Cloud Functions reference, and a deployment and release runbook",
+   "Store listing assets (screenshots, descriptions, privacy policy and terms of service pages) and completed privacy/data-safety forms",
+   "User help content (FAQ and in-app onboarding) and a project handover and closure report with ownership transfer of all accounts and credentials"
+  ],
+  "acceptance_criteria": [
+   "Each in-scope feature passes its documented acceptance test cases on at least 3 iOS devices (including one iPhone running the minimum supported iOS) and 3 Android devices, with 100% of Must-have cases passing and no open Severity 1 or Severity 2 defects.",
+   "GPS run tracking records a 5 km reference route within 2% distance error and continues recording for 60 minutes with the screen locked on both platforms.",
+   "Workouts logged in the app appear in Apple Health and Health Connect within 1 minute of saving, and step and heart-rate summaries are displayed correctly when permission is granted; denial of permission is handled without crashes.",
+   "Two test accounts can become friends, post a workout, like and comment, and the post appears in the friend's feed within 5 seconds; a blocked user cannot see or interact with the blocker's content.",
+   "Sandbox purchases, renewals, cancellations and restores work on both platforms, premium features unlock within 30 seconds, and a tampered or invalid receipt is rejected by the Cloud Function.",
+   "Automated Firestore security rules tests pass 100%, and unit/widget test coverage on business logic is at least 70%.",
+   "Closed beta of at least 50 testers over at least 2 weeks achieves 99.0% or higher crash-free sessions per Crashlytics, and feed load time is under 2 seconds at p95 on 4G.",
+   "Both apps are approved and live on their stores, and the client confirms listing content, privacy policy and data-safety declarations are accurate.",
+   "Client receives and signs off on the source code, documentation, accounts and credentials handover checklist, and confirms the deliverables against this scope statement in writing."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, tracking, risk control and closure.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Kickoff, plan and account setup",
+     "description": "Kickoff, baseline plan, and Apple, Google and Firebase account setup with client.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "flutter",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Sprint tracking and client reporting",
+     "description": "Sprint planning, weekly status reports and client review sessions across 24 weeks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.3",
+     "name": "Risk, budget and change control",
+     "description": "Maintain risk register, budget tracking and scope trade-off decisions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.4",
+     "name": "Project closure and lessons learned",
+     "description": "Closure report, final budget reconciliation and sponsor sign-off.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "8.3.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Requirements & Design",
+   "description": "Requirements, UX research, design system and screen designs.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Requirements baseline and backlog",
+     "description": "Confirm features, premium scope and Must-have acceptance cases with client.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "ux-research",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "UX research interviews",
+     "description": "Run up to 5 user interviews or usability sessions and summarize findings.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "ux-research",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "User flows and wireframes",
+     "description": "Wireframes for core flows across all in-scope features.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Design system and component specs",
+     "description": "Colors, typography, components and Figma library.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.3"
+     ]
+    },
+    {
+     "id": "2.5",
+     "name": "Clickable prototype and client approval",
+     "description": "Prototype core flows and obtain client approval.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.6",
+     "name": "UI design: auth, profile, onboarding, workouts",
+     "description": "High-fidelity screens for sign-in, profile, onboarding, logging and history.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.7",
+     "name": "UI design: GPS tracking and health permissions",
+     "description": "Live tracking, route map and permission rationale screens.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.8",
+     "name": "UI design: goals, social feed, notifications",
+     "description": "Screens for goals, friends, feed, comments, report and block.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.9",
+     "name": "UI design: paywall and premium screens",
+     "description": "Paywall, subscription management and premium statistics screens.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.10",
+     "name": "Design review and developer support",
+     "description": "Review implemented screens against designs and resolve developer questions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "2.5",
+      "2.8",
+      "2.9"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Backend & Cloud Functions",
+   "description": "Firebase environments, data model, security rules and Cloud Functions.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Firebase environments and project config",
+     "description": "Create dev, staging and production projects with config as code.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "firebase",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Firestore data model and indexes",
+     "description": "Design collections for users, workouts, goals, friends, feed and subscriptions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "firebase",
+     "depends_on": [
+      "2.1",
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Auth configuration and profile triggers",
+     "description": "Enable providers and create profile documents on signup.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "firebase",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Security rules v1: users and workouts",
+     "description": "Owner-only access rules for profiles, workouts, routes and goals.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "firebase",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Security rules: friends, feed and blocking",
+     "description": "Friends-only feed visibility, comment and like rules, block enforcement.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "firebase",
+     "depends_on": [
+      "3.4"
+     ]
+    },
+    {
+     "id": "3.6",
+     "name": "Automated rules test suite",
+     "description": "Emulator tests proving users cannot access others' private data.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.5"
+     ]
+    },
+    {
+     "id": "3.7",
+     "name": "Cloud Function: feed fan-out",
+     "description": "Fan out shared workouts to friends' feeds with p95 under 2 seconds.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.5"
+     ]
+    },
+    {
+     "id": "3.8",
+     "name": "Cloud Functions: friend requests, invites, blocks",
+     "description": "Callable functions for requests, invite links and block cleanup.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.9",
+     "name": "Cloud Functions: push notifications",
+     "description": "FCM triggers for friend requests, likes, comments and goal reminders.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.7",
+      "3.8"
+     ]
+    },
+    {
+     "id": "3.10",
+     "name": "Cloud Function: Apple receipt validation",
+     "description": "Validate App Store subscription receipts and notifications server-side.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.11",
+     "name": "Cloud Function: Google Play validation and entitlements",
+     "description": "Validate Play purchases, handle renewals and update entitlements.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.10"
+     ]
+    },
+    {
+     "id": "3.12",
+     "name": "Cloud Function: account deletion and data cleanup",
+     "description": "Delete all user data across collections and storage on request.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.13",
+     "name": "Function emulator tests and query tuning",
+     "description": "Test all functions on emulator and tune feed queries and indexes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.9",
+      "3.11",
+      "3.12"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Mobile Foundation & Account",
+   "description": "Flutter scaffold, CI, shared UI, authentication and profile.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Flutter scaffold, architecture and navigation",
+     "description": "Project structure, state management, routing and Firebase wiring.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "1.1",
+      "2.3"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "CI/CD pipeline and beta distribution",
+     "description": "Automated build, test and TestFlight and Play distribution.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Theme and shared widget library",
+     "description": "Implement design system tokens and reusable widgets.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.1",
+      "2.4"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Flavors, Crashlytics and analytics",
+     "description": "Dev, staging and production flavors with crash and analytics reporting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.1",
+      "3.1"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "Email and password authentication",
+     "description": "Sign-up, sign-in, password reset and session handling.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.3",
+      "3.3"
+     ]
+    },
+    {
+     "id": "4.6",
+     "name": "Sign in with Apple and Google Sign-In",
+     "description": "Native provider sign-in on both platforms.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.5"
+     ]
+    },
+    {
+     "id": "4.7",
+     "name": "Profile and settings",
+     "description": "Name, avatar upload and unit preferences.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.5",
+      "2.6"
+     ]
+    },
+    {
+     "id": "4.8",
+     "name": "Account deletion and privacy settings UI",
+     "description": "In-app account deletion flow and privacy controls.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.7",
+      "3.12"
+     ]
+    },
+    {
+     "id": "4.9",
+     "name": "Onboarding flow",
+     "description": "First-run onboarding and permission primer screens.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.3",
+      "2.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Workout Logging & GPS Tracking",
+   "description": "Manual workout logging and GPS run tracking.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Workout data models and repository",
+     "description": "Dart models and Firestore repository for workouts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "dart",
+     "depends_on": [
+      "4.1",
+      "3.4"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Manual workout entry forms",
+     "description": "Entry forms for activity type, duration, distance and notes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.1",
+      "2.6",
+      "4.3"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Strength sets and reps entry",
+     "description": "Add sets and reps input for strength workouts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.2"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Workout history list, edit and delete",
+     "description": "Paginated history with edit and delete.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.2"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "Location service and permission flows",
+     "description": "Location access, rationales and denial handling on both platforms.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "4.1",
+      "2.7"
+     ]
+    },
+    {
+     "id": "5.6",
+     "name": "Live tracking UI: start, pause, resume, stop",
+     "description": "Run screen with live distance, pace and duration.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.5",
+      "5.1"
+     ]
+    },
+    {
+     "id": "5.7",
+     "name": "Background tracking on iOS and Android",
+     "description": "Foreground service and background location with screen locked.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.6"
+     ]
+    },
+    {
+     "id": "5.8",
+     "name": "Route map display and saved routes",
+     "description": "Map SDK integration, polyline rendering and route storage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.6"
+     ]
+    },
+    {
+     "id": "5.9",
+     "name": "GPS accuracy tuning and field tests",
+     "description": "5 km reference runs on 3 iOS and 3 Android devices.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.7",
+      "5.8"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Health, Goals & Social",
+   "description": "Health platform sync, weekly goals, friends feed and notifications.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Apple HealthKit integration",
+     "description": "Write workouts and read step and heart-rate summaries.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.1",
+      "2.7"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Android Health Connect integration",
+     "description": "Equivalent read and write support via Health Connect.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.1",
+      "2.7"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Health permission rationales, denial handling and sync",
+     "description": "Permission flows, graceful denial and sync retry logic.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.1",
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Steps and heart-rate summary display",
+     "description": "Show health summaries in the app when permitted.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.3"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Weekly goals creation and progress",
+     "description": "Distance, duration or workout-count goals with progress tracking.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "5.4",
+      "2.8"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Weekly summary view",
+     "description": "Weekly summary screen with goal results.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.5"
+     ]
+    },
+    {
+     "id": "6.7",
+     "name": "Friends: add, remove and invite links",
+     "description": "Find friends by username, deep link invites and requests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "3.8",
+      "2.8",
+      "4.5"
+     ]
+    },
+    {
+     "id": "6.8",
+     "name": "Social feed and workout sharing",
+     "description": "Share workouts to a friends-only feed with paging.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.7",
+      "3.7"
+     ]
+    },
+    {
+     "id": "6.9",
+     "name": "Likes and comments",
+     "description": "Like and comment on feed posts with live updates.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.8"
+     ]
+    },
+    {
+     "id": "6.10",
+     "name": "Content report and block UI",
+     "description": "Report posts and block users from the app.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "6.8"
+     ]
+    },
+    {
+     "id": "6.11",
+     "name": "Push notifications client and goal reminders",
+     "description": "FCM registration, notification handling and goal reminders.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "3.9",
+      "6.5",
+      "6.9"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Premium Subscriptions",
+   "description": "In-app purchase, paywall and entitlement handling.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "In-app purchase integration on both platforms",
+     "description": "Monthly and annual products via StoreKit and Play Billing.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "3.10",
+      "3.11"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Paywall and purchase and restore flows",
+     "description": "Paywall screen, purchase handling and restore purchases.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "7.1",
+      "2.9"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "Entitlement sync and premium feature gating",
+     "description": "Unlock advanced statistics and extended history within 30 seconds.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "7.2",
+      "5.4"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "Sandbox end-to-end subscription testing",
+     "description": "Verify purchase, renewal, cancel, restore and invalid receipt rejection.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "flutter",
+     "depends_on": [
+      "7.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "8",
+   "name": "Testing, Release & Handover",
+   "description": "Quality assurance, beta, store release and documentation.",
+   "children": [
+    {
+     "id": "8.1",
+     "name": "Testing and Beta",
+     "description": "Test planning, automated and manual testing, and closed beta.",
+     "children": [
+      {
+       "id": "8.1.1",
+       "name": "Test plan and acceptance test cases",
+       "description": "Write test plan and about 120 acceptance test cases.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "2.5"
+       ]
+      },
+      {
+       "id": "8.1.2",
+       "name": "Unit and widget tests for business logic",
+       "description": "Reach 70% coverage on business logic.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 12.0
+       },
+       "skill": "dart",
+       "depends_on": [
+        "5.4",
+        "6.5",
+        "7.3"
+       ]
+      },
+      {
+       "id": "8.1.3",
+       "name": "Integration tests for critical flows",
+       "description": "Automated end-to-end tests for sign-in, logging, feed and tracking.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "6.8",
+        "5.7"
+       ]
+      },
+      {
+       "id": "8.1.4",
+       "name": "Internal alpha testing and defect fixing",
+       "description": "Execute test cases on internal builds and fix defects.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.1",
+        "6.11",
+        "7.4"
+       ]
+      },
+      {
+       "id": "8.1.5",
+       "name": "Closed beta setup and tester onboarding",
+       "description": "Distribute TestFlight and Play builds to 50+ testers.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.4",
+        "4.2"
+       ]
+      },
+      {
+       "id": "8.1.6",
+       "name": "Beta monitoring and defect fixing",
+       "description": "Triage Crashlytics and feedback during 3-week beta, fix defects.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 12.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.5"
+       ]
+      },
+      {
+       "id": "8.1.7",
+       "name": "Performance and feed latency verification",
+       "description": "Verify p95 feed load under 2 seconds on 4G.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.5"
+       ]
+      },
+      {
+       "id": "8.1.8",
+       "name": "Security and privacy compliance review",
+       "description": "Check rules, data deletion and permission disclosures against store policies.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "firebase",
+       "depends_on": [
+        "3.6",
+        "4.8"
+       ]
+      },
+      {
+       "id": "8.1.9",
+       "name": "Release candidate regression on device matrix",
+       "description": "Full regression on 3+ iOS and 3+ Android devices.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.6",
+        "8.1.7"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "8.2",
+     "name": "Store Release",
+     "description": "Production deployment, store submission and launch support.",
+     "children": [
+      {
+       "id": "8.2.1",
+       "name": "Production Firebase deployment and monitoring",
+       "description": "Deploy rules and functions to production with alerts and budgets.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "firebase",
+       "depends_on": [
+        "3.13",
+        "8.1.8"
+       ]
+      },
+      {
+       "id": "8.2.2",
+       "name": "Privacy policy and terms legal coordination",
+       "description": "Draft with legal reviewer and publish privacy and terms pages.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "6.11"
+       ]
+      },
+      {
+       "id": "8.2.3",
+       "name": "Store listings, screenshots and privacy forms",
+       "description": "Listing copy, screenshots, data-safety and privacy label forms.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "ui-design",
+       "depends_on": [
+        "8.2.2",
+        "8.1.5"
+       ]
+      },
+      {
+       "id": "8.2.4",
+       "name": "Release builds and store submission",
+       "description": "Sign release builds and submit to App Store and Google Play.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.1.9",
+        "8.2.1",
+        "8.2.3"
+       ]
+      },
+      {
+       "id": "8.2.5",
+       "name": "Review monitoring and rejection rework",
+       "description": "Respond to reviewer feedback and resubmit once if rejected.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 4.0,
+        "pessimistic": 8.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.2.4"
+       ]
+      },
+      {
+       "id": "8.2.6",
+       "name": "Public release and 2-week launch support",
+       "description": "Publish, monitor production and fix launch defects for 2 weeks.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 10.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.2.5"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "8.3",
+     "name": "Documentation and Handover",
+     "description": "Technical docs, user help and ownership transfer.",
+     "children": [
+      {
+       "id": "8.3.1",
+       "name": "Architecture, data model and API reference docs",
+       "description": "Document architecture, Firestore model and Cloud Functions reference.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "typescript",
+       "depends_on": [
+        "3.13"
+       ]
+      },
+      {
+       "id": "8.3.2",
+       "name": "Deployment and release runbook",
+       "description": "Step-by-step runbook for deploys, releases and rollbacks.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "firebase",
+       "depends_on": [
+        "8.2.1"
+       ]
+      },
+      {
+       "id": "8.3.3",
+       "name": "User help content and FAQ",
+       "description": "FAQ and help articles for end users.",
+       "children": [],
+       "estimate": {
+        "optimistic": 2.0,
+        "likely": 3.0,
+        "pessimistic": 4.0
+       },
+       "skill": "ux-research",
+       "depends_on": [
+        "7.3"
+       ]
+      },
+      {
+       "id": "8.3.4",
+       "name": "README and source code handover",
+       "description": "README, build instructions and repository transfer.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.2.6"
+       ]
+      },
+      {
+       "id": "8.3.5",
+       "name": "Account and credential transfer and client sign-off",
+       "description": "Transfer accounts and credentials, then obtain handover sign-off.",
+       "children": [],
+       "estimate": {
+        "optimistic": 1.0,
+        "likely": 2.0,
+        "pessimistic": 3.0
+       },
+       "skill": "flutter",
+       "depends_on": [
+        "8.3.4",
+        "8.3.3",
+        "8.3.2",
+        "8.3.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Kickoff, plan and account setup",
+   "duration_days": 3.5,
+   "depends_on": [],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-11",
+   "early_finish": "2027-01-14",
+   "late_start": "2027-01-11",
+   "late_finish": "2027-01-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-11",
+   "baseline_finish": "2027-01-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Sprint tracking and client reporting",
+   "duration_days": 4.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-20",
+   "late_start": "2027-02-18",
+   "late_finish": "2027-02-24",
+   "total_float": 25.0,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Risk, budget and change control",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-01-21",
+   "early_finish": "2027-01-25",
+   "late_start": "2027-02-25",
+   "late_finish": "2027-03-01",
+   "total_float": 25.0,
+   "baseline_start": "2027-01-21",
+   "baseline_finish": "2027-01-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.4",
+   "name": "Project closure and lessons learned",
+   "duration_days": 2.0,
+   "depends_on": [
+    "8.3.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.6"
+   ],
+   "early_start": "2027-07-27",
+   "early_finish": "2027-07-28",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-07-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-27",
+   "baseline_finish": "2027-07-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Requirements baseline and backlog",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "ux-research",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-22",
+   "late_start": "2027-01-14",
+   "late_finish": "2027-01-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "UX research interviews",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "ux-research",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-02-04",
+   "late_start": "2027-01-22",
+   "late_finish": "2027-02-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-02-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "User flows and wireframes",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-04",
+   "early_finish": "2027-02-19",
+   "late_start": "2027-02-04",
+   "late_finish": "2027-02-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-04",
+   "baseline_finish": "2027-02-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Design system and component specs",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.3"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-19",
+   "early_finish": "2027-03-08",
+   "late_start": "2027-02-19",
+   "late_finish": "2027-03-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-19",
+   "baseline_finish": "2027-03-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.5",
+   "name": "Clickable prototype and client approval",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.9"
+   ],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-27",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-27",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.6",
+   "name": "UI design: auth, profile, onboarding, workouts",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-23",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.7",
+   "name": "UI design: GPS tracking and health permissions",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.5"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-05-10",
+   "late_start": "2027-04-29",
+   "late_finish": "2027-05-12",
+   "total_float": 2.0,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-05-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.8",
+   "name": "UI design: goals, social feed, notifications",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.6"
+   ],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-04-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.9",
+   "name": "UI design: paywall and premium screens",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.8"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.10",
+   "name": "Design review and developer support",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.5",
+    "2.8",
+    "2.9"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.2.3"
+   ],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-17",
+   "late_start": "2027-07-12",
+   "late_finish": "2027-07-28",
+   "total_float": 29.0,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "Firebase environments and project config",
+   "duration_days": 3.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "firebase",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-14",
+   "early_finish": "2027-01-19",
+   "late_start": "2027-01-20",
+   "late_finish": "2027-01-26",
+   "total_float": 4.166667,
+   "baseline_start": "2027-01-14",
+   "baseline_finish": "2027-01-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "Firestore data model and indexes",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.1",
+    "3.1"
+   ],
+   "skill": "firebase",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-01-28",
+   "late_start": "2027-01-26",
+   "late_finish": "2027-02-01",
+   "total_float": 1.666667,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-01-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Auth configuration and profile triggers",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "firebase",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-20",
+   "early_finish": "2027-01-25",
+   "late_start": "2027-01-26",
+   "late_finish": "2027-02-01",
+   "total_float": 4.666667,
+   "baseline_start": "2027-01-20",
+   "baseline_finish": "2027-01-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Security rules v1: users and workouts",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "firebase",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-29",
+   "early_finish": "2027-02-04",
+   "late_start": "2027-02-22",
+   "late_finish": "2027-03-01",
+   "total_float": 16.666667,
+   "baseline_start": "2027-01-29",
+   "baseline_finish": "2027-02-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Security rules: friends, feed and blocking",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.4"
+   ],
+   "skill": "firebase",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-04",
+   "early_finish": "2027-02-10",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-05",
+   "total_float": 16.666667,
+   "baseline_start": "2027-02-04",
+   "baseline_finish": "2027-02-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.6",
+   "name": "Automated rules test suite",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.12"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-20",
+   "total_float": 28.666667,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.7",
+   "name": "Cloud Function: feed fan-out",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.8"
+   ],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-18",
+   "total_float": 1.666667,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.8",
+   "name": "Cloud Functions: friend requests, invites, blocks",
+   "duration_days": 5.0,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.11"
+   ],
+   "early_start": "2027-02-23",
+   "early_finish": "2027-03-03",
+   "late_start": "2027-02-25",
+   "late_finish": "2027-03-05",
+   "total_float": 1.666667,
+   "baseline_start": "2027-02-23",
+   "baseline_finish": "2027-03-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.9",
+   "name": "Cloud Functions: push notifications",
+   "duration_days": 5.0,
+   "depends_on": [
+    "3.7",
+    "3.8"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-26",
+   "total_float": 1.666667,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.10",
+   "name": "Cloud Function: Apple receipt validation",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3"
+   ],
+   "early_start": "2027-01-29",
+   "early_finish": "2027-02-10",
+   "late_start": "2027-02-01",
+   "late_finish": "2027-02-12",
+   "total_float": 1.666667,
+   "baseline_start": "2027-01-29",
+   "baseline_finish": "2027-02-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.11",
+   "name": "Cloud Function: Google Play validation and entitlements",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.10"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-10",
+   "early_finish": "2027-02-23",
+   "late_start": "2027-02-12",
+   "late_finish": "2027-02-24",
+   "total_float": 1.666667,
+   "baseline_start": "2027-02-10",
+   "baseline_finish": "2027-02-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.12",
+   "name": "Cloud Function: account deletion and data cleanup",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.9"
+   ],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-03-29",
+   "late_finish": "2027-04-05",
+   "total_float": 1.666667,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.13",
+   "name": "Function emulator tests and query tuning",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.9",
+    "3.11",
+    "3.12"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.6"
+   ],
+   "early_start": "2027-04-12",
+   "early_finish": "2027-04-20",
+   "late_start": "2027-05-21",
+   "late_finish": "2027-05-28",
+   "total_float": 28.666667,
+   "baseline_start": "2027-04-12",
+   "baseline_finish": "2027-04-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Flutter scaffold, architecture and navigation",
+   "duration_days": 4.5,
+   "depends_on": [
+    "1.1",
+    "2.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.3"
+   ],
+   "early_start": "2027-02-19",
+   "early_finish": "2027-02-25",
+   "late_start": "2027-03-02",
+   "late_finish": "2027-03-08",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-19",
+   "baseline_finish": "2027-02-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "CI/CD pipeline and beta distribution",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1"
+   ],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-03-29",
+   "total_float": 14.166667,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Theme and shared widget library",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1",
+    "2.4"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-03-15",
+   "late_finish": "2027-03-19",
+   "total_float": 5.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Flavors, Crashlytics and analytics",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1",
+    "3.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-15",
+   "total_float": 6.5,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "Email and password authentication",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.3",
+    "3.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-15",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-24",
+   "total_float": 5.0,
+   "baseline_start": "2027-03-15",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.6",
+   "name": "Sign in with Apple and Google Sign-In",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-07-09",
+   "early_finish": "2027-07-15",
+   "late_start": "2027-07-09",
+   "late_finish": "2027-07-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-09",
+   "baseline_finish": "2027-07-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.7",
+   "name": "Profile and settings",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.5",
+    "2.6"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2"
+   ],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-29",
+   "late_finish": "2027-04-01",
+   "total_float": 4.0,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.8",
+   "name": "Account deletion and privacy settings UI",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.7",
+    "3.12"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.3"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-07",
+   "total_float": 1.666667,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.9",
+   "name": "Onboarding flow",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.3",
+    "2.6"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.5"
+   ],
+   "early_start": "2027-07-21",
+   "early_finish": "2027-07-23",
+   "late_start": "2027-07-22",
+   "late_finish": "2027-07-26",
+   "total_float": 1.0,
+   "baseline_start": "2027-07-21",
+   "baseline_finish": "2027-07-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Workout data models and repository",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1",
+    "3.4"
+   ],
+   "skill": "dart",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-26",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-11",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-26",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Manual workout entry forms",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.1",
+    "2.6",
+    "4.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5"
+   ],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-04-01",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Strength sets and reps entry",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.2"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-05",
+   "total_float": 2.0,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Workout history list, edit and delete",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.2"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.7"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-07",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "Location service and permission flows",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.1",
+    "2.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.2.2"
+   ],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-14",
+   "late_start": "2027-05-12",
+   "late_finish": "2027-05-18",
+   "total_float": 2.0,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.6",
+   "name": "Live tracking UI: start, pause, resume, stop",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.5",
+    "5.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.7"
+   ],
+   "early_start": "2027-05-24",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-31",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-24",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.7",
+   "name": "Background tracking on iOS and Android",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.6"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-06-16",
+   "early_finish": "2027-06-23",
+   "late_start": "2027-06-16",
+   "late_finish": "2027-06-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-16",
+   "baseline_finish": "2027-06-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.8",
+   "name": "Route map display and saved routes",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.6"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.7"
+   ],
+   "early_start": "2027-06-24",
+   "early_finish": "2027-07-01",
+   "late_start": "2027-06-24",
+   "late_finish": "2027-07-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-24",
+   "baseline_finish": "2027-07-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.9",
+   "name": "GPS accuracy tuning and field tests",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.7",
+    "5.8"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.2"
+   ],
+   "early_start": "2027-07-12",
+   "early_finish": "2027-07-16",
+   "late_start": "2027-07-13",
+   "late_finish": "2027-07-19",
+   "total_float": 1.0,
+   "baseline_start": "2027-07-12",
+   "baseline_finish": "2027-07-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Apple HealthKit integration",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.1",
+    "2.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.6"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-07",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-09",
+   "total_float": 2.0,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Android Health Connect integration",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.1",
+    "2.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.9"
+   ],
+   "early_start": "2027-06-09",
+   "early_finish": "2027-06-16",
+   "late_start": "2027-06-09",
+   "late_finish": "2027-06-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-09",
+   "baseline_finish": "2027-06-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Health permission rationales, denial handling and sync",
+   "duration_days": 3.5,
+   "depends_on": [
+    "6.1",
+    "6.2"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.4"
+   ],
+   "early_start": "2027-07-05",
+   "early_finish": "2027-07-08",
+   "late_start": "2027-07-05",
+   "late_finish": "2027-07-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-05",
+   "baseline_finish": "2027-07-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Steps and heart-rate summary display",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.9"
+   ],
+   "early_start": "2027-07-26",
+   "early_finish": "2027-07-27",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-07-28",
+   "total_float": 1.0,
+   "baseline_start": "2027-07-26",
+   "baseline_finish": "2027-07-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "Weekly goals creation and progress",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.4",
+    "2.8"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.8"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-14",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Weekly summary view",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.3"
+   ],
+   "early_start": "2027-07-22",
+   "early_finish": "2027-07-26",
+   "late_start": "2027-07-22",
+   "late_finish": "2027-07-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-22",
+   "baseline_finish": "2027-07-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.7",
+   "name": "Friends: add, remove and invite links",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.8",
+    "2.8",
+    "4.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-14",
+   "total_float": 1.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.8",
+   "name": "Social feed and workout sharing",
+   "duration_days": 5.5,
+   "depends_on": [
+    "6.7",
+    "3.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-22",
+   "total_float": 1.0,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.9",
+   "name": "Likes and comments",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.8"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-21",
+   "early_finish": "2027-04-26",
+   "late_start": "2027-04-22",
+   "late_finish": "2027-04-27",
+   "total_float": 1.0,
+   "baseline_start": "2027-04-21",
+   "baseline_finish": "2027-04-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.10",
+   "name": "Content report and block UI",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.8"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1.1"
+   ],
+   "early_start": "2027-05-04",
+   "early_finish": "2027-05-05",
+   "late_start": "2027-05-04",
+   "late_finish": "2027-05-06",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-04",
+   "baseline_finish": "2027-05-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.11",
+   "name": "Push notifications client and goal reminders",
+   "duration_days": 3.5,
+   "depends_on": [
+    "3.9",
+    "6.5",
+    "6.9"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.4"
+   ],
+   "early_start": "2027-05-03",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-05-03",
+   "late_finish": "2027-05-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-03",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "In-app purchase integration on both platforms",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.10",
+    "3.11"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.5"
+   ],
+   "early_start": "2027-02-23",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-15",
+   "late_finish": "2027-03-22",
+   "total_float": 14.166667,
+   "baseline_start": "2027-02-23",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "Paywall and purchase and restore flows",
+   "duration_days": 4.5,
+   "depends_on": [
+    "7.1",
+    "2.9"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.5"
+   ],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-20",
+   "late_start": "2027-04-14",
+   "late_finish": "2027-04-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "Entitlement sync and premium feature gating",
+   "duration_days": 4.5,
+   "depends_on": [
+    "7.2",
+    "5.4"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-21",
+   "early_finish": "2027-04-27",
+   "late_start": "2027-04-21",
+   "late_finish": "2027-04-27",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-21",
+   "baseline_finish": "2027-04-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "Sandbox end-to-end subscription testing",
+   "duration_days": 3.5,
+   "depends_on": [
+    "7.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.9"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-04-30",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-04-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-04-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.1",
+   "name": "Test plan and acceptance test cases",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.3"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-05-03",
+   "late_start": "2027-04-28",
+   "late_finish": "2027-05-04",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-05-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.2",
+   "name": "Unit and widget tests for business logic",
+   "duration_days": 8.5,
+   "depends_on": [
+    "5.4",
+    "6.5",
+    "7.3"
+   ],
+   "skill": "dart",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.2.6"
+   ],
+   "early_start": "2027-06-30",
+   "early_finish": "2027-07-12",
+   "late_start": "2027-07-01",
+   "late_finish": "2027-07-13",
+   "total_float": 1.0,
+   "baseline_start": "2027-06-30",
+   "baseline_finish": "2027-07-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.3",
+   "name": "Integration tests for critical flows",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.8",
+    "5.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.6"
+   ],
+   "early_start": "2027-07-15",
+   "early_finish": "2027-07-21",
+   "late_start": "2027-07-15",
+   "late_finish": "2027-07-21",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-15",
+   "baseline_finish": "2027-07-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.4",
+   "name": "Internal alpha testing and defect fixing",
+   "duration_days": 5.5,
+   "depends_on": [
+    "8.1.1",
+    "6.11",
+    "7.4"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.10"
+   ],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-13",
+   "late_start": "2027-05-06",
+   "late_finish": "2027-05-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.5",
+   "name": "Closed beta setup and tester onboarding",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.1.4",
+    "4.2"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-14",
+   "early_finish": "2027-05-18",
+   "late_start": "2027-05-14",
+   "late_finish": "2027-05-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-14",
+   "baseline_finish": "2027-05-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.6",
+   "name": "Beta monitoring and defect fixing",
+   "duration_days": 8.5,
+   "depends_on": [
+    "8.1.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-19",
+   "late_finish": "2027-05-31",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.7",
+   "name": "Performance and feed latency verification",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.1.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.5"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-21",
+   "late_start": "2027-05-19",
+   "late_finish": "2027-05-21",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.8",
+   "name": "Security and privacy compliance review",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.6",
+    "4.8"
+   ],
+   "skill": "firebase",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.13"
+   ],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-26",
+   "late_start": "2027-05-31",
+   "late_finish": "2027-06-03",
+   "total_float": 28.666667,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1.9",
+   "name": "Release candidate regression on device matrix",
+   "duration_days": 6.5,
+   "depends_on": [
+    "8.1.6",
+    "8.1.7"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.6"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-08",
+   "late_start": "2027-05-31",
+   "late_finish": "2027-06-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.1",
+   "name": "Production Firebase deployment and monitoring",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.13",
+    "8.1.8"
+   ],
+   "skill": "firebase",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-26",
+   "early_finish": "2027-04-30",
+   "late_start": "2027-06-04",
+   "late_finish": "2027-06-09",
+   "total_float": 28.666667,
+   "baseline_start": "2027-04-26",
+   "baseline_finish": "2027-04-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.2",
+   "name": "Privacy policy and terms legal coordination",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.11"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-10",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-12",
+   "total_float": 2.0,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.3",
+   "name": "Store listings, screenshots and privacy forms",
+   "duration_days": 4.5,
+   "depends_on": [
+    "8.2.2",
+    "8.1.5"
+   ],
+   "skill": "ui-design",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.3"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-28",
+   "late_finish": "2027-06-09",
+   "total_float": 7.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.4",
+   "name": "Release builds and store submission",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.1.9",
+    "8.2.1",
+    "8.2.3"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-06-09",
+   "early_finish": "2027-06-11",
+   "late_start": "2027-06-10",
+   "late_finish": "2027-06-14",
+   "total_float": 1.0,
+   "baseline_start": "2027-06-09",
+   "baseline_finish": "2027-06-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.5",
+   "name": "Review monitoring and rejection rework",
+   "duration_days": 4.5,
+   "depends_on": [
+    "8.2.4"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-18",
+   "late_start": "2027-06-15",
+   "late_finish": "2027-06-21",
+   "total_float": 1.0,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2.6",
+   "name": "Public release and 2-week launch support",
+   "duration_days": 7.5,
+   "depends_on": [
+    "8.2.5"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-18",
+   "early_finish": "2027-06-29",
+   "late_start": "2027-06-21",
+   "late_finish": "2027-06-30",
+   "total_float": 1.0,
+   "baseline_start": "2027-06-18",
+   "baseline_finish": "2027-06-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.1",
+   "name": "Architecture, data model and API reference docs",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.13"
+   ],
+   "skill": "typescript",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.2.1"
+   ],
+   "early_start": "2027-04-30",
+   "early_finish": "2027-05-10",
+   "late_start": "2027-07-07",
+   "late_finish": "2027-07-15",
+   "total_float": 48.0,
+   "baseline_start": "2027-04-30",
+   "baseline_finish": "2027-05-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.2",
+   "name": "Deployment and release runbook",
+   "duration_days": 2.0,
+   "depends_on": [
+    "8.2.1"
+   ],
+   "skill": "firebase",
+   "assignee": "Raj",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.3.1"
+   ],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-12",
+   "late_start": "2027-07-15",
+   "late_finish": "2027-07-19",
+   "total_float": 48.0,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.3",
+   "name": "User help content and FAQ",
+   "duration_days": 3.0,
+   "depends_on": [
+    "7.3"
+   ],
+   "skill": "ux-research",
+   "assignee": "Elle",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.7"
+   ],
+   "early_start": "2027-05-10",
+   "early_finish": "2027-05-18",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-05-27",
+   "total_float": 7.5,
+   "baseline_start": "2027-05-10",
+   "baseline_finish": "2027-05-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.4",
+   "name": "README and source code handover",
+   "duration_days": 2.0,
+   "depends_on": [
+    "8.2.6"
+   ],
+   "skill": "flutter",
+   "assignee": "Sam",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.8"
+   ],
+   "early_start": "2027-07-01",
+   "early_finish": "2027-07-05",
+   "late_start": "2027-07-01",
+   "late_finish": "2027-07-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-01",
+   "baseline_finish": "2027-07-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3.5",
+   "name": "Account and credential transfer and client sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "8.3.4",
+    "8.3.3",
+    "8.3.2",
+    "8.3.1"
+   ],
+   "skill": "flutter",
+   "assignee": "Ana",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.9"
+   ],
+   "early_start": "2027-07-19",
+   "early_finish": "2027-07-20",
+   "late_start": "2027-07-20",
+   "late_finish": "2027-07-21",
+   "total_float": 1.0,
+   "baseline_start": "2027-07-19",
+   "baseline_finish": "2027-07-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T15:09:41.555273",
+  "start": "2027-01-11",
+  "finish": "2027-07-28",
+  "duration_workdays": 143.0,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.6",
+   "2.8",
+   "2.9",
+   "7.2",
+   "7.3",
+   "7.4",
+   "6.11",
+   "8.1.4",
+   "8.1.5",
+   "8.1.6",
+   "8.1.7",
+   "5.6",
+   "8.1.9",
+   "6.2",
+   "5.7",
+   "5.8",
+   "8.3.4",
+   "6.3",
+   "4.6",
+   "8.1.3",
+   "6.6",
+   "1.4"
+  ],
+  "overrun_workdays": 23.0,
+  "status_date": null,
+  "baseline_finish": "2027-07-28",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T15:09:41.535276",
+ "updated_at": "2026-11-19T15:09:41.535328"
+}

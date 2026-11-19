@@ -1,0 +1,1238 @@
+{
+ "id": "ed85a2ec",
+ "input": {
+  "name": "Conference Check-in App",
+  "description": "Check-in app for a 3,000-attendee tech conference: attendee import from the ticketing platform, QR badge scanning on iPads (offline-capable), badge printing integration, session room capacity tracking, and a live dashboard for organizers. React Native for iPad, Supabase backend. The conference date is fixed, so the deadline cannot move.",
+  "budget": 25000.0,
+  "start_date": "2027-03-01",
+  "end_date": "2027-04-09",
+  "team": [
+   {
+    "name": "Alex",
+    "role": "Mobile developer",
+    "skills": [
+     "react-native",
+     "typescript"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Jamie",
+    "role": "Backend developer",
+    "skills": [
+     "supabase",
+     "postgresql",
+     "typescript"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver an offline-capable iPad check-in system for a 3,000-attendee tech conference. It will import attendees from the ticketing platform, check people in by scanning QR badges, print badges on demand, track session room occupancy, and give organizers a live view of attendance. Production must be ready by the fixed deadline of 2027-04-09.",
+  "objectives": [
+   "Import all 3,000 attendee records from the ticketing platform CSV export into Supabase with 0 unresolved errors, and support re-imports that add or update records without creating duplicates, by 2027-03-12.",
+   "Deliver iPad QR scanning that confirms a check-in in under 1.5 seconds per scan while offline. Queued scans must sync to Supabase within 30 seconds of reconnecting, by 2027-03-26.",
+   "Integrate badge printing with one client-specified AirPrint-capable badge printer model so that a badge prints within 10 seconds of a successful check-in, by 2027-03-26.",
+   "Track session room capacity through entry and exit scans at room doors. Show occupancy against configured capacity and alert at 90% and 100%, by 2027-04-01.",
+   "Provide an organizer dashboard view in the iPad app that shows total check-ins, check-ins per hour and per-room occupancy, refreshing within 10 seconds of new data, by 2027-04-01.",
+   "Pass a 20-iPad dress rehearsal with a simulated load of 3,000 check-ins and a network outage, and release to production by 2027-04-09."
+  ],
+  "success_criteria": [
+   "Import test: the 3,000-record production CSV imports in under 5 minutes with 0 rejected rows left unresolved. A second import of the same file creates 0 duplicates.",
+   "Offline scan test: with Wi-Fi disabled, 200 consecutive scans on one iPad each confirm in under 1.5 seconds and return 0 false 'not found' results for valid badges.",
+   "Sync test: after a 30-minute simulated outage across 5 iPads, all queued check-ins reach Supabase within 30 seconds of reconnecting, with 0 lost records. Duplicate scans of the same attendee are flagged rather than double-counted.",
+   "Print test: 50 consecutive badges print on the target printer, each within 10 seconds, with a failure rate of 2% or less and a working reprint option.",
+   "Capacity test: room occupancy shown on the dashboard matches the scan log exactly in a 500-scan scripted test, and the 90% and 100% alerts fire.",
+   "Dashboard latency: new check-ins appear on the organizer view within 10 seconds when online.",
+   "Dress rehearsal on 2027-04-07 passes with 0 severity-1 defects open. The production build is distributed to all event iPads by 2027-04-09."
+  ],
+  "stakeholders": [
+   "Sponsor/client: conference organizing company (event director). Approves scope, budget and final acceptance.",
+   "Registration operations lead (client). Defines the check-in workflow, provides the ticketing export and runs UAT.",
+   "Event IT / AV vendor (client side). Supplies the iPads, badge printers and venue Wi-Fi.",
+   "Alex: mobile developer (React Native, TypeScript), 40 h/week. Owns the iPad app, offline storage, scanning, printing and the dashboard UI.",
+   "Jamie: backend developer (Supabase, PostgreSQL, TypeScript), 20 h/week. Owns the data model, import pipeline, sync and conflict rules, Realtime and capacity aggregation.",
+   "Project manager. Owns the plan, scope control, risk management and status reporting.",
+   "Volunteer check-in staff. End users of the scanning app, consulted during the rehearsal."
+  ],
+  "milestones": [
+   {
+    "name": "Kickoff and design sign-off",
+    "target_date": "2027-03-05",
+    "description": "Check-in workflow, data model, ticketing CSV format, target printer model and iPad count confirmed and signed off by the client."
+   },
+   {
+    "name": "Attendee import and backend foundation",
+    "target_date": "2027-03-12",
+    "description": "Supabase schema, row-level security, CSV import with dedupe, and the attendee lookup API are deployed to staging."
+   },
+   {
+    "name": "Offline scanning and badge printing complete",
+    "target_date": "2027-03-26",
+    "description": "iPad app scans QR codes offline against a local cache, queues and syncs check-ins, and prints badges on the target printer. Build is on TestFlight."
+   },
+   {
+    "name": "Feature complete and code freeze",
+    "target_date": "2027-04-01",
+    "description": "Room capacity tracking and the organizer dashboard are done. All features are code-reviewed and only bug fixes are allowed after this date."
+   },
+   {
+    "name": "UAT and dress rehearsal",
+    "target_date": "2027-04-07",
+    "description": "Client UAT and a 20-iPad rehearsal with load and outage simulation. Severity-1 defects are fixed."
+   },
+   {
+    "name": "Production launch",
+    "target_date": "2027-04-09",
+    "description": "Final attendee import into production, app distributed to all event iPads, runbook handed over and client acceptance signed."
+   }
+  ],
+  "budget_summary": "Labor: $18,600. This covers Alex at 240 h x $50/h ($12,000) and Jamie at 120 h x $55/h ($6,600), and includes testing, code review, deployment and documentation. Infrastructure: $600 for Supabase Pro with a compute add-on for event week, plus a staging project. Test hardware: $1,500 for one target badge printer, label/badge stock and one spare test iPad. Tools and licenses: $500 for the Apple Developer Program, Sentry crash reporting and a load-testing tool. Contingency: $3,800 (about 15%). Total: $25,000.",
+  "assumptions": [
+   "The ticketing platform can export attendees as CSV with a unique ticket ID that is encoded in each attendee's QR code. The client will provide a sample export by 2027-03-03.",
+   "The client supplies up to 20 iPads running iPadOS 17 or later, plus the badge printers, before 2027-03-22 for testing.",
+   "All badge printers are a single AirPrint-capable model chosen by 2027-03-05.",
+   "Distribution is via TestFlight or the client's MDM. No public App Store review is required.",
+   "Badges for most attendees are pre-printed or printed on demand at check-in from a single template that the client approves by 2027-03-12.",
+   "Venue Wi-Fi is available intermittently. The app must work fully offline and sync when connectivity returns.",
+   "The client's registration lead is available for decisions within 1 business day and for UAT on 2027-04-02 to 2027-04-07.",
+   "The deadline is 30 working days, with 360 total team hours (Alex 240 h, Jamie 120 h)."
+  ],
+  "constraints": [
+   "The 2027-04-09 deadline is fixed and cannot move. Any scope that threatens it will be cut or deferred, not extended.",
+   "The total budget of $25,000 is fixed.",
+   "Team capacity is one full-time mobile developer and one half-time backend developer, with no dedicated QA or designer. Testing is shared by the developers and client UAT.",
+   "The technology stack is fixed: React Native for iPad and a Supabase backend.",
+   "A code freeze on 2027-04-01 leaves only 6 working days for UAT, the rehearsal and fixes.",
+   "Attendee personal data must be protected through Supabase row-level security, authenticated staff logins and an encrypted local cache on the devices."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Supabase PostgreSQL schema for attendees, check-ins, sessions, rooms and devices, with row-level security and staff authentication.",
+   "CSV import from the ticketing platform export, with validation, an error report and idempotent re-import (upsert on ticket ID), run by an admin from a script or a simple admin screen.",
+   "React Native iPad app with staff login, QR scanning using the iPad camera, and manual search by name or email as a fallback.",
+   "Offline mode: the full attendee list is cached locally (encrypted SQLite), check-ins are queued, sync runs in the background on reconnect, and duplicate check-ins across devices are flagged.",
+   "Badge printing via AirPrint to one printer model, using one approved badge template, with reprint support.",
+   "Session room capacity tracking: rooms and capacities are configured from a seed file, entry and exit scans happen at room doors, live occupancy is shown, and alerts fire at 90% and 100%.",
+   "Organizer dashboard as a role-restricted view in the iPad app, showing total check-ins, hourly rate and per-room occupancy through Supabase Realtime.",
+   "Crash and error reporting with Sentry.",
+   "Load test simulating 3,000 check-ins from 20 devices, plus an offline and outage test.",
+   "Code review on all merges, deployment to staging and production, and TestFlight/MDM build distribution.",
+   "Operations runbook and a one-page quick guide for volunteer check-in staff."
+  ],
+  "out_of_scope": [
+   "Live API or webhook integration with the ticketing platform. Import is by CSV export only.",
+   "On-site support during the conference days, unless purchased separately.",
+   "A standalone web or desktop dashboard. The dashboard runs only inside the iPad app.",
+   "Android, iPhone-optimized layouts or public App Store release.",
+   "Support for multiple printer models, or a badge design tool. The client provides one final template.",
+   "Session scheduling, agenda management, attendee-facing apps or personal schedules.",
+   "Onsite registration with payment, ticket sales, upgrades or refunds.",
+   "Lead retrieval or exhibitor badge scanning.",
+   "Post-event analytics reports beyond a CSV export of check-in data.",
+   "Procurement or setup of iPads, printers, MDM or venue networking.",
+   "Multi-event or multi-tenant support for future conferences.",
+   "Localization into languages other than English."
+  ],
+  "deliverables": [
+   "Source code repository for the React Native iPad app and the Supabase backend (migrations, edge functions, import script), with a README.",
+   "Production and staging Supabase projects, deployed and configured.",
+   "iPad app production build distributed via TestFlight or MDM to the client's devices.",
+   "CSV import tool plus documentation of the expected column mapping.",
+   "Badge template implementation for the approved printer model.",
+   "Test report covering the import, offline/sync, print, capacity, dashboard latency and load test results.",
+   "Operations runbook covering re-import, device setup, offline recovery, printer troubleshooting and escalation contacts.",
+   "Volunteer check-in quick guide (one page, PDF).",
+   "Signed UAT and acceptance record."
+  ],
+  "acceptance_criteria": [
+   "The client imports the final ticketing CSV into production and verifies the record count equals the export (about 3,000) with 0 unresolved errors.",
+   "The client scans 20 sample badges with Wi-Fi off and sees each check-in confirmed in under 1.5 seconds, then reconnects and sees all 20 on the dashboard within 30 seconds.",
+   "The client scans the same badge on two offline iPads, reconnects, and verifies the attendee is counted once and the duplicate is flagged.",
+   "The client prints 20 badges on the event printer and verifies correct name, company and QR code, each within 10 seconds, and verifies that reprint works.",
+   "The client performs scripted room entry and exit scans and verifies occupancy matches the expected count and that the 90% and 100% alerts appear.",
+   "The dress rehearsal on 2027-04-07 with 20 iPads completes with 0 open severity-1 defects and all severity-2 defects either fixed or accepted in writing.",
+   "The runbook and quick guide are reviewed and approved by the registration operations lead.",
+   "The production build is installed and logged in on all event iPads by 2027-04-09, and the client signs the acceptance record."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "1 Project Management",
+   "description": "Planning, coordination, status reporting and scope control for the fixed-date project.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Kickoff and project plan",
+     "description": "Run kickoff, confirm iPad count, printer model and baseline schedule.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Status reporting, risk and scope control",
+     "description": "Weekly client status, risk log and scope-cut decisions to protect deadline.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "2 Requirements & Design",
+   "description": "Check-in workflow, offline sync design and data model signed off by 2027-03-05.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Check-in workflow and offline sync design",
+     "description": "Define scan, search, print, room-door flows and offline queue behavior.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Data model and CSV column mapping",
+     "description": "Design schema, RLS roles and ticketing CSV mapping from sample export.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "3 Supabase Backend",
+   "description": "Schema, import pipeline, sync rules, capacity aggregation and environments.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Schema, migrations, RLS and staff auth",
+     "description": "Tables for attendees, check-ins, sessions, rooms, devices with RLS and logins.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "CSV import with validation and upsert",
+     "description": "Import script with error report and idempotent upsert on ticket ID.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Check-in sync and duplicate conflict rules",
+     "description": "Batch sync endpoint flagging cross-device duplicate check-ins without double counting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.1",
+      "2.1"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Capacity aggregation and Realtime channels",
+     "description": "Occupancy views, hourly rate aggregates and Realtime publication for dashboard.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.3"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Staging/production setup and check-in export",
+     "description": "Configure both Supabase projects, room seed file and check-in CSV export.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "3.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "4 iPad App",
+   "description": "React Native iPad app with offline scanning, printing, capacity and dashboard.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "App foundation, login and Sentry",
+     "description": "Project setup, staff login, role-based navigation and crash reporting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "2.1",
+      "3.1"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Encrypted local attendee cache",
+     "description": "Download full attendee list into encrypted SQLite with incremental refresh.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 4.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.1",
+      "3.2"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "QR scanning and manual search",
+     "description": "Camera QR scan under 1.5s offline plus name/email search fallback.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.2"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Offline queue and background sync",
+     "description": "Persist queued check-ins and sync within 30 seconds of reconnecting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 4.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.3",
+      "3.3"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "AirPrint badge printing and reprint",
+     "description": "Render approved template to target printer within 10s with reprint.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.3"
+     ]
+    },
+    {
+     "id": "4.6",
+     "name": "Room entry/exit scanning and alerts",
+     "description": "Room-door scan mode with live occupancy and 90%/100% alerts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.4",
+      "3.4"
+     ]
+    },
+    {
+     "id": "4.7",
+     "name": "Organizer dashboard view",
+     "description": "Role-restricted view of totals, hourly rate and room occupancy via Realtime.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "4.1",
+      "3.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "5 Testing & QA",
+   "description": "Functional, load and outage testing, UAT, rehearsal and defect fixing.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Functional tests against success criteria",
+     "description": "Run import, offline scan, sync, print, capacity and dashboard latency tests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.5",
+      "4.6",
+      "4.7",
+      "3.5"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Load and outage simulation",
+     "description": "Simulate 3,000 check-ins from 20 devices with 30-minute outage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "5.1"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "UAT support and 20-iPad dress rehearsal",
+     "description": "Support client UAT and run the 2027-04-07 rehearsal.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "5.2"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Defect fixing after code freeze",
+     "description": "Fix severity-1 and severity-2 defects found in testing and UAT.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.5
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "5.1"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "Test report",
+     "description": "Compile results for import, sync, print, capacity, latency and load tests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "5.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "6 Deployment & Documentation",
+   "description": "Code review, production release, distribution, runbook and acceptance.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Code review on all merges",
+     "description": "Cross-review mobile and backend pull requests through code freeze.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Production release and device distribution",
+     "description": "Final production import, TestFlight/MDM rollout to all iPads, acceptance sign-off.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "5.3",
+      "5.4"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Operations runbook and volunteer quick guide",
+     "description": "Runbook for re-import, recovery, printer issues and one-page staff guide.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.75,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.6",
+      "4.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Kickoff and project plan",
+   "duration_days": 1.5,
+   "depends_on": [],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Status reporting, risk and scope control",
+   "duration_days": 1.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.1"
+   ],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-12",
+   "total_float": 5.0,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Check-in workflow and offline sync design",
+   "duration_days": 1.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-03",
+   "late_start": "2027-03-09",
+   "late_finish": "2027-03-10",
+   "total_float": 5.0,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Data model and CSV column mapping",
+   "duration_days": 1.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-03-02",
+   "late_finish": "2027-03-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "Schema, migrations, RLS and staff auth",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-05",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-05",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "CSV import with validation and upsert",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Check-in sync and duplicate conflict rules",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.1",
+    "2.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-25",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Capacity aggregation and Realtime channels",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.3"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-24",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-03-29",
+   "late_finish": "2027-04-02",
+   "total_float": 3.0,
+   "baseline_start": "2027-03-24",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Staging/production setup and check-in export",
+   "duration_days": 1.5,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.4"
+   ],
+   "early_start": "2027-03-30",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-08",
+   "total_float": 4.0,
+   "baseline_start": "2027-03-30",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "App foundation, login and Sentry",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.1",
+    "3.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Encrypted local attendee cache",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1",
+    "3.2"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-23",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "QR scanning and manual search",
+   "duration_days": 2.5,
+   "depends_on": [
+    "4.2"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-23",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-03-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-23",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Offline queue and background sync",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.3",
+    "3.3"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-03-30",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-03-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-03-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "AirPrint badge printing and reprint",
+   "duration_days": 2.5,
+   "depends_on": [
+    "4.3"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-03-31",
+   "late_finish": "2027-04-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.6",
+   "name": "Room entry/exit scanning and alerts",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.4",
+    "3.4"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.7"
+   ],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.7",
+   "name": "Organizer dashboard view",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1",
+    "3.4"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Functional tests against success criteria",
+   "duration_days": 2.5,
+   "depends_on": [
+    "4.5",
+    "4.6",
+    "4.7",
+    "3.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Load and outage simulation",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.5"
+   ],
+   "early_start": "2027-04-13",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-04-13",
+   "late_finish": "2027-04-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-13",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "UAT support and 20-iPad dress rehearsal",
+   "duration_days": 1.5,
+   "depends_on": [
+    "5.2"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-04-19",
+   "early_finish": "2027-04-20",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-19",
+   "baseline_finish": "2027-04-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Defect fixing after code freeze",
+   "duration_days": 2.5,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-13",
+   "early_finish": "2027-04-15",
+   "late_start": "2027-04-13",
+   "late_finish": "2027-04-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-13",
+   "baseline_finish": "2027-04-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "Test report",
+   "duration_days": 1.5,
+   "depends_on": [
+    "5.3"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-04-22",
+   "late_finish": "2027-04-23",
+   "total_float": 1.5,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Code review on all merges",
+   "duration_days": 1.5,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-17",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-17",
+   "late_finish": "2027-03-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-17",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Production release and device distribution",
+   "duration_days": 1.5,
+   "depends_on": [
+    "5.3",
+    "5.4"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-23",
+   "late_start": "2027-04-20",
+   "late_finish": "2027-04-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Operations runbook and volunteer quick guide",
+   "duration_days": 1.5,
+   "depends_on": [
+    "4.6",
+    "4.5"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T12:49:57.273518",
+  "start": "2027-03-01",
+  "finish": "2027-04-23",
+  "duration_workdays": 39.5,
+  "critical_path": [
+   "1.1",
+   "2.2",
+   "3.1",
+   "3.2",
+   "4.1",
+   "6.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5",
+   "4.7",
+   "4.6",
+   "5.1",
+   "5.2",
+   "5.4",
+   "6.3",
+   "5.3",
+   "6.2"
+  ],
+  "overrun_workdays": 9.5,
+  "status_date": null,
+  "baseline_finish": "2027-04-23",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T12:49:57.268250",
+ "updated_at": "2026-11-19T12:49:57.268596"
+}

@@ -1,0 +1,2868 @@
+{
+ "id": "2ccb8613",
+ "input": {
+  "name": "Support Ticket Router",
+  "description": "Machine-learning service that classifies incoming customer support tickets into 12 categories and urgency levels and routes them in Zendesk. Includes labeling 5,000 historical tickets, training and evaluating a fine-tuned transformer classifier, a FastAPI inference service on AWS SageMaker, a Zendesk webhook integration, monitoring for drift, and a human-review fallback for low-confidence predictions.",
+  "budget": 120000.0,
+  "start_date": "2027-01-18",
+  "end_date": "2027-05-28",
+  "team": [
+   {
+    "name": "Dr. Chen",
+    "role": "ML engineer",
+    "skills": [
+     "python",
+     "pytorch",
+     "nlp",
+     "aws"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Jo",
+    "role": "Backend developer",
+    "skills": [
+     "python",
+     "fastapi",
+     "aws"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Nia",
+    "role": "Data analyst",
+    "skills": [
+     "sql",
+     "labeling",
+     "python"
+    ],
+    "hours_per_week": 30.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Reduce manual triage effort and first-response delays in customer support by delivering a machine-learning service that automatically classifies incoming Zendesk tickets into 12 categories and urgency levels and routes them to the correct queue, with a human-review fallback for low-confidence predictions. The project runs from 2027-01-18 to 2027-05-28 with a three-person team and a $120,000 budget.",
+  "objectives": [
+   "Label 5,000 historical Zendesk tickets with category (12 classes) and urgency by 2027-02-26, with inter-annotator agreement (Cohen's kappa) of at least 0.75 on a 500-ticket double-labeled sample.",
+   "Train and evaluate a fine-tuned transformer classifier that achieves at least 85% macro-F1 on category and at least 80% macro-F1 on urgency on a held-out test set of 750 tickets by 2027-04-02.",
+   "Deploy a FastAPI inference service on AWS SageMaker with p95 latency under 500 ms per ticket at 20 requests per second and monthly availability of at least 99.5% by 2027-04-23.",
+   "Integrate the service with Zendesk via webhook so that at least 95% of new tickets are classified and routed within 60 seconds of creation, with predictions below the confidence threshold sent to a human-review queue, by 2027-05-07.",
+   "Implement drift and performance monitoring with dashboards and alerts (input drift, confidence distribution, human-override rate) live in production by 2027-05-14.",
+   "Complete a 2-week shadow-mode and pilot validation and hand over runbooks and documentation to the support operations team by 2027-05-28."
+  ],
+  "success_criteria": [
+   "Macro-F1 on the held-out test set is at least 85% for category and at least 80% for urgency, verified by an evaluation report signed off by the sponsor.",
+   "Auto-routing precision on tickets above the confidence threshold is at least 90% during the pilot, with at least 70% of pilot tickets handled without human review.",
+   "p95 inference latency is under 500 ms at 20 requests per second in load testing, with zero failed requests in a 30-minute soak test.",
+   "End-to-end Zendesk webhook-to-routing time is under 60 seconds for at least 95% of pilot tickets.",
+   "Drift monitoring alerts fire correctly in a simulated drift test and are delivered to the designated on-call channel.",
+   "Production go-live occurs on or before 2027-05-28, and total spend does not exceed $120,000.",
+   "Support operations staff complete handover training and can execute the runbook for retraining and rollback without developer assistance (pass/fail walkthrough)."
+  ],
+  "stakeholders": [
+   "Executive Sponsor (VP of Customer Support) - funds the project, approves scope changes and go-live",
+   "Client Product Owner (Head of Support Operations) - defines categories, urgency rules and routing logic, and accepts deliverables",
+   "Support Team Leads and Agents - end users of routed tickets and the human-review queue; provide labeling guidance",
+   "Zendesk Administrator - configures webhooks, triggers, groups and API credentials",
+   "Dr. Chen (ML Engineer) - model development, evaluation and monitoring design",
+   "Jo (Backend Developer) - inference service, SageMaker deployment, Zendesk integration and CI/CD",
+   "Nia (Data Analyst) - ticket extraction, labeling, quality control and performance reporting",
+   "Project Manager - planning, risk management, reporting and stakeholder communication",
+   "IT Security and Compliance - reviews handling of customer data and AWS configuration",
+   "Cloud/Infrastructure Owner - manages AWS account, budgets and access"
+  ],
+  "milestones": [
+   {
+    "name": "Project kickoff and label taxonomy approved",
+    "target_date": "2027-01-29",
+    "description": "Charter signed, 12-category taxonomy and urgency definitions approved, historical ticket export and AWS access in place, labeling guidelines drafted."
+   },
+   {
+    "name": "5,000 tickets labeled and quality-checked",
+    "target_date": "2027-02-26",
+    "description": "Labeled dataset complete with agreement metrics, train/validation/test splits frozen, PII handling reviewed."
+   },
+   {
+    "name": "Model trained and evaluated",
+    "target_date": "2027-04-02",
+    "description": "Fine-tuned transformer meets F1 targets on held-out test set; confidence threshold selected; evaluation report delivered."
+   },
+   {
+    "name": "Inference service deployed to staging",
+    "target_date": "2027-04-23",
+    "description": "FastAPI service running on SageMaker with CI/CD, load tests passed and security review completed."
+   },
+   {
+    "name": "Zendesk integration and monitoring complete",
+    "target_date": "2027-05-14",
+    "description": "Webhook routing and human-review fallback working in shadow mode; drift dashboards and alerts live."
+   },
+   {
+    "name": "Pilot sign-off and production launch",
+    "target_date": "2027-05-28",
+    "description": "Pilot results accepted, documentation and runbooks handed over, training delivered, service live in production."
+   }
+  ],
+  "budget_summary": "Total $120,000. Labor (Dr. Chen, Jo, Nia, and project management time) $84,000 (70%); AWS infrastructure (SageMaker training, endpoints, storage, CloudWatch for 5 months) $15,000 (12.5%); labeling tooling, Zendesk API and developer tooling licenses $4,500 (3.75%); security review, external QA and documentation support $4,500 (3.75%); contingency reserve $12,000 (10%).",
+  "assumptions": [
+   "Dr. Chen and Jo are available 40 h/week and Nia 30 h/week for the full 95 working days, with no extended absences beyond planned holidays.",
+   "At least 5,000 historical tickets are available for export from Zendesk with sufficient examples per class (minimum roughly 150 per category) to train a 12-class classifier.",
+   "The client will provide a final, stable definition of the 12 categories and urgency levels by 2027-01-29 and support agents will be available for about 4 hours per week to resolve ambiguous labels.",
+   "Historical tickets can be used for model training under existing customer data policies, with PII masked or redacted before labeling and training.",
+   "A single AWS account with SageMaker GPU quota (for example ml.g5 instances) is available by 2027-01-25.",
+   "Tickets are predominantly in English; the transformer base model is a pre-trained open-source model that can be fine-tuned without licensing fees.",
+   "The Zendesk plan supports webhooks, triggers and API access, and a sandbox environment is available for testing.",
+   "Ticket volume is no more than 20 requests per second at peak."
+  ],
+  "constraints": [
+   "Fixed budget of $120,000 and fixed end date of 2027-05-28; no additional headcount is planned.",
+   "Team of three with only one ML engineer, creating a single point of failure for modeling work.",
+   "Nia's availability is 30 h/week, which limits labeling throughput to roughly 5,000 tickets in about 5 weeks with agent support.",
+   "Customer data must stay within the approved AWS region and be encrypted at rest and in transit.",
+   "The system must work within Zendesk API rate limits and webhook behavior.",
+   "Taxonomy changes after 2027-02-26 require a formal change request, as they invalidate labels and trigger relabeling and retraining.",
+   "Production changes to Zendesk routing must go through the client's change-approval process and cannot be made during peak support hours."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Extraction and PII redaction of 5,000 historical Zendesk tickets for labeling",
+   "Labeling guidelines, labeling of 5,000 tickets across 12 categories and urgency levels, and quality checks including a double-labeled sample",
+   "Fine-tuning and evaluation of a transformer-based classifier for category and urgency, including baseline comparison and error analysis",
+   "Confidence threshold calibration for the human-review fallback",
+   "FastAPI inference service containerized and deployed on AWS SageMaker with authentication, logging and health checks",
+   "Infrastructure-as-code and CI/CD pipeline for the service and model deployment",
+   "Zendesk webhook integration that sets category, urgency tags and routes tickets to the appropriate group or queue",
+   "Human-review fallback queue in Zendesk for low-confidence predictions, with agent corrections captured as feedback data",
+   "Monitoring for input drift, confidence distribution, latency and human-override rate with dashboards and alerts",
+   "Unit, integration and load testing; shadow-mode and pilot validation for two weeks",
+   "Technical documentation, runbooks (retraining, rollback, alert response) and one handover training session for support operations and technical staff"
+  ],
+  "out_of_scope": [
+   "Support for languages other than English",
+   "Automatic replies, suggested responses or any generative AI response drafting",
+   "Integration with helpdesk platforms other than Zendesk (for example Salesforce Service Cloud, Freshdesk, Intercom)",
+   "Classification of tickets from channels not already flowing through Zendesk (for example phone transcription, social media monitoring)",
+   "Changes to the category taxonomy beyond the agreed 12 categories after 2027-02-26",
+   "Automated continuous retraining pipeline; retraining is a documented manual runbook only",
+   "Building a custom labeling or agent-facing user interface beyond Zendesk native views and the chosen labeling tool",
+   "Ongoing production support, SLA-backed maintenance or model retraining after 2027-05-28",
+   "Labeling beyond the initial 5,000 tickets or relabeling of historical tickets after dataset freeze",
+   "Redesign of Zendesk workflows, groups, SLAs or agent staffing models",
+   "Multi-region deployment or disaster recovery beyond a single AWS region"
+  ],
+  "deliverables": [
+   "Labeled and versioned dataset of 5,000 tickets with labeling guideline document and agreement report",
+   "Model training code, configuration and experiment tracking records in the client's repository",
+   "Trained and versioned classifier artifact with model card",
+   "Model evaluation report with F1 scores per class, confusion matrices and threshold analysis",
+   "FastAPI inference service source code with automated tests and API documentation (OpenAPI)",
+   "Deployed SageMaker endpoint in staging and production with infrastructure-as-code and CI/CD pipeline",
+   "Zendesk webhook integration, routing configuration and human-review queue setup",
+   "Monitoring dashboards and alert configuration for drift, latency and override rate",
+   "Load test and pilot validation report",
+   "Operations runbooks, architecture documentation and handover training session materials",
+   "Final project closure report including budget reconciliation and lessons learned"
+  ],
+  "acceptance_criteria": [
+   "Held-out test set (750 tickets) evaluation shows macro-F1 of at least 85% for category and at least 80% for urgency, reproducible from the delivered code and dataset.",
+   "Labeled dataset has Cohen's kappa of at least 0.75 on the double-labeled sample and the sponsor confirms the taxonomy is correctly applied on a 100-ticket spot check.",
+   "Load test demonstrates p95 latency below 500 ms at 20 requests per second with no failed requests during a 30-minute soak test.",
+   "In the Zendesk sandbox, 100 test tickets are routed correctly per documented rules, and low-confidence tickets appear in the human-review queue in 100% of cases.",
+   "During the 2-week pilot, at least 95% of tickets are routed within 60 seconds and auto-routing precision above the confidence threshold is at least 90%.",
+   "A simulated drift scenario triggers an alert to the designated channel within 1 hour, and dashboards show all agreed metrics.",
+   "Support operations staff successfully perform a retraining and rollback walkthrough using only the runbooks.",
+   "All code is peer-reviewed and merged with passing CI, no open critical or high-severity defects, and the security review reports no unresolved high-risk findings.",
+   "Product Owner and Executive Sponsor sign the acceptance form on or before 2027-05-28."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, governance, reporting, change control and closure.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project planning and kickoff",
+     "description": "Finalize plan, schedule, RAID log and run kickoff with stakeholders.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Taxonomy and urgency definition workshops",
+     "description": "Agree 12 categories, urgency levels and routing intent with Product Owner.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "labeling",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.3",
+     "name": "Status reporting and risk management (Jan-Mar)",
+     "description": "Weekly reporting, risk review and budget tracking through model phase.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.4",
+     "name": "Status reporting and risk management (Apr-May)",
+     "description": "Weekly reporting, risk review and budget tracking through pilot and launch.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.3"
+     ]
+    },
+    {
+     "id": "1.5",
+     "name": "Change control and stakeholder communication",
+     "description": "Handle change requests, sponsor updates and client change-approval coordination.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.6",
+     "name": "Project closure report and budget reconciliation",
+     "description": "Closure report, final budget reconciliation and lessons learned.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.9",
+      "8.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Data Preparation and Labeling",
+   "description": "Extract, redact, label and version the 5,000-ticket dataset.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "AWS and Zendesk access setup",
+     "description": "Obtain AWS account, SageMaker GPU quota, repositories and Zendesk API credentials.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Historical ticket extraction",
+     "description": "Export 5,000 representative historical tickets with metadata from Zendesk.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "PII redaction pipeline and review",
+     "description": "Mask customer PII in ticket text and verify with spot checks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Labeling guidelines",
+     "description": "Write guideline document with class definitions, examples and edge cases.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "labeling",
+     "depends_on": [
+      "1.2"
+     ]
+    },
+    {
+     "id": "2.5",
+     "name": "Labeling tool setup and pilot batch",
+     "description": "Configure labeling tool and label 100 tickets to calibrate guidelines.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "labeling",
+     "depends_on": [
+      "2.3",
+      "2.4"
+     ]
+    },
+    {
+     "id": "2.6",
+     "name": "Labeling execution",
+     "description": "Label 5,000 tickets for category and urgency in three batches.",
+     "children": [
+      {
+       "id": "2.6.1",
+       "name": "Label batch 1 (1,500 tickets)",
+       "description": "Label first batch with agent support for ambiguous tickets.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "labeling",
+       "depends_on": [
+        "2.5"
+       ]
+      },
+      {
+       "id": "2.6.2",
+       "name": "Label batch 2 (1,500 tickets)",
+       "description": "Label second batch including the double-labeled sample overlap.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 5.0
+       },
+       "skill": "labeling",
+       "depends_on": [
+        "2.6.1"
+       ]
+      },
+      {
+       "id": "2.6.3",
+       "name": "Label batch 3 (2,000 tickets)",
+       "description": "Label final batch, ensuring minimum examples per class.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "labeling",
+       "depends_on": [
+        "2.6.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "2.7",
+     "name": "Double-labeled sample and agreement analysis",
+     "description": "Double-label 500 tickets and compute Cohen's kappa per class.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "labeling",
+     "depends_on": [
+      "2.6.2"
+     ]
+    },
+    {
+     "id": "2.8",
+     "name": "Label adjudication and sponsor spot check",
+     "description": "Resolve disagreements and run the 100-ticket sponsor spot check.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "labeling",
+     "depends_on": [
+      "2.6.3",
+      "2.7"
+     ]
+    },
+    {
+     "id": "2.9",
+     "name": "Dataset versioning and split freeze",
+     "description": "Create versioned train, validation and 750-ticket test splits.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "2.8"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Model Development",
+   "description": "Train, evaluate and package the transformer classifier.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "ML experiment setup and tracking",
+     "description": "Set up training repository, GPU environment and experiment tracking.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "pytorch",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Baseline model",
+     "description": "Build TF-IDF logistic regression baseline for comparison.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "2.9"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Base model selection and data pipeline",
+     "description": "Choose open-source transformer and build tokenization and loading pipeline.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "nlp",
+     "depends_on": [
+      "3.1",
+      "2.9"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Transformer fine-tuning",
+     "description": "Fine-tune classifier for category and urgency.",
+     "children": [
+      {
+       "id": "3.4.1",
+       "name": "Initial category fine-tuning runs",
+       "description": "Run first fine-tuning experiments on SageMaker for category prediction.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "pytorch",
+       "depends_on": [
+        "3.3"
+       ]
+      },
+      {
+       "id": "3.4.2",
+       "name": "Hyperparameter tuning and class imbalance handling",
+       "description": "Tune hyperparameters and address imbalanced classes against the baseline.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "pytorch",
+       "depends_on": [
+        "3.4.1",
+        "3.2"
+       ]
+      },
+      {
+       "id": "3.4.3",
+       "name": "Urgency prediction head",
+       "description": "Add and train urgency classification, evaluate multi-task versus separate model.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 4.0,
+        "pessimistic": 6.0
+       },
+       "skill": "nlp",
+       "depends_on": [
+        "3.4.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.5",
+     "name": "Error analysis and iteration",
+     "description": "Analyze confusion matrices and weak classes, then iterate on data and model.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "nlp",
+     "depends_on": [
+      "3.4.2",
+      "3.4.3"
+     ]
+    },
+    {
+     "id": "3.6",
+     "name": "Confidence calibration and threshold selection",
+     "description": "Calibrate probabilities and select human-review confidence threshold.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.5"
+     ]
+    },
+    {
+     "id": "3.7",
+     "name": "Final test-set evaluation and report",
+     "description": "Evaluate on 750-ticket test set and deliver signed-off evaluation report.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.6"
+     ]
+    },
+    {
+     "id": "3.8",
+     "name": "Model card and artifact registration",
+     "description": "Write model card and register versioned classifier artifact.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "pytorch",
+     "depends_on": [
+      "3.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Inference Service and Infrastructure",
+   "description": "FastAPI service, SageMaker deployment, IaC and CI/CD.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Service architecture and API design",
+     "description": "Design OpenAPI contract, authentication, latency budget and data flow.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "fastapi",
+     "depends_on": [
+      "1.2",
+      "2.1"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Infrastructure as code",
+     "description": "Provision SageMaker, networking, IAM and KMS encryption in single region.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "FastAPI service implementation",
+     "description": "Implement prediction endpoint with authentication, logging and health checks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "fastapi",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Containerization and SageMaker endpoint deployment",
+     "description": "Package model server container and deploy staging endpoint.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.2",
+      "4.3",
+      "3.8"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "CI/CD pipeline",
+     "description": "Automate build, test and model/service deployment with approvals.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.2",
+      "4.3"
+     ]
+    },
+    {
+     "id": "4.6",
+     "name": "Service unit and integration tests",
+     "description": "Automated tests for API, validation, auth and error handling.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "fastapi",
+     "depends_on": [
+      "4.3"
+     ]
+    },
+    {
+     "id": "4.7",
+     "name": "Inference latency optimization",
+     "description": "Optimize model serving to meet p95 under 500 ms at 20 rps.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "pytorch",
+     "depends_on": [
+      "3.8",
+      "4.4"
+     ]
+    },
+    {
+     "id": "4.8",
+     "name": "Security review support and remediation",
+     "description": "Support IT Security review of data handling and AWS configuration; fix findings.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Zendesk Integration and Human Review",
+   "description": "Webhook routing, tagging and low-confidence review queue.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Routing rules and field mapping",
+     "description": "Document category-to-group mapping, urgency tags and fallback rules.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.2"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Zendesk sandbox configuration",
+     "description": "Set up custom fields, groups, triggers and webhook in sandbox.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.1",
+      "2.1"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Webhook receiver and ticket preprocessing",
+     "description": "Receive ticket events, validate signatures and preprocess text.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "fastapi",
+     "depends_on": [
+      "4.3",
+      "5.2"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Ticket tagging and routing via Zendesk API",
+     "description": "Write category, urgency and group to tickets with rate-limit retry handling.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.3"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "Human-review fallback queue",
+     "description": "Send low-confidence predictions to a dedicated review queue.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "fastapi",
+     "depends_on": [
+      "5.4",
+      "3.6"
+     ]
+    },
+    {
+     "id": "5.6",
+     "name": "Agent correction feedback capture",
+     "description": "Capture agent corrections as feedback data for future retraining.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.5"
+     ]
+    },
+    {
+     "id": "5.7",
+     "name": "Sandbox integration testing",
+     "description": "Route 100 test tickets and verify low-confidence cases reach review queue.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Monitoring and Drift Detection",
+   "description": "Metrics, dashboards and alerts for drift, latency and overrides.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Monitoring design",
+     "description": "Define metrics, drift thresholds, alert routing and on-call channel.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Metrics instrumentation",
+     "description": "Log input drift, confidence distribution, latency and override rate.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "6.1",
+      "4.4"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Dashboards",
+     "description": "Build CloudWatch dashboards for all agreed monitoring metrics.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Alerts and on-call integration",
+     "description": "Configure alarms and deliver notifications to designated channel.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Simulated drift test",
+     "description": "Inject drifted data and verify alert fires within one hour.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "6.3",
+      "6.4"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Pilot performance reporting queries",
+     "description": "Build queries for routing precision, automation rate and routing time.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "6.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Testing, Pilot and Deployment",
+   "description": "Load testing, UAT, production release and two-week pilot.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Staging release and smoke test",
+     "description": "Deploy full stack to staging via CI/CD and run smoke tests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "4.4",
+      "4.5"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Load test at 20 rps",
+     "description": "Verify p95 latency under 500 ms at 20 requests per second.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.1",
+      "4.7"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "30-minute soak test",
+     "description": "Run soak test with zero failed requests and fix any issues.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.2"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "End-to-end UAT in staging",
+     "description": "Product Owner validates routing, urgency and fallback behavior end to end.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.7",
+      "7.1"
+     ]
+    },
+    {
+     "id": "7.5",
+     "name": "Production release via change approval",
+     "description": "Deploy to production off-peak following client change-approval process.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.3",
+      "7.4",
+      "4.8",
+      "6.5"
+     ]
+    },
+    {
+     "id": "7.6",
+     "name": "Shadow-mode and pilot execution",
+     "description": "Run two-week shadow and pilot, monitoring predictions and agent feedback.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.5"
+     ]
+    },
+    {
+     "id": "7.7",
+     "name": "Pilot analysis and threshold tuning",
+     "description": "Measure precision, automation rate and routing time; tune threshold if needed.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "7.6",
+      "6.6"
+     ]
+    },
+    {
+     "id": "7.8",
+     "name": "Defect fixing and stabilization",
+     "description": "Fix defects found in UAT, soak and pilot; retest.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.6"
+     ]
+    },
+    {
+     "id": "7.9",
+     "name": "Pilot validation report and go-live sign-off",
+     "description": "Compile load and pilot report and obtain acceptance signatures.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "7.7",
+      "7.8",
+      "7.10"
+     ]
+    },
+    {
+     "id": "7.10",
+     "name": "Peer code review and CI quality gates",
+     "description": "Review service, training and integration code; confirm passing CI.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.6",
+      "5.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "8",
+   "name": "Documentation and Handover",
+   "description": "Technical documentation, runbooks and support operations training.",
+   "children": [
+    {
+     "id": "8.1",
+     "name": "Architecture and technical documentation",
+     "description": "Document architecture, data flow, deployment and API usage.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.4",
+      "5.4"
+     ]
+    },
+    {
+     "id": "8.2",
+     "name": "Operations runbooks",
+     "description": "Write retraining, rollback and alert-response runbooks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.7",
+      "6.4",
+      "7.5"
+     ]
+    },
+    {
+     "id": "8.3",
+     "name": "Handover training materials and session",
+     "description": "Prepare materials and deliver one handover training session.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "8.2"
+     ]
+    },
+    {
+     "id": "8.4",
+     "name": "Runbook walkthrough validation",
+     "description": "Support operations execute retraining and rollback using only runbooks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 2.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "8.3",
+      "7.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project planning and kickoff",
+   "duration_days": 2.5,
+   "depends_on": [],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-18",
+   "early_finish": "2027-01-20",
+   "late_start": "2027-01-18",
+   "late_finish": "2027-01-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-18",
+   "baseline_finish": "2027-01-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Taxonomy and urgency definition workshops",
+   "duration_days": 2.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2"
+   ],
+   "early_start": "2027-01-28",
+   "early_finish": "2027-02-02",
+   "late_start": "2027-01-28",
+   "late_finish": "2027-02-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-28",
+   "baseline_finish": "2027-02-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Status reporting and risk management (Jan-Mar)",
+   "duration_days": 5.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5"
+   ],
+   "early_start": "2027-02-24",
+   "early_finish": "2027-03-03",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-11",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-24",
+   "baseline_finish": "2027-03-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.4",
+   "name": "Status reporting and risk management (Apr-May)",
+   "duration_days": 5.0,
+   "depends_on": [
+    "1.3"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-10",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-18",
+   "total_float": 6.5,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.5",
+   "name": "Change control and stakeholder communication",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.1"
+   ],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-01-27",
+   "late_start": "2027-01-27",
+   "late_finish": "2027-02-01",
+   "total_float": 3.166667,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-01-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.6",
+   "name": "Project closure report and budget reconciliation",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.9",
+    "8.4"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-23",
+   "early_finish": "2027-06-25",
+   "late_start": "2027-06-23",
+   "late_finish": "2027-06-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-23",
+   "baseline_finish": "2027-06-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "AWS and Zendesk access setup",
+   "duration_days": 2.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "aws",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-20",
+   "early_finish": "2027-01-22",
+   "late_start": "2027-01-20",
+   "late_finish": "2027-01-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-20",
+   "baseline_finish": "2027-01-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Historical ticket extraction",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "sql",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-01-28",
+   "late_start": "2027-01-22",
+   "late_finish": "2027-01-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-01-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "PII redaction pipeline and review",
+   "duration_days": 4.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.5"
+   ],
+   "early_start": "2027-01-28",
+   "early_finish": "2027-02-03",
+   "late_start": "2027-02-01",
+   "late_finish": "2027-02-08",
+   "total_float": 2.166667,
+   "baseline_start": "2027-01-28",
+   "baseline_finish": "2027-02-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Labeling guidelines",
+   "duration_days": 2.5,
+   "depends_on": [
+    "1.2"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-02",
+   "early_finish": "2027-02-08",
+   "late_start": "2027-02-02",
+   "late_finish": "2027-02-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-02",
+   "baseline_finish": "2027-02-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.5",
+   "name": "Labeling tool setup and pilot batch",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.3",
+    "2.4"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-08",
+   "early_finish": "2027-02-10",
+   "late_start": "2027-02-08",
+   "late_finish": "2027-02-10",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-08",
+   "baseline_finish": "2027-02-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.6.1",
+   "name": "Label batch 1 (1,500 tickets)",
+   "duration_days": 4.0,
+   "depends_on": [
+    "2.5"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-10",
+   "early_finish": "2027-02-18",
+   "late_start": "2027-02-10",
+   "late_finish": "2027-02-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-10",
+   "baseline_finish": "2027-02-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.6.2",
+   "name": "Label batch 2 (1,500 tickets)",
+   "duration_days": 4.0,
+   "depends_on": [
+    "2.6.1"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-18",
+   "early_finish": "2027-02-25",
+   "late_start": "2027-02-18",
+   "late_finish": "2027-02-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-18",
+   "baseline_finish": "2027-02-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.6.3",
+   "name": "Label batch 3 (2,000 tickets)",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.6.2"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-25",
+   "early_finish": "2027-03-08",
+   "late_start": "2027-02-25",
+   "late_finish": "2027-03-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-25",
+   "baseline_finish": "2027-03-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.7",
+   "name": "Double-labeled sample and agreement analysis",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.6.2"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.6.3"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.8",
+   "name": "Label adjudication and sponsor spot check",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.6.3",
+    "2.7"
+   ],
+   "skill": "labeling",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.9",
+   "name": "Dataset versioning and split freeze",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.8"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.4"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-22",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "ML experiment setup and tracking",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "pytorch",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.1"
+   ],
+   "early_start": "2027-01-22",
+   "early_finish": "2027-01-27",
+   "late_start": "2027-02-08",
+   "late_finish": "2027-02-11",
+   "total_float": 10.833333,
+   "baseline_start": "2027-01-22",
+   "baseline_finish": "2027-01-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "Baseline model",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.9"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.6"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-31",
+   "late_finish": "2027-04-02",
+   "total_float": 6.5,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Base model selection and data pipeline",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1",
+    "2.9"
+   ],
+   "skill": "nlp",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4.1",
+   "name": "Initial category fine-tuning runs",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.3"
+   ],
+   "skill": "pytorch",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-04-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4.2",
+   "name": "Hyperparameter tuning and class imbalance handling",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.4.1",
+    "3.2"
+   ],
+   "skill": "pytorch",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-09",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4.3",
+   "name": "Urgency prediction head",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.4.1"
+   ],
+   "skill": "nlp",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.4.2"
+   ],
+   "early_start": "2027-04-09",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-04-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-09",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Error analysis and iteration",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.4.2",
+    "3.4.3"
+   ],
+   "skill": "nlp",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-16",
+   "early_finish": "2027-04-22",
+   "late_start": "2027-04-16",
+   "late_finish": "2027-04-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-16",
+   "baseline_finish": "2027-04-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.6",
+   "name": "Confidence calibration and threshold selection",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.5"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2"
+   ],
+   "early_start": "2027-04-22",
+   "early_finish": "2027-04-27",
+   "late_start": "2027-04-22",
+   "late_finish": "2027-04-27",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-22",
+   "baseline_finish": "2027-04-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.7",
+   "name": "Final test-set evaluation and report",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.6"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-04-30",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-04-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-04-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.8",
+   "name": "Model card and artifact registration",
+   "duration_days": 2.0,
+   "depends_on": [
+    "3.7"
+   ],
+   "skill": "pytorch",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.5"
+   ],
+   "early_start": "2027-04-30",
+   "early_finish": "2027-05-04",
+   "late_start": "2027-04-30",
+   "late_finish": "2027-05-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-30",
+   "baseline_finish": "2027-05-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Service architecture and API design",
+   "duration_days": 2.0,
+   "depends_on": [
+    "1.2",
+    "2.1"
+   ],
+   "skill": "fastapi",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.3"
+   ],
+   "early_start": "2027-02-04",
+   "early_finish": "2027-02-05",
+   "late_start": "2027-02-15",
+   "late_finish": "2027-02-17",
+   "total_float": 7.333333,
+   "baseline_start": "2027-02-04",
+   "baseline_finish": "2027-02-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Infrastructure as code",
+   "duration_days": 5.5,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "aws",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-02-08",
+   "early_finish": "2027-02-16",
+   "late_start": "2027-02-17",
+   "late_finish": "2027-02-24",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-08",
+   "baseline_finish": "2027-02-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "FastAPI service implementation",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "fastapi",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-08",
+   "early_finish": "2027-02-15",
+   "late_start": "2027-02-18",
+   "late_finish": "2027-02-26",
+   "total_float": 8.833333,
+   "baseline_start": "2027-02-08",
+   "baseline_finish": "2027-02-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Containerization and SageMaker endpoint deployment",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.2",
+    "4.3",
+    "3.8"
+   ],
+   "skill": "aws",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.7"
+   ],
+   "early_start": "2027-05-04",
+   "early_finish": "2027-05-11",
+   "late_start": "2027-05-04",
+   "late_finish": "2027-05-11",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-04",
+   "baseline_finish": "2027-05-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "CI/CD pipeline",
+   "duration_days": 4.0,
+   "depends_on": [
+    "4.2",
+    "4.3"
+   ],
+   "skill": "aws",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-02-18",
+   "early_finish": "2027-02-24",
+   "late_start": "2027-02-26",
+   "late_finish": "2027-03-04",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-18",
+   "baseline_finish": "2027-02-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.6",
+   "name": "Service unit and integration tests",
+   "duration_days": 3.5,
+   "depends_on": [
+    "4.3"
+   ],
+   "skill": "fastapi",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-03-31",
+   "total_float": 18.833333,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.7",
+   "name": "Inference latency optimization",
+   "duration_days": 3.5,
+   "depends_on": [
+    "3.8",
+    "4.4"
+   ],
+   "skill": "pytorch",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-05-17",
+   "early_finish": "2027-05-21",
+   "late_start": "2027-05-18",
+   "late_finish": "2027-05-21",
+   "total_float": 0.666667,
+   "baseline_start": "2027-05-17",
+   "baseline_finish": "2027-05-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.8",
+   "name": "Security review support and remediation",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.4"
+   ],
+   "skill": "aws",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-27",
+   "late_finish": "2027-05-31",
+   "total_float": 0.166667,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Routing rules and field mapping",
+   "duration_days": 2.0,
+   "depends_on": [
+    "1.2"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1"
+   ],
+   "early_start": "2027-02-02",
+   "early_finish": "2027-02-04",
+   "late_start": "2027-02-11",
+   "late_finish": "2027-02-15",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-02",
+   "baseline_finish": "2027-02-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Zendesk sandbox configuration",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.1",
+    "2.1"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-04",
+   "early_finish": "2027-02-08",
+   "late_start": "2027-02-15",
+   "late_finish": "2027-02-17",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-04",
+   "baseline_finish": "2027-02-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Webhook receiver and ticket preprocessing",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.3",
+    "5.2"
+   ],
+   "skill": "fastapi",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-16",
+   "early_finish": "2027-02-22",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-19",
+   "total_float": 18.833333,
+   "baseline_start": "2027-02-16",
+   "baseline_finish": "2027-02-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Ticket tagging and routing via Zendesk API",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.3"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-22",
+   "early_finish": "2027-02-26",
+   "late_start": "2027-03-19",
+   "late_finish": "2027-03-25",
+   "total_float": 18.833333,
+   "baseline_start": "2027-02-22",
+   "baseline_finish": "2027-02-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "Human-review fallback queue",
+   "duration_days": 3.5,
+   "depends_on": [
+    "5.4",
+    "3.6"
+   ],
+   "skill": "fastapi",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-05-11",
+   "early_finish": "2027-05-14",
+   "late_start": "2027-05-11",
+   "late_finish": "2027-05-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-11",
+   "baseline_finish": "2027-05-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.6",
+   "name": "Agent correction feedback capture",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.5"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-14",
+   "early_finish": "2027-05-19",
+   "late_start": "2027-05-14",
+   "late_finish": "2027-05-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-14",
+   "baseline_finish": "2027-05-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.7",
+   "name": "Sandbox integration testing",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.6"
+   ],
+   "skill": "python",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "8.1"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-25",
+   "late_start": "2027-05-19",
+   "late_finish": "2027-05-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Monitoring design",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2"
+   ],
+   "early_start": "2027-02-16",
+   "early_finish": "2027-02-18",
+   "late_start": "2027-02-24",
+   "late_finish": "2027-02-26",
+   "total_float": 6.5,
+   "baseline_start": "2027-02-16",
+   "baseline_finish": "2027-02-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Metrics instrumentation",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.1",
+    "4.4"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.8"
+   ],
+   "early_start": "2027-05-11",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-05-12",
+   "late_finish": "2027-05-18",
+   "total_float": 0.666667,
+   "baseline_start": "2027-05-11",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Dashboards",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.2"
+   ],
+   "skill": "aws",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.7"
+   ],
+   "early_start": "2027-05-21",
+   "early_finish": "2027-05-26",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-27",
+   "total_float": 1.166667,
+   "baseline_start": "2027-05-21",
+   "baseline_finish": "2027-05-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Alerts and on-call integration",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.2"
+   ],
+   "skill": "aws",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-05-28",
+   "late_start": "2027-05-27",
+   "late_finish": "2027-05-31",
+   "total_float": 1.166667,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-05-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "Simulated drift test",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.3",
+    "6.4"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-28",
+   "early_finish": "2027-06-01",
+   "late_start": "2027-05-31",
+   "late_finish": "2027-06-02",
+   "total_float": 1.166667,
+   "baseline_start": "2027-05-28",
+   "baseline_finish": "2027-06-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Pilot performance reporting queries",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.3"
+   ],
+   "skill": "sql",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.4"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-04",
+   "late_start": "2027-05-31",
+   "late_finish": "2027-06-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "Staging release and smoke test",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.4",
+    "4.5"
+   ],
+   "skill": "aws",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.6"
+   ],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-21",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-05-21",
+   "total_float": 0.166667,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "Load test at 20 rps",
+   "duration_days": 3.0,
+   "depends_on": [
+    "7.1",
+    "4.7"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-21",
+   "early_finish": "2027-05-26",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-26",
+   "total_float": 0.166667,
+   "baseline_start": "2027-05-21",
+   "baseline_finish": "2027-05-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "30-minute soak test",
+   "duration_days": 1.5,
+   "depends_on": [
+    "7.2"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.8"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-02",
+   "late_start": "2027-06-01",
+   "late_finish": "2027-06-02",
+   "total_float": 0.166667,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "End-to-end UAT in staging",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.7",
+    "7.1"
+   ],
+   "skill": "python",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-25",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-25",
+   "late_finish": "2027-05-31",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-25",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.5",
+   "name": "Production release via change approval",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.3",
+    "7.4",
+    "4.8",
+    "6.5"
+   ],
+   "skill": "aws",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-02",
+   "early_finish": "2027-06-04",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-04",
+   "total_float": 0.166667,
+   "baseline_start": "2027-06-02",
+   "baseline_finish": "2027-06-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.6",
+   "name": "Shadow-mode and pilot execution",
+   "duration_days": 5.5,
+   "depends_on": [
+    "7.5"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-04",
+   "early_finish": "2027-06-11",
+   "late_start": "2027-06-04",
+   "late_finish": "2027-06-11",
+   "total_float": 0.166667,
+   "baseline_start": "2027-06-04",
+   "baseline_finish": "2027-06-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.7",
+   "name": "Pilot analysis and threshold tuning",
+   "duration_days": 3.5,
+   "depends_on": [
+    "7.6",
+    "6.6"
+   ],
+   "skill": "sql",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.10"
+   ],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-21",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-21",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.8",
+   "name": "Defect fixing and stabilization",
+   "duration_days": 5.5,
+   "depends_on": [
+    "7.6"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-11",
+   "early_finish": "2027-06-21",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-21",
+   "total_float": 0.166667,
+   "baseline_start": "2027-06-11",
+   "baseline_finish": "2027-06-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.9",
+   "name": "Pilot validation report and go-live sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.7",
+    "7.8",
+    "7.10"
+   ],
+   "skill": "python",
+   "assignee": "Jo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-21",
+   "early_finish": "2027-06-23",
+   "late_start": "2027-06-21",
+   "late_finish": "2027-06-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-21",
+   "baseline_finish": "2027-06-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.10",
+   "name": "Peer code review and CI quality gates",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.6",
+    "5.7"
+   ],
+   "skill": "python",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.6"
+   ],
+   "early_start": "2027-06-04",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-06-04",
+   "late_finish": "2027-06-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-04",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.1",
+   "name": "Architecture and technical documentation",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.4",
+    "5.4"
+   ],
+   "skill": "python",
+   "assignee": "Nia",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.8"
+   ],
+   "early_start": "2027-05-11",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-19",
+   "total_float": 2.5,
+   "baseline_start": "2027-05-11",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.2",
+   "name": "Operations runbooks",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.7",
+    "6.4",
+    "7.5"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.5"
+   ],
+   "early_start": "2027-06-04",
+   "early_finish": "2027-06-10",
+   "late_start": "2027-06-10",
+   "late_finish": "2027-06-16",
+   "total_float": 4.166667,
+   "baseline_start": "2027-06-04",
+   "baseline_finish": "2027-06-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.3",
+   "name": "Handover training materials and session",
+   "duration_days": 3.0,
+   "depends_on": [
+    "8.2"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-10",
+   "early_finish": "2027-06-15",
+   "late_start": "2027-06-17",
+   "late_finish": "2027-06-21",
+   "total_float": 4.166667,
+   "baseline_start": "2027-06-10",
+   "baseline_finish": "2027-06-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "8.4",
+   "name": "Runbook walkthrough validation",
+   "duration_days": 1.5,
+   "depends_on": [
+    "8.3",
+    "7.7"
+   ],
+   "skill": "python",
+   "assignee": "Dr. Chen",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-21",
+   "early_finish": "2027-06-22",
+   "late_start": "2027-06-22",
+   "late_finish": "2027-06-23",
+   "total_float": 0.5,
+   "baseline_start": "2027-06-21",
+   "baseline_finish": "2027-06-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-19T15:07:59.430575",
+  "start": "2027-01-18",
+  "finish": "2027-06-25",
+  "duration_workdays": 114.5,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "2.2",
+   "1.2",
+   "2.4",
+   "2.5",
+   "2.6.1",
+   "2.6.2",
+   "2.6.3",
+   "2.7",
+   "2.8",
+   "2.9",
+   "3.3",
+   "3.4.1",
+   "3.4.2",
+   "3.4.3",
+   "3.5",
+   "3.6",
+   "3.7",
+   "3.8",
+   "4.4",
+   "5.5",
+   "5.6",
+   "5.7",
+   "7.4",
+   "6.6",
+   "7.10",
+   "7.7",
+   "7.9",
+   "1.6"
+  ],
+  "overrun_workdays": 19.5,
+  "status_date": null,
+  "baseline_finish": "2027-06-25",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "created_at": "2026-11-19T15:07:59.425193",
+ "updated_at": "2026-11-19T15:07:59.425243"
+}
