@@ -110,6 +110,10 @@ class Task(BaseModel):
     depends_on: list[str] = Field(default_factory=list)
     skill: str = ""
     assignee: str | None = None
+    assignment_locked: bool = Field(False, description="Manually assigned; leveling keeps it")
+    resource_after: list[str] = Field(
+        default_factory=list,
+        description="Task the same assignee does just before this one (set by leveling)")
     # schedule (computed by CPM)
     early_start: date | None = None
     early_finish: date | None = None
@@ -167,6 +171,7 @@ class ScheduleSummary(BaseModel):
     overrun_workdays: float = Field(0, description="> 0 when finish is after the deadline")
     status_date: date | None = Field(None, description="Progress cut-off this forecast uses")
     baseline_finish: date | None = None
+    resource_leveled: bool = False
 
 
 # ---------- aggregate ----------

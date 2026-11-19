@@ -23,6 +23,9 @@ def full_markdown(project) -> str:
     md = project_markdown(project)
     if project.schedule:
         md += "\n" + schedule_markdown(project) + "\n\n### Gantt chart\n\n" + mermaid(project) + "\n"
+    if any(t.assignee for t in project.tasks):
+        from .resources import workload_markdown
+        md += "\n" + workload_markdown(project) + "\n"
     return md
 
 
@@ -115,6 +118,66 @@ def progress(project_id: str,
         typer.echo(md)
 
 
+@app.command("level")
+def level_cmd(project_id: str,
+              as_of: str = typer.Option(None, help="Status date: re-level remaining work only"),
+              rebaseline: bool = typer.Option(False, help="Make the leveled plan the new baseline"),
+              html: str = typer.Option(None, help="Write Gantt + utilization charts (HTML)"),
+              out: str = typer.Option(None, help="Write the allocation report as Markdown")) -> None:
+    """Assign tasks to team members by skill and level workloads (one task at a time each)."""
+    from .resources import level, workload_markdown
+    from .scheduling import set_baseline
+
+    store = Store()
+    project = store.get(project_id)
+    result = level(project, as_of=_date(as_of))
+    if rebaseline:
+        set_baseline(project)
+        store.snapshot(project, "baseline (leveled)")
+    store.save(project)
+    md = workload_markdown(project, result)
+    if html:
+        _write_charts(project, html)
+        typer.echo(f"Wrote {html}")
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    if not (html or out):
+        typer.echo(md)
+    typer.echo(f"Leveled: finish {result.finish_before} -> {result.finish_after}; "
+               f"{len(result.skill_gaps)} skill gaps.")
+
+
+@app.command("assign")
+def assign_cmd(project_id: str, task_id: str,
+               member: str = typer.Argument(None, help="Team member (omit to unassign)")) -> None:
+    """Manually assign a task (kept on re-leveling), then re-level."""
+    from .resources import assign, level
+
+    store = Store()
+    project = store.get(project_id)
+    assign(project, task_id, member)
+    result = level(project, as_of=project.schedule.status_date if project.schedule else None)
+    store.save(project)
+    t = project.task(task_id)
+    typer.echo(f"{t.id} -> {t.assignee}; finish now {result.finish_after}.")
+
+
+def _write_charts(project, path: str) -> None:
+    from .gantt import plotly_figure
+    from .resources import utilization_figure
+
+    import html as _html
+
+    with open(path, "w") as f:
+        f.write(f"<!doctype html><html><head><meta charset='utf-8'>"
+                f"<title>{_html.escape(project.name)}</title></head><body>")
+        f.write(plotly_figure(project).to_html(include_plotlyjs="cdn", full_html=False))
+        f.write(utilization_figure(project).to_html(include_plotlyjs=False, full_html=False))
+        f.write("</body></html>")
+
+
 @app.command()
 def ping(model: str = typer.Option(None, help="OpenRouter model slug")) -> None:
     """Smoke test: one round trip to OpenRouter."""
@@ -134,8 +197,9 @@ def new(input_file: str = typer.Argument(..., help="Project input JSON (see exam
     inp = load_input(input_file)
     typer.echo(f"Planning {inp.name!r} with {model or get_settings().model} ...")
     project = plan_project(inp, model=model)
-    from .scheduling import schedule_project, set_baseline
-    schedule_project(project)
+    from .resources import level
+    from .scheduling import set_baseline
+    level(project)
     set_baseline(project)
     store = Store()
     store.save(project)

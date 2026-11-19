@@ -36,7 +36,7 @@ def plotly_figure(project: Project):
         crit = (t.total_float or 0) <= EPS
         done = t.status.value == "done"
         start, end = t.early_start, t.early_finish + timedelta(days=1)
-        label = f"{t.id} {t.name}"
+        label = f"{t.id} {t.name}" + (f" · {t.assignee}" if t.assignee else "")
         fig.add_trace(go.Bar(
             y=[label], base=[start.isoformat()], orientation="h",
             x=[(end - start).total_seconds() * 1000],
@@ -104,7 +104,8 @@ def mermaid(project: Project) -> str:
             tags.append("crit")
         tid = "t" + t.id.replace(".", "_")
         end = t.early_finish + timedelta(days=1)  # Mermaid end dates are exclusive
-        lines.append(f"    {_mermaid_text(t.id + ' ' + t.name)} :{', '.join(tags + [tid])}, "
+        who = f" ({t.assignee})" if t.assignee else ""
+        lines.append(f"    {_mermaid_text(t.id + ' ' + t.name + who)} :{', '.join(tags + [tid])}, "
                      f"{t.early_start}, {end}")
     if project.charter:
         lines.append("    section Milestones")

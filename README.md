@@ -27,6 +27,10 @@ uv run pm-agent show <id>
 # Schedule + Gantt
 uv run pm-agent schedule <id> --html gantt.html --out schedule.md
 
+# Resources: assign by skill + level workloads (done automatically by `new`)
+uv run pm-agent level <id> --html charts.html --out resources.md
+uv run pm-agent assign <id> 3.2.2 Ana      # manual, kept on re-level
+
 # Track progress
 uv run pm-agent update <id> 3.2.1 --pct 60 --as-of 2027-02-01
 uv run pm-agent update <id> 3.2.2 --status blocked --note "Waiting on IT for SSO tenant"

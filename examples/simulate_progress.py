@@ -5,7 +5,7 @@ status-report testing and evals). Deterministic for a given --seed.
 
 Simulated one working day at a time: each task gets a random speed factor
 (default 0.8x-1.2x of plan); a task can only start once its predecessors are done,
-so delays ripple downstream. Resource conflicts are not modeled. One
+so delays ripple downstream; each assignee works one task at a time. One
 critical task gets blocked for a week. A snapshot is saved every week.
 """
 
@@ -41,18 +41,28 @@ def main() -> None:
 
     cal = WorkCalendar(p.input.start_date, p.input.holidays)
     progress = {t.id: 0.0 for t in p.tasks}   # exact %, unrounded
+    fte_of = {m.name: m.hours_per_week / 40 for m in p.input.team}
     day = 0
     for week in range(1, args.weeks + 1):
         as_of = p.input.start_date + timedelta(weeks=week)
         while cal.day(day) < as_of:
             today = cal.day(day)
             done_before = {t.id for t in p.tasks if t.status == TaskStatus.done}
-            for t in p.tasks:
+            busy: set[str] = set()   # each person works one task per day
+            order = sorted(p.tasks, key=lambda t: (t.status != TaskStatus.in_progress,
+                                                   t.baseline_start or as_of, t.id))
+            for t in order:
                 if t.status == TaskStatus.done or t.id == blocked:
                     continue
                 if any(d not in done_before for d in t.depends_on):
                     continue  # predecessors must be finished before today
-                progress[t.id] = min(100.0, progress[t.id] + 100 * speed[t.id] / t.duration_days)
+                if t.assignee:
+                    if t.assignee in busy:
+                        continue
+                    busy.add(t.assignee)
+                fte = fte_of.get(t.assignee, 1.0)
+                progress[t.id] = min(100.0, progress[t.id]
+                                     + 100 * speed[t.id] * fte / t.duration_days)
                 start = t.actual_start or today
                 if progress[t.id] >= 100 - 1e-9:
                     update_task(p, t.id, as_of=today, status="done", actual_start=start)
