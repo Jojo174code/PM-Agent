@@ -192,6 +192,32 @@ def risks(project_id: str,
 
 
 @app.command()
+def design(project_id: str,
+           refresh: bool = typer.Option(False, help="Regenerate even if a design exists"),
+           model: str = typer.Option(None, help="OpenRouter model slug"),
+           out: str = typer.Option(None, help="Write the Mermaid flowchart to a file")) -> None:
+    """System design of the software the project builds, as a Mermaid flowchart."""
+    from .design import design_mermaid, generate_design
+
+    store = Store()
+    project = store.get(project_id)
+    if project.design is None or refresh:
+        generate_design(project, model=model)
+        store.save(project)
+    d = project.design
+    assert d is not None
+    md = f"{d.summary}\n\n```mermaid\n{design_mermaid(d)}\n```\n"
+    if out:
+        with open(out, "w") as f:
+            f.write(md)
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(md)
+    typer.echo(f"{len(d.components)} components, {len(d.connections)} connections · "
+               f"LLM ${llm.STATS['cost_usd']:.4f}")
+
+
+@app.command()
 def report(project_id: str,
            as_of: str = typer.Option(None, help="Status date (default: today)"),
            model: str = typer.Option(None, help="OpenRouter model slug"),

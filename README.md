@@ -27,7 +27,7 @@ uv run pm-agent ui        # builds the frontend on first run (needs Node 20+), o
 
 React + TypeScript frontend (`web/`, Vite, Tailwind, shadcn/ui, Recharts) served by a
 FastAPI backend (`src/pm_agent/api.py`). Pages: Overview · Schedule (Gantt) · Board ·
-Team · Risks · Reports · Plan · Assistant. Frontend dev mode with hot reload:
+Team · Risks · Reports · Plan · Assistant · System design. Frontend dev mode with hot reload:
 
 ```bash
 uv run uvicorn pm_agent.api:app --port 8000   # API
@@ -64,6 +64,9 @@ uv run pm-agent progress <id> --as-of 2027-02-01 --snapshot
 
 # Risks: rule-based detection + AI-identified risks and mitigations
 uv run pm-agent risks <id> --as-of 2027-02-22 --out risks.md
+
+# System design of the software being built (Mermaid flowchart)
+uv run pm-agent design <id> --out design.md
 
 # Weekly status report (facts from data, narrative by the LLM, grounding-checked)
 uv run pm-agent report <id> --as-of 2027-02-22 --out status.md

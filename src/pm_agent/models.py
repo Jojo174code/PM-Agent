@@ -179,6 +179,43 @@ class ScheduleSummary(BaseModel):
     resource_leveled: bool = False
 
 
+class ComponentKind(str, Enum):
+    client = "client"        # browser / mobile / desktop app, admin console
+    edge = "edge"            # CDN, load balancer, API gateway
+    service = "service"      # backend service or API
+    worker = "worker"        # background job, scheduler, stream processor
+    database = "database"
+    cache = "cache"
+    queue = "queue"          # message queue, event bus
+    storage = "storage"      # object / file storage
+    external = "external"    # third-party API or SaaS (payments, auth, email, maps, LLM)
+
+
+class DesignComponent(BaseModel):
+    id: str = Field(description="Short snake_case id, e.g. 'web_app', 'orders_db'")
+    name: str
+    kind: ComponentKind
+    tech: str = Field("", description="Concrete technology, e.g. 'React Native', 'PostgreSQL'")
+    responsibility: str = Field("", description="One sentence: what this component does")
+    wbs_ids: list[str] = Field(default_factory=list,
+                               description="WBS items that build this component")
+
+
+class DesignConnection(BaseModel):
+    source: str = Field(description="Component id that initiates the call or sends the data")
+    target: str
+    label: str = Field("", description="What flows, e.g. 'REST /orders', 'order.created event'")
+
+
+class SystemDesign(BaseModel):
+    """High-level architecture of the software the project is building (LLM-drafted)."""
+    summary: str = Field(description="2-3 sentences describing the architecture")
+    components: list[DesignComponent]
+    connections: list[DesignConnection]
+    model: str = ""
+    created_at: datetime = Field(default_factory=datetime.now)
+
+
 # ---------- aggregate ----------
 
 class Project(BaseModel):
@@ -191,6 +228,7 @@ class Project(BaseModel):
     schedule: ScheduleSummary | None = None
     risks: list[Risk] = Field(default_factory=list)
     reports: list[StatusReport] = Field(default_factory=list)
+    design: SystemDesign | None = None
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
 

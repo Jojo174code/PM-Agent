@@ -28,8 +28,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evals"))
 
-MODELS = ["anthropic/claude-opus-5.5", "anthropic/claude-sonnet-5.5",
-          "anthropic/claude-haiku-5.5", "google/gemini-3.8-flash"]
+# Cheap models by default; Opus/Sonnet results from 2026-11-19 are kept, and they can
+# still be run explicitly with --models.
+MODELS = ["anthropic/claude-haiku-5.5", "google/gemini-3.8-flash"]
 JUDGE = "openai/gpt-6.1-sol"
 REPORT_REPEATS = 3
 AGENT_REPEATS = 3

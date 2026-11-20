@@ -8,7 +8,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT_MODEL = "anthropic/claude-sonnet-5.5"
+# Haiku: ~$0.01 per full plan vs ~$0.28 for Sonnet, with 100% plan success and
+# 90% first-pass validity in the evals (evals/results/2026-11-19/summary.md).
+DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
 
 
 @dataclass(frozen=True)
