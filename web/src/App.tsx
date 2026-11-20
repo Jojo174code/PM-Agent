@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/misc";
 import { useDashboard, useProjects } from "@/lib/api";
 import { useProjectCtx } from "@/lib/context";
-import { Architecture } from "@/pages/architecture";
 import { Assistant } from "@/pages/assistant";
 import { Board } from "@/pages/board";
+import { Design } from "@/pages/design";
 import { Overview } from "@/pages/overview";
 import { Plan } from "@/pages/plan";
 import { Reports } from "@/pages/reports";
@@ -18,7 +18,7 @@ import { Schedule } from "@/pages/schedule";
 import { Team } from "@/pages/team";
 
 const PAGES = { overview: Overview, schedule: Schedule, board: Board, team: Team, risks: Risks,
-  reports: Reports, plan: Plan, assistant: Assistant, architecture: () => <Architecture /> } as const;
+  reports: Reports, plan: Plan, assistant: Assistant, design: Design, architecture: Design } as const;
 
 function ProjectPage() {
   const { pid, view, asOf } = useProjectCtx();
