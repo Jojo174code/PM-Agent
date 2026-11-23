@@ -92,3 +92,12 @@ def test_structured_handles_truncation(monkeypatch):
     monkeypatch.setattr(llm, "chat", fake_chat)
     assert llm.structured([{"role": "user", "content": "go"}], Risk, max_tokens=100).score == 2
     assert calls == [100, 200]
+
+
+def test_response_schema_requires_defaulted_fields():
+    from pm_agent import llm
+    from pm_agent.planning import WBSResponse
+    s = llm.response_schema(WBSResponse)
+    item = s["$defs"]["WBSItem"]
+    assert {"optimistic", "likely", "pessimistic", "depends_on"} <= set(item["required"])
+    assert s["required"] == ["items"]
