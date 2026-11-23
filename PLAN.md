@@ -23,12 +23,12 @@ Every LLM output that feeds the system is validated against a Pydantic schema
 |----------------|---------------------------------------------------------------|
 | Language       | Python 3.12, managed with `uv`                                |
 | LLM            | OpenRouter, OpenAI-compatible API (`openai` SDK, custom `base_url`) |
-| Default model  | `anthropic/claude-sonnet-5.5`, override via `PM_MODEL` |
+| Default model  | `anthropic/claude-haiku-5.5` (was Sonnet; switched for cost), override via `PM_MODEL` |
 | Schemas        | Pydantic v2                                                   |
 | Storage        | SQLite (`sqlite3` / SQLModel), one file per workspace         |
 | Scheduling     | Own CPM implementation (forward/backward pass, float)         |
 | Gantt          | Plotly timeline (UI) + Mermaid `gantt` export (reports)       |
-| UI             | Streamlit app for demo; Typer CLI for scripting/tests         |
+| UI             | React + FastAPI web app (replaced the planned Streamlit app); Typer CLI |
 | Reports        | Markdown → optional PDF/DOCX export                           |
 | Tests / evals  | pytest + an eval suite of sample projects                     |
 
