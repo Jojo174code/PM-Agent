@@ -4,7 +4,8 @@ AI project-management agent for small-to-medium software projects: charters,
 WBS, CPM schedules and Gantt charts, progress tracking, risk registers, weekly
 status reports and workload balancing. LLM calls go through OpenRouter.
 
-See [PLAN.md](PLAN.md) for the design and build schedule.
+See [REPORT.md](REPORT.md) for the project report and evaluation results, and
+[PLAN.md](PLAN.md) for the design and build schedule.
 
 ## Setup
 

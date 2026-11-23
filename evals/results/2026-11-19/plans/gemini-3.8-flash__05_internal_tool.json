@@ -1,0 +1,915 @@
+{
+ "id": "61317750",
+ "input": {
+  "name": "Equipment Booking Tool",
+  "description": "Internal web app for a university lab to reserve shared equipment (microscopes, 3D printers): calendar view, booking rules per equipment, approval workflow for restricted items, email reminders, usage reports, and SSO via the university's SAML IdP. Django + HTMX, PostgreSQL, deployed on the university's Kubernetes cluster.",
+  "budget": 18000.0,
+  "start_date": "2027-02-08",
+  "end_date": "2027-04-02",
+  "team": [
+   {
+    "name": "Theo",
+    "role": "Developer",
+    "skills": [
+     "python",
+     "django",
+     "postgresql"
+    ],
+    "hours_per_week": 30.0
+   },
+   {
+    "name": "Grace",
+    "role": "Developer / designer",
+    "skills": [
+     "python",
+     "html",
+     "ui-design"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver a web-based equipment booking tool for university lab researchers and students to reserve specialized instruments, enforce reservation rules, handle approvals, and track usage.",
+  "objectives": [
+   "Deploy a production-ready Django and HTMX application to the university Kubernetes cluster by 2027-04-02.",
+   "Integrate university SAML SSO to authenticate 100% of lab researchers and students without local credentials.",
+   "Automate booking workflows to reduce manual equipment approval turnaround time by at least 50%.",
+   "Provide lab administrators with downloadable usage reports covering 100% of equipment reservation history."
+  ],
+  "success_criteria": [
+   "Production deployment completed and accessible on the university cluster by 2027-04-02.",
+   "Successful end-to-end SAML 2.0 authentication demonstrated across student, researcher, and admin roles.",
+   "Automated unit and integration test suite passes with 80% or higher code coverage.",
+   "User acceptance testing sign-off received from the Lab Director with zero Sev-1 or Sev-2 defects."
+  ],
+  "stakeholders": [
+   "Lab Director (Project Sponsor / Client)",
+   "Lab Technicians and Equipment Managers (Admins)",
+   "Lab Researchers and University Students (End Users)",
+   "University Central IT (Identity & Kubernetes Infrastructure)",
+   "Theo (Developer - Backend / Data Lead, 30 h/week)",
+   "Grace (Developer / Designer - Frontend / UI Lead, 20 h/week)"
+  ],
+  "milestones": [
+   {
+    "name": "Project Kickoff and Architecture Sign-off",
+    "target_date": "2027-02-12",
+    "description": "Finalize system specifications, UI mockups, and SAML/K8s integration requirements."
+   },
+   {
+    "name": "Core Booking and SAML SSO Implementation",
+    "target_date": "2027-02-26",
+    "description": "Complete PostgreSQL schema, SAML authentication, and interactive HTMX calendar view."
+   },
+   {
+    "name": "Approval Workflows and Email Notifications",
+    "target_date": "2027-03-12",
+    "description": "Deliver equipment booking rules, restricted item approval mechanisms, and automated SMTP email reminders."
+   },
+   {
+    "name": "Reporting Engine and Kubernetes Staging Deployment",
+    "target_date": "2027-03-22",
+    "description": "Deploy working build with usage analytics and CSV reporting to the university Kubernetes staging environment."
+   },
+   {
+    "name": "User Acceptance Testing (UAT) and Defect Resolution",
+    "target_date": "2027-03-29",
+    "description": "Conduct end-to-end testing with lab staff, complete security hardening, and resolve all reported issues."
+   },
+   {
+    "name": "Final Production Launch and Handover",
+    "target_date": "2027-04-02",
+    "description": "Execute production rollout, deliver system documentation, and obtain formal sponsor sign-off."
+   }
+  ],
+  "budget_summary": "Total budget: $18,000. Labor is allocated as $10,800 for Theo (240 hours at $45/hour) and $5,600 for Grace (160 hours at $35/hour), totaling $16,400. Remaining funds are allocated to $400 for staging test tooling and domain/SSL dependencies, and $1,200 for management contingency reserve.",
+  "assumptions": [
+   "University IT provides timely access and integration credentials for SAML IdP and Kubernetes cluster namespaces by 2027-02-12.",
+   "Theo and Grace remain allocated at 30 and 20 hours per week respectively throughout the 8-week timeline.",
+   "Standard university SMTP relay is available for email notification dispatch without additional licensing costs."
+  ],
+  "constraints": [
+   "Project must be fully deployed by 2027-04-02 due to grant funding cycle restrictions.",
+   "Fixed budget ceiling of $18,000 with zero flexibility for cost overruns.",
+   "Team capacity strictly capped at a combined 50 developer hours per week.",
+   "Must strictly conform to existing university infrastructure: Django, HTMX, PostgreSQL, and Kubernetes."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Interactive calendar interface displaying equipment availability for microscopes and 3D printers.",
+   "Per-equipment reservation rules (e.g. maximum reservation length, operating hours, advance booking limit).",
+   "Automated email notifications for reservation confirmations, reminders, and cancellations.",
+   "Approval request workflow allowing lab managers to approve or reject restricted equipment bookings.",
+   "Admin dashboard with usage reports and export capabilities to CSV format.",
+   "University SAML 2.0 Single Sign-On (SSO) integration and role-based permissions (User, Approver, Admin).",
+   "Containerization via Docker and Kubernetes deployment manifests tailored to university cluster specs."
+  ],
+  "out_of_scope": [
+   "Hardware interlock devices, smart plug relays, or physical access card reader integrations.",
+   "Billing, payment gateway processing, or internal university ledger recharge mechanisms.",
+   "Equipment maintenance scheduling, repair ticketing, or calibration log tracking.",
+   "Native mobile applications for iOS or Android.",
+   "Non-SAML third-party authentication options such as Google, GitHub, or local standalone accounts."
+  ],
+  "deliverables": [
+   "Complete, version-controlled Django and HTMX source code repository.",
+   "PostgreSQL database schema migrations and initial seed configuration scripts.",
+   "Kubernetes deployment manifests, service definitions, and ConfigMap/Secret templates.",
+   "System administrator manual covering SAML config, equipment provisioning, and rule setup.",
+   "End-user documentation covering booking procedures and account access.",
+   "Automated test suite with continuous integration configuration."
+  ],
+  "acceptance_criteria": [
+   "All calendar booking, rule validation, approval, and reporting workflows pass 100% of defined UAT test cases.",
+   "University SAML authentication successfully validates and maps user roles without manual intervention.",
+   "System deploys cleanly to the university Kubernetes cluster with zero crash loops and passes health checks.",
+   "All critical and major defects identified during UAT are remediated and verified before 2027-04-02.",
+   "Administrative and user documentation is approved and accepted by the Lab Director."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Project administration, governance, team coordination, and client communication.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Kickoff and Planning",
+     "description": "Establish team cadences, setup project tracking, and align scope with stakeholders.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "python",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Iteration Management and Reviews",
+     "description": "Conduct weekly sprint tracking, stakeholder milestone demos, and risk management.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Requirements and UX Design",
+   "description": "Detailed interface wireframes, design system tokens, and data architecture models.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "UI/UX Mockups and Booking Workflows",
+     "description": "Design calendar wireframes, booking dialogs, and admin dashboard interfaces in Figma.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.5,
+      "likely": 3.5,
+      "pessimistic": 4.5
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Data Architecture and Rule Specification",
+     "description": "Specify database models for equipment, reservation limits, and SAML claim mappings.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Core Backend and Authentication",
+   "description": "Foundation Django development, database models, and SAML SSO integration.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "PostgreSQL Schema and Initial Models",
+     "description": "Build PostgreSQL migrations for equipment, bookings, and user role profiles.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "2.2"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "University SAML IdP Integration",
+     "description": "Implement SAML 2.0 authentication and map university attributes to internal roles.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.5,
+      "likely": 3.5,
+      "pessimistic": 5.0
+     },
+     "skill": "django",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Booking Rules Engine",
+     "description": "Implement backend validation logic for time slots, lead times, and durations.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Interactive UI and Calendar Frontend",
+   "description": "Front-end calendar components, HTMX dynamic interactions, and responsive templates.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Base Templates and Navigation Layout",
+     "description": "Create reusable HTML layouts, responsive shell, and Tailwind or CSS components.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "html",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Interactive Calendar View",
+     "description": "Build HTMX-powered monthly and weekly calendar displays showing instrument slots.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.5
+     },
+     "skill": "django",
+     "depends_on": [
+      "3.3",
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Booking Request and Modal Forms",
+     "description": "Create HTMX reservation forms with client-side feedback and inline validation messages.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "html",
+     "depends_on": [
+      "4.2"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Workflows, Notifications, and Reporting",
+   "description": "Restricted approvals, automated emails, and administrative data exports.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Approval Workflow Implementation",
+     "description": "Build manager approval queues for restricted equipment with one-click actions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "django",
+     "depends_on": [
+      "3.3",
+      "4.3"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Automated Email Notification System",
+     "description": "Configure SMTP service and trigger confirmation, reminder, and status alert emails.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "5.1"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Usage Reports and CSV Export Engine",
+     "description": "Construct admin aggregation queries and generate downloadable CSV usage reports.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "3.1",
+      "4.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Deployment, Quality Assurance, and Handover",
+   "description": "Automated testing, Kubernetes manifests, staging verification, UAT, and documentation.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Automated Test Suite Development",
+     "description": "Author unit and integration tests covering rules, SAML flow, and booking views.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.2",
+      "5.1",
+      "5.2",
+      "5.3"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Containerization and Kubernetes Manifests",
+     "description": "Create Dockerfile and Kubernetes manifests for university cluster deployment.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "django",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Staging Deployment and UAT Support",
+     "description": "Deploy to staging namespace and support lab stakeholders during user acceptance testing.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "6.1",
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "User Documentation and Production Handover",
+     "description": "Write administrator and user guides, conduct final production deployment and sign-off.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "ui-design",
+     "depends_on": [
+      "6.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Kickoff and Planning",
+   "duration_days": 1.5,
+   "depends_on": [],
+   "skill": "python",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-08",
+   "early_finish": "2027-02-09",
+   "late_start": "2027-02-08",
+   "late_finish": "2027-02-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-08",
+   "baseline_finish": "2027-02-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Iteration Management and Reviews",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "python",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1"
+   ],
+   "early_start": "2027-02-26",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-02-26",
+   "late_finish": "2027-03-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-26",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "UI/UX Mockups and Booking Workflows",
+   "duration_days": 3.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "ui-design",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-10",
+   "early_finish": "2027-02-18",
+   "late_start": "2027-02-10",
+   "late_finish": "2027-02-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-10",
+   "baseline_finish": "2027-02-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Data Architecture and Rule Specification",
+   "duration_days": 2.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-10",
+   "early_finish": "2027-02-15",
+   "late_start": "2027-02-11",
+   "late_finish": "2027-02-16",
+   "total_float": 1.333333,
+   "baseline_start": "2027-02-10",
+   "baseline_finish": "2027-02-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "PostgreSQL Schema and Initial Models",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-15",
+   "early_finish": "2027-02-18",
+   "late_start": "2027-02-16",
+   "late_finish": "2027-02-19",
+   "total_float": 1.333333,
+   "baseline_start": "2027-02-15",
+   "baseline_finish": "2027-02-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "University SAML IdP Integration",
+   "duration_days": 4.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "django",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-15",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-15",
+   "total_float": 0.666667,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Booking Rules Engine",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "python",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-18",
+   "early_finish": "2027-02-24",
+   "late_start": "2027-02-22",
+   "late_finish": "2027-02-25",
+   "total_float": 1.333333,
+   "baseline_start": "2027-02-18",
+   "baseline_finish": "2027-02-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Base Templates and Navigation Layout",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "html",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-19",
+   "early_finish": "2027-02-25",
+   "late_start": "2027-02-19",
+   "late_finish": "2027-02-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-19",
+   "baseline_finish": "2027-02-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Interactive Calendar View",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.3",
+    "4.1"
+   ],
+   "skill": "django",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-26",
+   "early_finish": "2027-03-05",
+   "late_start": "2027-02-26",
+   "late_finish": "2027-03-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-26",
+   "baseline_finish": "2027-03-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Booking Request and Modal Forms",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.2"
+   ],
+   "skill": "html",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-15",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Approval Workflow Implementation",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.3",
+    "4.3"
+   ],
+   "skill": "django",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Automated Email Notification System",
+   "duration_days": 2.5,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "python",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Usage Reports and CSV Export Engine",
+   "duration_days": 2.5,
+   "depends_on": [
+    "3.1",
+    "4.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-03-26",
+   "total_float": 1.666667,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Automated Test Suite Development",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.2",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "skill": "python",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-29",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-03-29",
+   "late_finish": "2027-04-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-29",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Containerization and Kubernetes Manifests",
+   "duration_days": 2.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "django",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Staging Deployment and UAT Support",
+   "duration_days": 2.5,
+   "depends_on": [
+    "6.1",
+    "6.2"
+   ],
+   "skill": "python",
+   "assignee": "Theo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "User Documentation and Production Handover",
+   "duration_days": 1.5,
+   "depends_on": [
+    "6.3"
+   ],
+   "skill": "ui-design",
+   "assignee": "Grace",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-04-12",
+   "early_finish": "2027-04-15",
+   "late_start": "2027-04-12",
+   "late_finish": "2027-04-15",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-12",
+   "baseline_finish": "2027-04-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:48:04.552809",
+  "start": "2027-02-08",
+  "finish": "2027-04-15",
+  "duration_workdays": 48.67,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "4.1",
+   "1.2",
+   "4.2",
+   "4.3",
+   "5.1",
+   "5.2",
+   "6.1",
+   "6.2",
+   "6.3",
+   "6.4"
+  ],
+  "overrun_workdays": 8.67,
+  "status_date": null,
+  "baseline_finish": "2027-04-15",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:48:04.548583",
+ "updated_at": "2026-11-23T13:48:04.548617"
+}

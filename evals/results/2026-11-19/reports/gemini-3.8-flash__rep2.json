@@ -1,0 +1,30 @@
+{
+ "executive_summary": "Project Campus Events App remains at Red status as of 2027-02-22, with actual progress at 27.6% complete versus the planned 33.4% and an SPI of 0.83. The forecast finish date of 2027-06-09 is 27.17 working days past the required deadline of 2027-04-30. Twelve critical-path tasks are slipping against baseline, generating a schedule variance of -13.2 person-days and pushing key delivery milestones late. To protect the deadline, the team is mitigating through daily critical-task stand-ups and requesting sponsor approval this week to descope non-essential features for MVP.",
+ "accomplishments": [
+  "Completed 2.2.3 Design system and hi-fi mockups [Dev] on 2027-02-19.",
+  "Completed 3.1.2 CI/CD pipeline [Ana] on 2027-02-18, completing the Backend foundation on staging milestone.",
+  "Completed 3.2.3 Users, roles and authorization [Chloe] on 2027-02-15.",
+  "Completed 3.3.1 Device token registration and preferences API [Chloe] on 2027-02-19.",
+  "Completed 4.1.4 SSO login flow [Ben] on 2027-02-16.",
+  "Started and progressed 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana] to 40% complete."
+ ],
+ "issues": [
+  "Schedule finishes after deadline: Forecast finish 2027-06-09 is 27.17 working days after the deadline 2027-04-30.",
+  "Work is behind plan: SPI is 0.83 with a schedule variance of -13.2 person-days (earned 62.2 of 75.4 planned person-days).",
+  "Critical-path tasks are slipping: 12 critical tasks forecast after baseline, including 1.3.1, 5.1.1, and 5.1.2.",
+  "Two tasks are overdue: 3.2.5 RSVP API [Ana] is 0% done against baseline finish 2027-02-19, and 3.2.6 Organizer API [Ana] is 40% done against baseline finish 2027-02-16.",
+  "Upcoming milestones are delayed: Alpha: core user flows is forecast for 2027-03-11 vs target 2027-03-05, and Feature complete is forecast for 2027-04-05 vs target 2027-03-26."
+ ],
+ "decisions_needed": [
+  "Approve a descoped MVP to meet the 2027-04-30 deadline (deferring CSV export, notification preferences, and advanced search filters, and reducing the regression matrix to 2 devices per platform), or approve moving the launch date / conducting a limited-scope soft launch."
+ ],
+ "next_steps": [
+  "3.2.6 Organizer API: event management, attendee lists and CSV export: Ana to complete by 2027-02-23.",
+  "4.1.2 Shared UI components and theming: Ben to work from 2027-02-22 to 2027-02-25.",
+  "5.1.1 Dashboard setup, SSO login and organizer role: Chloe to work from 2027-02-22 to 2027-03-01.",
+  "6.1.1 Test plan and test cases: Dev to work from 2027-02-22 to 2027-03-01.",
+  "3.2.5 RSVP API: Ana to work from 2027-02-23 to 2027-02-26.",
+  "3.4.1 Moderation workflow API: Ana to work from 2027-02-26 to 2027-03-05.",
+  "4.2.1 Event feed, search and category filters: Ben to work from 2027-02-26 to 2027-03-05."
+ ]
+}
