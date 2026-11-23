@@ -79,6 +79,17 @@ export interface Report { as_of: string; rag: Rag; markdown: string; model: stri
 
 export class ApiError extends Error {}
 
+/** FastAPI 422 details -> readable sentences, e.g. "Team 1 hours per week: ...". */
+function formatValidation(detail: unknown): string {
+  if (!Array.isArray(detail)) return JSON.stringify(detail);
+  return detail.map((d: { loc?: (string | number)[]; msg?: string }) => {
+    const where = (d.loc ?? []).filter((x) => x !== "body" && x !== "input")
+      .map((x) => (typeof x === "number" ? String(x + 1) : x.replace(/_/g, " "))).join(" ");
+    const msg = (d.msg ?? "invalid value").replace(/^Value error, /, "").replace(/_/g, " ");
+    return where ? `${where[0].toUpperCase()}${where.slice(1)}: ${msg}` : msg[0].toUpperCase() + msg.slice(1);
+  }).join(" · ");
+}
+
 async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
   const r = await fetch(url, {
     method,
@@ -89,7 +100,7 @@ async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
     let detail = r.statusText;
     try {
       const j = await r.json();
-      detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+      detail = typeof j.detail === "string" ? j.detail : formatValidation(j.detail);
     } catch { /* not JSON */ }
     throw new ApiError(detail);
   }
