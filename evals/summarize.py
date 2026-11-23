@@ -186,8 +186,12 @@ def _style(ax):
     ax.set_axisbelow(True)
 
 
+def has_plans(res, m):
+    return res[m]["plan"]["judge"]["overall"] is not None
+
+
 def fig_plan_quality(res, path):
-    ms = [m for m in ORDER if m in res]
+    ms = [m for m in ORDER if m in res and has_plans(res, m)]
     fig, ax = plt.subplots(figsize=(9, 3.8), facecolor=SURFACE)
     _style(ax)
     n, w = len(ms), 0.8 / len(ms)
@@ -209,24 +213,70 @@ def fig_plan_quality(res, path):
     plt.close(fig)
 
 
-def fig_quality_cost(res, path):
-    ms = [m for m in ORDER if m in res]
+def load_reference(out: Path, res: dict) -> dict:
+    """Plan results from an earlier WBS schema (runs_plan_schema_v1.jsonl) for
+    models with no current plan runs; drawn hollow as a reference."""
+    path = out / "runs_plan_schema_v1.jsonl"
+    ref: dict = {}
+    if not path.exists():
+        return ref
+    by = defaultdict(list)
+    for line in path.read_text().splitlines():
+        r = json.loads(line)
+        if r.get("ok") and r.get("judge"):
+            by[slug(r["model"])].append(r)
+    for m, rs in by.items():
+        if m in res and has_plans(res, m):
+            continue
+        ref[m] = {"cost_usd": mean([r["usage"]["cost_usd"] for r in rs]),
+                  "wall_s_median": median([r["wall_s"] for r in rs]),
+                  "overall": mean([r["judge"]["overall"] for r in rs]), "runs": len(rs)}
+    return ref
+
+
+def fig_quality_cost(res, path, ref=None):
+    from matplotlib.ticker import FuncFormatter
+
+    ref = ref or {}
+    ms = [m for m in ORDER if m in res and has_plans(res, m)]
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), facecolor=SURFACE)
     panels = [("cost_usd", "Mean cost per plan (USD)"), ("wall_s_median", "Median time per plan (s)")]
     for ax, (key, label) in zip(axes, panels):
         _style(ax)
         ax.xaxis.grid(True, color=GRID, linewidth=0.8)
-        for m in ms:
-            x, y = res[m]["plan"][key], res[m]["plan"]["judge"]["overall"]
-            if x is None or y is None:
-                continue
-            ax.scatter([x], [y], s=70, color=COLORS[m], marker=MARKERS[m], edgecolor=SURFACE, linewidth=2, zorder=3)
-            ax.annotate(m.replace("claude-", ""), (x, y), xytext=(7, 4), textcoords="offset points", fontsize=8.5, color=INK)
+        pts = [(res[m]["plan"][key], res[m]["plan"]["judge"]["overall"], m, False) for m in ms]
+        pts += [(ref[m][key], ref[m]["overall"], m, True) for m in ORDER if m in ref]
+        pts = [p for p in pts if p[0] is not None and p[1] is not None]
+        xs = [p[0] for p in pts]
+        log = key == "cost_usd"
+        span = (max(xs) / min(xs)) if log else (max(xs) - min(xs)) or 1
+        placed: list[tuple[float, float]] = []
+        for x, y, m, hollow in pts:
+            if hollow:
+                ax.scatter([x], [y], s=70, facecolor=SURFACE, edgecolor=COLORS[m], marker=MARKERS[m],
+                           linewidth=1.6, zorder=3)
+            else:
+                ax.scatter([x], [y], s=70, color=COLORS[m], marker=MARKERS[m], edgecolor=SURFACE,
+                           linewidth=2, zorder=3)
+            # move the label below the point when an earlier label sits close by
+            near = [px for px, py in placed if abs(y - py) < 0.2
+                    and (abs(x / px - 1) < 0.6 if log else abs(x - px) < 0.12 * span)]
+            placed.append((x, y))
+            # crowded by a point on the right: label on the left, unless at the left edge
+            left = bool(near) and max(near) > x and x > min(xs)
+            ax.annotate(m.replace("claude-", "") + ("*" if hollow else ""), (x, y),
+                        xytext=(-9, 4) if left else (7, -12 if near else 4), ha="right" if left else "left",
+                        textcoords="offset points", fontsize=8.5, color=INK2 if hollow else INK)
         ax.set_xlabel(label, color=INK2, fontsize=9)
         ax.set_ylabel("Judge overall (1-5)", color=INK2, fontsize=9)
+        ax.set_ylim(1, 5)
         if key == "cost_usd":
             ax.set_xscale("log")
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
+            ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
     axes[0].set_title("Plan quality vs cost and time", loc="left", fontsize=11, color=INK)
+    if ref:
+        fig.text(0.01, 0.01, "* hollow: earlier WBS schema (v1), shown for reference", fontsize=7.5, color=INK2)
     fig.tight_layout()
     fig.savefig(path.with_suffix(".svg")); fig.savefig(path.with_suffix(".png"), dpi=200)
     plt.close(fig)
@@ -238,8 +288,9 @@ def fig_agent(res, path):
 
     ms = [m for m in ORDER if m in res]
     scen = sorted({s for m in ms for s in res[m]["agent"]["by_scenario"]})
-    data = [[(res[m]["agent"]["by_scenario"].get(s) or 0) for m in ms] for s in scen]
+    data = [[res[m]["agent"]["by_scenario"].get(s, float("nan")) for m in ms] for s in scen]
     cmap = LinearSegmentedColormap.from_list("blue", ["#eef4fc", "#2a78d6"])
+    cmap.set_bad(GRID)
     fig, ax = plt.subplots(figsize=(7.5, 0.38 * len(scen) + 1.4), facecolor=SURFACE)
     ax.imshow(data, cmap=cmap, vmin=0, vmax=100, aspect="auto")
     ax.set_xticks(range(len(ms)), [m.replace("claude-", "") for m in ms], fontsize=9, color=INK)
@@ -252,7 +303,11 @@ def fig_agent(res, path):
     ax.grid(which="minor", color=SURFACE, linewidth=2)
     for i, row in enumerate(data):
         for k, v in enumerate(row):
-            ax.text(k, i, f"{v:.0f}%", ha="center", va="center", fontsize=8.5, color="white" if v > 60 else INK)
+            if v != v:   # NaN: no completed run for this scenario
+                ax.text(k, i, "n/a", ha="center", va="center", fontsize=8, color=INK2)
+            else:
+                ax.text(k, i, f"{v:.0f}%", ha="center", va="center", fontsize=8.5,
+                        color="white" if v > 60 else INK)
     ax.set_title("Agent scenarios: pass rate (3 runs each)", loc="left", fontsize=11, color=INK)
     fig.tight_layout()
     fig.savefig(path.with_suffix(".svg")); fig.savefig(path.with_suffix(".png"), dpi=200)
@@ -268,7 +323,7 @@ def main() -> None:
     figs = out / "figures"
     figs.mkdir(exist_ok=True)
     fig_plan_quality(res, figs / "plan_quality")
-    fig_quality_cost(res, figs / "quality_vs_cost")
+    fig_quality_cost(res, figs / "quality_vs_cost", load_reference(out, res))
     fig_agent(res, figs / "agent_scenarios")
     (out / "summary.md").write_text(markdown(res))
     print((out / "summary.md").read_text())
