@@ -36,7 +36,14 @@ every pull request:
 1. **Python tests**: `uv sync --locked`, then the offline pytest suite
 2. **Web build**: `npm ci`, then the TypeScript check and Vite build
 3. **Docker image**: builds the image and smoke-tests the running container
-   (`/api/meta` and the frontend) once the two jobs above pass
+   (`/api/meta`, the frontend, and that no file outside `web/dist` is served)
+   once the two jobs above pass
+4. **Publish** (pushes to `master` only): pushes the image to GitHub Container
+   Registry as `ghcr.io/jojo174code/pm-agent:latest` and `:sha-<commit>`
+
+```bash
+docker run -p 8000:8000 -e OPENROUTER_API_KEY=sk-or-... ghcr.io/jojo174code/pm-agent:latest
+```
 
 ## Usage
 
