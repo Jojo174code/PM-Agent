@@ -1,0 +1,1215 @@
+{
+ "id": "1b08613f",
+ "input": {
+  "name": "Boutique Storefront",
+  "description": "Online store for an independent clothing boutique: product catalog with variants (size/color), cart, Stripe checkout, order emails, inventory sync with the in-store POS via its REST API, and an admin panel for products and orders. Next.js frontend, Node/Express backend, PostgreSQL, hosted on Vercel and Render. Must meet WCAG 2.1 AA.",
+  "budget": 45000.0,
+  "start_date": "2027-02-01",
+  "end_date": "2027-05-14",
+  "team": [
+   {
+    "name": "Maya",
+    "role": "Full-stack lead",
+    "skills": [
+     "typescript",
+     "react",
+     "node",
+     "postgresql"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Leo",
+    "role": "Frontend developer",
+    "skills": [
+     "react",
+     "typescript",
+     "css"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Priya",
+    "role": "QA / accessibility",
+    "skills": [
+     "testing",
+     "accessibility"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver an accessible, responsive e-commerce web storefront and back-office administrative panel for an independent clothing boutique, automating inventory synchronization with physical store POS systems and enabling seamless online transactions.",
+  "objectives": [
+   "Deploy production-ready e-commerce platform and administrative panel on Vercel and Render on or before 2027-05-14 within the $45,000 budget cap.",
+   "Achieve 100% compliance with WCAG 2.1 AA accessibility standards validated across all customer-facing journeys before release.",
+   "Implement bi-directional inventory reconciliation with the boutique POS REST API, keeping online and in-store inventory counts synchronized within a 5-minute window.",
+   "Maintain a 99.5% uptime and sub-2.0 second page load time (p95) on standard mobile connections during the initial 30 days post-launch."
+  ],
+  "success_criteria": [
+   "Zero open Level A or Level AA WCAG 2.1 violations identified in Priya's final accessibility audit report.",
+   "100% success rate on test-mode and live end-to-end checkout flows via Stripe, including webhook triggers and customer email notifications within 60 seconds.",
+   "Demonstrated zero inventory drift exceeding 1 unit between the PostgreSQL database and the in-store POS API during simulated peak-load testing.",
+   "Formal sign-off on User Acceptance Testing (UAT) by the boutique owner on staging prior to 2027-05-10."
+  ],
+  "stakeholders": [
+   "Boutique Owner / Client Sponsor (Project Sponsor and Business Acceptor)",
+   "Store Operations Manager (POS Integration Liaison and Workflow Reviewer)",
+   "Maya (Full-Stack Technical Lead and System Architect)",
+   "Leo (Frontend Developer and UI Implementer)",
+   "Priya (QA and Accessibility Specialist)"
+  ],
+  "milestones": [
+   {
+    "name": "Milestone 1: Architecture, UI Design, and POS API Contract Finalization",
+    "target_date": "2027-02-19",
+    "description": "Database schema designed, Stripe and POS API integration contracts validated, and wireframes approved by client."
+   },
+   {
+    "name": "Milestone 2: Catalog Engine and POS Inventory Sync MVP",
+    "target_date": "2027-03-19",
+    "description": "Product catalog with size/color variants implemented, backed by Node/Express sync worker communicating with POS REST API."
+   },
+   {
+    "name": "Milestone 3: Cart, Stripe Checkout, and Admin Panel Functional",
+    "target_date": "2027-04-09",
+    "description": "Complete customer purchasing funnel active, transactional email pipeline connected, and admin portal order management operational."
+   },
+   {
+    "name": "Milestone 4: Testing, Accessibility Hardening, and UAT",
+    "target_date": "2027-04-30",
+    "description": "Full WCAG 2.1 AA audit completed by Priya, end-to-end integration tests passing, and client UAT sign-off obtained."
+   },
+   {
+    "name": "Milestone 5: Production Launch and Handover",
+    "target_date": "2027-05-14",
+    "description": "Final production deployment on Vercel and Render, live domain cutover, runbook delivery, and project closeout."
+   }
+  ],
+  "budget_summary": "Total: $45,000. Labor: $38,500 (Maya Full-Stack Lead: 600h @ $35/h = $21,000; Leo Frontend: 600h @ $21/h = $12,600; Priya QA/A11y: 300h @ $16.33/h = $4,900). Hosting & Cloud Infrastructure: $1,200 (Vercel Pro, Render Team tiers, Managed PostgreSQL, SendGrid email delivery for 12 months). Tooling & Testing Licenses: $800. Contingency Reserve: $4,500 (managed reserve for unexpected POS API integration complexities). Total equals $45,000.",
+  "assumptions": [
+   "The boutique POS system vendor provides complete REST API documentation, sandbox test credentials, and stable webhook/polling support by 2027-02-05.",
+   "Client delivers approved branding assets, typography, high-resolution product photography, and initial product catalog data by 2027-02-26.",
+   "Stripe merchant account underwriting and production credentials will be established by client by 2027-03-26.",
+   "Team allocation remains uninterrupted (Maya 40h/w, Leo 40h/w, Priya 20h/w) throughout the 75 working days."
+  ],
+  "constraints": [
+   "Strict fixed budget ceiling of $45,000 with no scope for cost overrun.",
+   "Fixed launch date of 2027-05-14 to capture the summer seasonal product collection cycle.",
+   "Mandatory hosting platform constraints: Next.js frontend on Vercel, Node/Express backend and PostgreSQL on Render.",
+   "Strict regulatory and contractual requirement to satisfy WCAG 2.1 AA standards for public accessibility."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Next.js customer-facing storefront featuring responsive mobile and desktop layouts (home, collection, and product detail pages).",
+   "Dynamic product variant selector supporting multi-attribute combinations (size, color) with real-time stock availability indicators.",
+   "Shopping cart implementation with session persistence and client-side validation.",
+   "Stripe Checkout integration supporting major credit cards, automated webhooks, and refund-status handling.",
+   "Automated transactional email notifications for order placement and fulfillment status updates.",
+   "Node.js/Express inventory sync microservice interacting with the in-store POS REST API to prevent overselling.",
+   "Authenticated administrative dashboard for product catalog management, manual stock overrides, and order fulfillment updates.",
+   "PostgreSQL schema implementation, relational migrations, connection pooling, and automated backup configurations.",
+   "Comprehensive accessibility audits, screen reader testing, and code remediation to ensure WCAG 2.1 AA compliance."
+  ],
+  "out_of_scope": [
+   "Native mobile applications for iOS or Android.",
+   "Multi-currency pricing, localized foreign language storefronts, or international shipping calculation engines.",
+   "Customer account portals, saved payment methods, or loyalty/rewards membership programs.",
+   "In-store POS hardware maintenance, network configuration, or POS terminal vendor upgrades.",
+   "Marketing automation, social media pixel implementations, and third-party marketplace syncing (e.g., Google Shopping, Meta, Amazon).",
+   "Manual bulk data entry or copywriting for legacy inventory items exceeding 50 baseline styles."
+  ],
+  "deliverables": [
+   "Production Next.js frontend application deployed to Vercel and mapped to custom client domain with SSL.",
+   "Containerized Node/Express backend API and scheduled POS sync worker deployed to Render.",
+   "Managed PostgreSQL database on Render configured with automated daily snapshots and migration scripts.",
+   "Sanitized Git repository containing complete source code, CI/CD pipeline definitions, and unit/integration test suites.",
+   "WCAG 2.1 AA Accessibility Compliance Audit Report signed by Priya detailing automated and manual screen-reader test results.",
+   "System Administration & Operations Runbook including POS API troubleshooting steps and catalog management procedures."
+  ],
+  "acceptance_criteria": [
+   "Customer can select size and color variants, add in-stock items to cart, and successfully complete purchase via Stripe with immediate checkout confirmation.",
+   "Inventory deductions occur in real-time online and synchronize with the POS REST API within 5 minutes without manual intervention.",
+   "Automated transactional email is delivered to customer inbox within 60 seconds of completed transaction with correct order summary details.",
+   "Administrative panel allows authenticated staff to create, edit, or archive products and toggle order fulfillment status.",
+   "Automated axe-core / Lighthouse audit returns zero accessibility errors, and manual NVDA/VoiceOver keyboard navigation confirms complete WCAG 2.1 AA compliance across all buyer flows.",
+   "System successfully passes 7 consecutive days of UAT without critical defects (Sev 1 or Sev 2) prior to production cutover on 2027-05-14."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management & Governance",
+   "description": "Project administration, sprint governance, and stakeholder coordination activities throughout the project lifecycle.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project Setup, Backlog & Cadence",
+     "description": "Establish agile project board, communication channels, sprint schedule, and technical milestones.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "typescript",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Sprint Reviews & Stakeholder Coordination",
+     "description": "Lead bi-weekly progress demonstrations and coordinate scope reviews with the boutique owner.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Architecture & Foundation",
+   "description": "Core data models, cloud infrastructure setup, and baseline accessible design components.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Database Schema & Migrations",
+     "description": "Design PostgreSQL relational schema for products, variants, orders, and POS sync logs.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "CI/CD & Hosting Infrastructure",
+     "description": "Provision Vercel frontend, Render backend, PostgreSQL instances, and automated deployment pipelines.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "Design System & Accessible Shell",
+     "description": "Build accessible responsive typography, color palette tokens, and shared UI layout containers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "css",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Backend Services & Integrations",
+   "description": "Node and Express microservices for catalog data, POS synchronization, payments, and notifications.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "POS REST API Client & Auth",
+     "description": "Implement authenticated HTTP client module to interface with boutique in-store POS API.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Bi-directional Inventory Sync Worker",
+     "description": "Develop 5-minute background reconciliation worker resolving online and physical store inventory counts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Catalog & Variant Query Service",
+     "description": "Expose REST endpoints delivering cached product catalog, categorization, and variant availability data.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Stripe Checkout & Webhook Handlers",
+     "description": "Implement Stripe payment intent creation, validation endpoints, and asynchronous event webhooks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Transactional Email Pipeline",
+     "description": "Build automated email dispatcher sending order receipts and status updates to customers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Storefront Frontend",
+   "description": "Next.js responsive customer shopping journey with WCAG 2.1 AA accessibility features.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Catalog Browsing & Filter Navigation",
+     "description": "Construct responsive product listing pages with category filters and sort controls.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 9.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "2.3",
+      "3.3"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Product Detail & Variant Matrix",
+     "description": "Develop product page dynamic size and color selector with live inventory states.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Cart Management & Session State",
+     "description": "Create client-side cart drawer with persistent session storage and real-time stock checks.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.2"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Checkout Flow & Stripe Form",
+     "description": "Build accessible checkout UI integrating Stripe Elements and purchase confirmation screen.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "4.3",
+      "3.4"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "Storefront A11y & Live Regions",
+     "description": "Implement ARIA live announcements, keyboard traps, and focus management across customer journeys.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "accessibility",
+     "depends_on": [
+      "4.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Admin Portal & Operations",
+   "description": "Back-office web interface for boutique staff to manage catalog, inventory, and orders.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Staff Authentication & Access Controls",
+     "description": "Implement secure authentication tokens, session persistence, and protected route handlers for staff.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Catalog & Inventory Override UI",
+     "description": "Build staff screens to update products, configure variants, and apply manual inventory adjustments.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 9.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.1",
+      "3.2"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Order Processing & Fulfillment UI",
+     "description": "Create administrative order queue showing payment status, items, and fulfillment state updates.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "react",
+     "depends_on": [
+      "5.1",
+      "3.4"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Admin Panel WCAG AA Remediation",
+     "description": "Review admin tables and forms for keyboard accessibility, color contrast, and labeling standards.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "accessibility",
+     "depends_on": [
+      "5.2",
+      "5.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing, Deployment & Handover",
+   "description": "Accessibility compliance verification, end-to-end testing, user acceptance, and launch handover.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "WCAG 2.1 AA Audit & Screen Reader Test",
+     "description": "Execute automated axe-core audits and manual VoiceOver and NVDA testing across all flows.",
+     "children": [],
+     "estimate": {
+      "optimistic": 6.0,
+      "likely": 8.0,
+      "pessimistic": 10.0
+     },
+     "skill": "accessibility",
+     "depends_on": [
+      "4.5",
+      "5.4"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "E2E & POS Sync Concurrency Testing",
+     "description": "Perform end-to-end integration tests and simulate concurrent checkout inventory deductions against POS.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "testing",
+     "depends_on": [
+      "4.4",
+      "3.2"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "User Acceptance Testing & Triage",
+     "description": "Facilitate client staging validation, track feedback tickets, and verify non-critical defect fixes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "testing",
+     "depends_on": [
+      "6.1",
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Operations Runbook & Documentation",
+     "description": "Author standard operating procedures for catalog management and POS API synchronization troubleshooting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "6.3"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Production Cutover & Verification",
+     "description": "Execute production deployment on Vercel and Render, map custom domain, and perform smoke tests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "node",
+     "depends_on": [
+      "6.3",
+      "2.2"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project Setup, Backlog & Cadence",
+   "duration_days": 6.0,
+   "depends_on": [],
+   "skill": "typescript",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-01",
+   "early_finish": "2027-02-08",
+   "late_start": "2027-02-01",
+   "late_finish": "2027-02-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-01",
+   "baseline_finish": "2027-02-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Sprint Reviews & Stakeholder Coordination",
+   "duration_days": 6.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.3"
+   ],
+   "early_start": "2027-02-17",
+   "early_finish": "2027-02-25",
+   "late_start": "2027-02-17",
+   "late_finish": "2027-02-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-17",
+   "baseline_finish": "2027-02-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Database Schema & Migrations",
+   "duration_days": 6.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-09",
+   "early_finish": "2027-02-17",
+   "late_start": "2027-02-09",
+   "late_finish": "2027-02-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-09",
+   "baseline_finish": "2027-02-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "CI/CD & Hosting Infrastructure",
+   "duration_days": 5.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-06-30",
+   "late_finish": "2027-07-07",
+   "total_float": 54.5,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "Design System & Accessible Shell",
+   "duration_days": 6.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "css",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-09",
+   "early_finish": "2027-02-17",
+   "late_start": "2027-02-09",
+   "late_finish": "2027-02-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-09",
+   "baseline_finish": "2027-02-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "POS REST API Client & Auth",
+   "duration_days": 7.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3"
+   ],
+   "early_start": "2027-02-25",
+   "early_finish": "2027-03-08",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-16",
+   "total_float": 5.5,
+   "baseline_start": "2027-02-25",
+   "baseline_finish": "2027-03-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "Bi-directional Inventory Sync Worker",
+   "duration_days": 7.5,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.4"
+   ],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-29",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-04-06",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Catalog & Variant Query Service",
+   "duration_days": 6.0,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-17",
+   "early_finish": "2027-02-25",
+   "late_start": "2027-02-17",
+   "late_finish": "2027-02-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-17",
+   "baseline_finish": "2027-02-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Stripe Checkout & Webhook Handlers",
+   "duration_days": 7.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1"
+   ],
+   "early_start": "2027-03-09",
+   "early_finish": "2027-03-18",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-25",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-09",
+   "baseline_finish": "2027-03-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Transactional Email Pipeline",
+   "duration_days": 5.0,
+   "depends_on": [
+    "3.4"
+   ],
+   "skill": "typescript",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.3"
+   ],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-07-13",
+   "late_finish": "2027-07-20",
+   "total_float": 64.0,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Catalog Browsing & Filter Navigation",
+   "duration_days": 7.0,
+   "depends_on": [
+    "2.3",
+    "3.3"
+   ],
+   "skill": "react",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-02-25",
+   "early_finish": "2027-03-08",
+   "late_start": "2027-02-25",
+   "late_finish": "2027-03-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-25",
+   "baseline_finish": "2027-03-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Product Detail & Variant Matrix",
+   "duration_days": 7.5,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "react",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-08",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-08",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Cart Management & Session State",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Checkout Flow & Stripe Form",
+   "duration_days": 7.5,
+   "depends_on": [
+    "4.3",
+    "3.4"
+   ],
+   "skill": "react",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-06",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-04-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "Storefront A11y & Live Regions",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.4"
+   ],
+   "skill": "accessibility",
+   "assignee": "Priya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-22",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Staff Authentication & Access Controls",
+   "duration_days": 5.0,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2"
+   ],
+   "early_start": "2027-03-30",
+   "early_finish": "2027-04-05",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-13",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-30",
+   "baseline_finish": "2027-04-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Catalog & Inventory Override UI",
+   "duration_days": 7.0,
+   "depends_on": [
+    "5.1",
+    "3.2"
+   ],
+   "skill": "react",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-04-13",
+   "late_finish": "2027-04-22",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Order Processing & Fulfillment UI",
+   "duration_days": 6.0,
+   "depends_on": [
+    "5.1",
+    "3.4"
+   ],
+   "skill": "react",
+   "assignee": "Leo",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-04-14",
+   "late_finish": "2027-04-22",
+   "total_float": 6.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Admin Panel WCAG AA Remediation",
+   "duration_days": 5.0,
+   "depends_on": [
+    "5.2",
+    "5.3"
+   ],
+   "skill": "accessibility",
+   "assignee": "Priya",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5"
+   ],
+   "early_start": "2027-04-22",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-04-22",
+   "late_finish": "2027-05-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-22",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "WCAG 2.1 AA Audit & Screen Reader Test",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.5",
+    "5.4"
+   ],
+   "skill": "accessibility",
+   "assignee": "Priya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-28",
+   "late_start": "2027-05-06",
+   "late_finish": "2027-05-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "E2E & POS Sync Concurrency Testing",
+   "duration_days": 7.5,
+   "depends_on": [
+    "4.4",
+    "3.2"
+   ],
+   "skill": "testing",
+   "assignee": "Priya",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-05-28",
+   "early_finish": "2027-06-18",
+   "late_start": "2027-05-28",
+   "late_finish": "2027-06-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-28",
+   "baseline_finish": "2027-06-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "User Acceptance Testing & Triage",
+   "duration_days": 6.5,
+   "depends_on": [
+    "6.1",
+    "6.2"
+   ],
+   "skill": "testing",
+   "assignee": "Priya",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-18",
+   "early_finish": "2027-07-07",
+   "late_start": "2027-06-18",
+   "late_finish": "2027-07-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-18",
+   "baseline_finish": "2027-07-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Operations Runbook & Documentation",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.3"
+   ],
+   "skill": "typescript",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2"
+   ],
+   "early_start": "2027-07-07",
+   "early_finish": "2027-07-13",
+   "late_start": "2027-07-07",
+   "late_finish": "2027-07-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-07",
+   "baseline_finish": "2027-07-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "Production Cutover & Verification",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.3",
+    "2.2"
+   ],
+   "skill": "node",
+   "assignee": "Maya",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.4"
+   ],
+   "early_start": "2027-07-14",
+   "early_finish": "2027-07-20",
+   "late_start": "2027-07-14",
+   "late_finish": "2027-07-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-14",
+   "baseline_finish": "2027-07-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:48:10.417938",
+  "start": "2027-02-01",
+  "finish": "2027-07-20",
+  "duration_workdays": 121.5,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "2.3",
+   "3.3",
+   "1.2",
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5",
+   "5.4",
+   "6.1",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.5"
+  ],
+  "overrun_workdays": 46.5,
+  "status_date": null,
+  "baseline_finish": "2027-07-20",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:48:10.411482",
+ "updated_at": "2026-11-23T13:48:10.411519"
+}

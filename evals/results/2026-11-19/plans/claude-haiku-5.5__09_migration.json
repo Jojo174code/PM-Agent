@@ -1,0 +1,2097 @@
+{
+ "id": "9e4c4416",
+ "input": {
+  "name": "Legacy CRM Migration",
+  "description": "Migrate a 12-year-old on-premise CRM (PHP 5, MySQL, 2M customer records) to Salesforce: data mapping and cleansing, migrating custom workflows to Salesforce Flows, integrating with the billing system via MuleSoft, user acceptance testing with 3 sales teams, training, cutover with a rollback plan, and decommissioning the old servers.",
+  "budget": 140000.0,
+  "start_date": "2027-01-25",
+  "end_date": "2027-06-04",
+  "team": [
+   {
+    "name": "Paula",
+    "role": "Salesforce architect",
+    "skills": [
+     "salesforce",
+     "apex",
+     "flows"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Dev",
+    "role": "Integration developer",
+    "skills": [
+     "mulesoft",
+     "java",
+     "sql"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Tom",
+    "role": "Data migration specialist",
+    "skills": [
+     "sql",
+     "etl",
+     "data-quality"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Lucy",
+    "role": "Business analyst / trainer",
+    "skills": [
+     "requirements",
+     "training"
+    ],
+    "hours_per_week": 30.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Migrate the 12-year-old on-premise PHP 5 / MySQL CRM, including about 2,000,000 customer records, to Salesforce. The project will cleanse and map the data, rebuild custom workflows as Salesforce Flows, connect Salesforce to the billing system through MuleSoft, and retire the legacy servers without interrupting sales operations.",
+  "objectives": [
+   "Migrate at least 99.9% of the approximately 2,000,000 active customer records to Salesforce, with zero unexplained count or checksum variances in the final reconciliation report signed off by 2027-05-14.",
+   "Rebuild 100% of the inventoried custom PHP workflows as Salesforce Flows, with each workflow mapped to a documented requirement and passing its test cases, by 2027-04-09.",
+   "Deliver a MuleSoft integration that synchronizes account and invoice status between Salesforce and the billing system, with 99% of sync events completing within 5 minutes and zero data loss in a 5-day soak test.",
+   "Complete user acceptance testing with the three sales teams, with at least 90% of UAT test cases passed and all Severity 1 and Severity 2 defects closed before go-live.",
+   "Train 100% of the named sales and sales-operations users on Salesforce, with at least 90% passing a practical assessment, before the production cutover on 2027-05-17.",
+   "Decommission the legacy CRM servers by 2027-06-04 after a successful rollback rehearsal and a three-day post-go-live hypercare period with no open Severity 1 defects."
+  ],
+  "success_criteria": [
+   "Data reconciliation: record counts per object match source counts within 0 unexplained variance, and a random sample of 500 migrated records shows at least 99% field-level accuracy.",
+   "Duplicate rate: fewer than 0.5% of Account and Contact records flagged as duplicates after cleansing, verified by the duplicate-detection report on 2027-03-19.",
+   "Flows: 100% of inventoried workflows pass scripted test cases; no Flow exceeds the Salesforce governor limits in bulk tests of 200 records per transaction.",
+   "Integration: the billing sync passes a 5-day soak test with 0 failed messages left unresolved and a p95 latency under 5 minutes.",
+   "UAT: at least 90% of the approximately 180 UAT test cases pass, with 0 open Severity 1 or Severity 2 defects at sign-off on 2027-04-30.",
+   "Training: at least 90% of trainees score 80% or higher on the practical assessment, and each sales team lead signs the training completion form by 2027-05-14.",
+   "Cutover: the full production migration completes within the agreed 12-hour cutover window on 2027-05-16, and the rollback procedure is proven within a 4-hour rollback window in rehearsal.",
+   "Hypercare: no open Severity 1 defects and fewer than 5 open Severity 2 defects on 2027-05-20, and the legacy servers are archived and powered off by 2027-06-04."
+  ],
+  "stakeholders": [
+   "Executive sponsor (client): VP of Sales Operations, owns the budget and approves go-live",
+   "Client product owner: CRM Product Owner, sets priorities and signs off scope changes",
+   "Sales Team A, Sales Team B, Sales Team C: end users who perform UAT and receive training",
+   "Billing system owner (client): Finance Systems Manager, owns the billing API and sync contract",
+   "Client IT Operations: manages network access, Salesforce sandboxes, server archive and decommissioning",
+   "Client Data Governance Lead: approves data-cleansing rules and retention decisions",
+   "Paula, Salesforce Architect (project team): solution design, Flows, Apex, Salesforce configuration",
+   "Dev, Integration Developer (project team): MuleSoft integration and Java/SQL support",
+   "Tom, Data Migration Specialist (project team): data mapping, ETL, data-quality, reconciliation",
+   "Lucy, Business Analyst and Trainer (project team): requirements, UAT coordination, training delivery",
+   "Project Manager (project team): planning, risk, reporting, and change control"
+  ],
+  "milestones": [
+   {
+    "name": "Requirements and data mapping signed off",
+    "target_date": "2027-02-19",
+    "description": "Business requirements, custom workflow inventory, and source-to-target field mapping approved by the CRM Product Owner and Data Governance Lead."
+   },
+   {
+    "name": "Data cleansing and trial migration passed",
+    "target_date": "2027-03-19",
+    "description": "Cleansing rules applied and a full trial load completed with reconciliation and duplicate-rate reports accepted."
+   },
+   {
+    "name": "Flows and billing integration passing system tests",
+    "target_date": "2027-04-09",
+    "description": "All custom workflows rebuilt as Flows and the MuleSoft billing sync passing system and soak tests in the full-copy sandbox."
+   },
+   {
+    "name": "UAT signed off by three sales teams",
+    "target_date": "2027-04-30",
+    "description": "Sales Teams A, B and C complete UAT with at least 90% of test cases passed and no open Severity 1 or 2 defects."
+   },
+   {
+    "name": "Training complete and cutover rehearsal passed",
+    "target_date": "2027-05-14",
+    "description": "All named users trained and assessed, and a full dress rehearsal of cutover and rollback completed within the agreed windows."
+   },
+   {
+    "name": "Legacy servers decommissioned and project delivered",
+    "target_date": "2027-06-04",
+    "description": "Production go-live on 2027-05-17, three-day hypercare completed, data archived, legacy servers powered off, and project handover accepted by the sponsor."
+   }
+  ],
+  "budget_summary": "Total budget $140,000: Labor $100,800 (Paula 760 h, Dev 760 h, Tom 760 h, Lucy 570 h over 95 working days); Salesforce licenses and sandboxes $16,500; MuleSoft Anypoint runtime and tooling $8,700; ETL and data-quality tooling plus training materials $2,000; Contingency reserve $12,000 (about 8.6% of total, released only through change control). Sum: $140,000.",
+  "assumptions": [
+   "The client provides Salesforce Enterprise licenses and two full-copy sandboxes by 2027-02-01.",
+   "The billing system exposes a documented API or database view that the MuleSoft team can access in a non-production environment by 2027-03-01.",
+   "The legacy PHP 5 source code and MySQL database remain accessible read-only for extraction and reconciliation until decommissioning.",
+   "Sales Teams A, B and C each nominate one UAT lead and provide at least 4 hours per week of tester time during UAT.",
+   "The CRM Product Owner makes scope and priority decisions within two business days of request.",
+   "The project runs on 95 working days from 2027-01-25 to 2027-06-04, excluding public holidays, with no team member added or removed.",
+   "Data quality issues found in profiling can be resolved by the agreed cleansing rules without manual review of more than 5% of records."
+  ],
+  "constraints": [
+   "Fixed budget of $140,000 with a $12,000 contingency that requires sponsor approval to release.",
+   "Fixed end date of 2027-06-04; go-live must occur on or before 2027-05-17 to leave hypercare and decommissioning time.",
+   "Team capacity: Paula, Dev and Tom at 40 hours per week each; Lucy at 30 hours per week.",
+   "Four-person core team with no dedicated tester, so UAT and regression testing depend on the sales teams and Lucy.",
+   "Legacy PHP 5 platform is end-of-life, so no changes to the legacy system are permitted beyond extraction and read-only access.",
+   "Customer data containing personal information must remain within the client's approved regions and follow the client's data retention policy.",
+   "Sales operations cannot be offline for more than the 12-hour cutover window agreed with the sponsor."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Profiling of all customer, contact, account, opportunity and activity tables in the legacy MySQL database.",
+   "Source-to-target data mapping and documented cleansing rules for duplicates, invalid addresses, and mandatory field gaps.",
+   "Extraction, transformation and loading of about 2,000,000 customer records and their related activity history for the last 7 years into Salesforce.",
+   "Rebuild of the inventoried custom PHP workflows (approval routing, lead assignment, renewal reminders and status updates) as Salesforce Flows with supporting Apex only where Flows cannot meet the requirement.",
+   "MuleSoft integration to synchronize account and invoice status between Salesforce and the billing system, including error handling and monitoring.",
+   "Configuration of standard Salesforce objects, page layouts, record types, and security roles for the three sales teams.",
+   "User acceptance testing with Sales Teams A, B and C, including defect triage and retest.",
+   "Role-based end-user training, quick reference guides and recorded walkthroughs for approximately 60 named users.",
+   "Production cutover runbook, dress rehearsal, go-live, rollback procedure, and three-day hypercare.",
+   "Read-only archive of legacy data and decommissioning of the legacy CRM servers after sponsor sign-off."
+  ],
+  "out_of_scope": [
+   "Migration of the billing system itself or changes to billing system logic beyond the agreed sync interface.",
+   "Migration or rebuild of the marketing automation, email campaign or web-to-lead systems, unless they are explicitly listed in the workflow inventory.",
+   "Custom Lightning components, a custom mobile app, or a customer-facing portal, which the client may assume are included in a Salesforce migration.",
+   "Integration with systems other than the billing system, such as ERP, support ticketing or data warehouse feeds.",
+   "Data history older than 7 years, scanned document attachments, and binary files stored on the legacy file server.",
+   "Ongoing post-hypercare support, break-fix maintenance, or Salesforce administration after 2027-06-04.",
+   "Salesforce licensing purchases, Salesforce org provisioning, and MuleSoft platform subscriptions, which the client procures separately.",
+   "Changes to the legacy PHP application, bug fixes, or feature enhancements after the freeze date of 2027-02-19.",
+   "Training for users outside the three named sales teams, and translation of training materials into other languages.",
+   "Data cleansing beyond the agreed rules, including enrichment from third-party data providers."
+  ],
+  "deliverables": [
+   "Source-to-target data mapping workbook and signed data dictionary.",
+   "Data cleansing rules specification and cleansing scripts (SQL and ETL job files).",
+   "Trial migration and final migration reconciliation reports.",
+   "Salesforce configuration package, Flows, and any Apex classes with unit tests of at least 75% coverage.",
+   "MuleSoft billing integration project, deployed to the client's runtime with API specification and monitoring dashboard.",
+   "Test plans, test case library, UAT results and defect log.",
+   "End-user training materials, quick reference guides and recorded walkthroughs.",
+   "Production cutover runbook, rollback procedure and rehearsal evidence.",
+   "Legacy data archive package and server decommissioning certificate.",
+   "Final project handover document with operations and support guide."
+  ],
+  "acceptance_criteria": [
+   "Reconciliation report shows 0 unexplained record-count variance and at least 99% field accuracy in a 500-record sample, signed by the Data Governance Lead.",
+   "All inventoried workflows pass the agreed test scripts, with sign-off from the CRM Product Owner.",
+   "MuleSoft integration passes the 5-day soak test with p95 latency under 5 minutes and zero unresolved failed messages, verified by the billing system owner.",
+   "UAT sign-off from Sales Teams A, B and C with at least 90% test pass rate and no open Severity 1 or 2 defects.",
+   "Training assessment results show at least 90% of trainees scoring 80% or higher, with completion forms signed by each team lead.",
+   "Cutover rehearsal completed within the 12-hour window and rollback proven within 4 hours, witnessed by Client IT Operations.",
+   "Hypercare exit report shows no open Severity 1 defects on 2027-05-20, and the sponsor accepts the handover on or before 2027-06-04.",
+   "Decommissioning certificate issued by Client IT Operations confirming the legacy servers are powered off and the archive is verified readable."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, governance, reporting and change control for the migration.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project planning and governance setup",
+     "description": "Baseline plan, RACI, stakeholder cadence and steering committee setup.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "requirements",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Status reporting, risk and change control",
+     "description": "Weekly reporting, RAID log upkeep and scope change requests through the Product Owner.",
+     "children": [],
+     "estimate": {
+      "optimistic": 8.0,
+      "likely": 12.0,
+      "pessimistic": 16.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Requirements & Data Mapping",
+   "description": "Business requirements, workflow inventory and source-to-target mapping.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Requirements elicitation with sales teams",
+     "description": "Interviews and workshops with Sales Teams A, B and C and the Product Owner.",
+     "children": [],
+     "estimate": {
+      "optimistic": 6.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "requirements",
+     "depends_on": []
+    },
+    {
+     "id": "2.2",
+     "name": "Custom PHP workflow inventory and requirement mapping",
+     "description": "Inventory approval routing, lead assignment, renewal reminders and status updates.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "Source-to-target field mapping and data dictionary",
+     "description": "Map legacy MySQL fields to Salesforce objects and document the data dictionary.",
+     "children": [],
+     "estimate": {
+      "optimistic": 8.0,
+      "likely": 10.0,
+      "pessimistic": 15.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Requirements and mapping sign-off",
+     "description": "Obtain Product Owner and Data Governance Lead approval of requirements and mapping.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "2.2",
+      "2.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Data Migration",
+   "description": "Profiling, cleansing, duplicate handling, trial and final data loads.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Legacy profiling of customer tables",
+     "description": "Profile customer, contact, account, opportunity and activity data for quality issues.",
+     "children": [],
+     "estimate": {
+      "optimistic": 6.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "Data cleansing rules specification",
+     "description": "Define rules for duplicates, invalid addresses and mandatory field gaps.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "data-quality",
+     "depends_on": [
+      "3.1",
+      "2.3"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Cleansing scripts as SQL and ETL jobs",
+     "description": "Build and unit test the SQL scripts and ETL job files for cleansing.",
+     "children": [],
+     "estimate": {
+      "optimistic": 8.0,
+      "likely": 12.0,
+      "pessimistic": 18.0
+     },
+     "skill": "etl",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Duplicate detection and merge logic",
+     "description": "Implement matching rules for Account and Contact duplicates and merge handling.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "data-quality",
+     "depends_on": [
+      "3.2"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Trial migration load of 2M customer records",
+     "description": "Run the full trial load into the full-copy sandbox.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 10.0
+     },
+     "skill": "etl",
+     "depends_on": [
+      "3.3",
+      "3.4",
+      "4.2"
+     ]
+    },
+    {
+     "id": "3.6",
+     "name": "Trial reconciliation and duplicate-rate reports",
+     "description": "Reconcile counts and checksums and report duplicate rates for acceptance.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "data-quality",
+     "depends_on": [
+      "3.5"
+     ]
+    },
+    {
+     "id": "3.7",
+     "name": "Activity history extraction for last 7 years",
+     "description": "Extract and transform related activity history within the 7-year retention window.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "etl",
+     "depends_on": [
+      "3.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Salesforce Configuration & Flows",
+   "description": "Org design, configuration, Flows rebuild and Apex where Flows cannot meet requirements.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Solution design and security model",
+     "description": "Design objects, record types, sharing and security roles for three sales teams.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "salesforce",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Org configuration, layouts and record types",
+     "description": "Configure standard objects, page layouts, record types and security roles.",
+     "children": [],
+     "estimate": {
+      "optimistic": 6.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "salesforce",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Sandbox readiness and environment setup",
+     "description": "Confirm full-copy sandboxes and Salesforce environment access from the client.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "salesforce",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Rebuild approval routing as Flows",
+     "description": "Build approval routing Flows mapped to documented requirements.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "flows",
+     "depends_on": [
+      "4.2",
+      "2.2"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "Rebuild lead assignment as Flows",
+     "description": "Build lead assignment Flows mapped to documented requirements.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "flows",
+     "depends_on": [
+      "4.2",
+      "2.2"
+     ]
+    },
+    {
+     "id": "4.6",
+     "name": "Rebuild renewal reminders as Flows",
+     "description": "Build renewal reminder Flows mapped to documented requirements.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "flows",
+     "depends_on": [
+      "4.2",
+      "2.2"
+     ]
+    },
+    {
+     "id": "4.7",
+     "name": "Rebuild status updates and Apex where needed",
+     "description": "Build status update Flows and Apex classes only where Flows are insufficient.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 11.0
+     },
+     "skill": "apex",
+     "depends_on": [
+      "4.2",
+      "2.2"
+     ]
+    },
+    {
+     "id": "4.8",
+     "name": "Flow unit and 200-record bulk testing",
+     "description": "Run scripted tests and bulk tests confirming governor limit compliance.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "flows",
+     "depends_on": [
+      "4.4",
+      "4.5",
+      "4.6",
+      "4.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Billing Integration (MuleSoft)",
+   "description": "MuleSoft sync of account and invoice status with the billing system.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "API specification and sync design",
+     "description": "Define API specification, payload mapping and sync contract with billing owner.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "mulesoft",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Billing API access and connectivity setup",
+     "description": "Establish non-production access to the billing API or database view.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "mulesoft",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Account and invoice status sync flows",
+     "description": "Build MuleSoft flows synchronizing account and invoice status both directions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 8.0,
+      "likely": 12.0,
+      "pessimistic": 16.0
+     },
+     "skill": "mulesoft",
+     "depends_on": [
+      "5.1",
+      "5.2",
+      "4.2"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "Error handling, retry and monitoring",
+     "description": "Implement retry logic, dead-letter handling and monitoring dashboard.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "mulesoft",
+     "depends_on": [
+      "5.3"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "Salesforce-side integration components",
+     "description": "Build Java and SQL support components for Salesforce callouts and data staging.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "java",
+     "depends_on": [
+      "5.1",
+      "4.2"
+     ]
+    },
+    {
+     "id": "5.6",
+     "name": "Five-day soak test and sync validation",
+     "description": "Run the five-day soak test and verify latency and zero data loss.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "mulesoft",
+     "depends_on": [
+      "5.4",
+      "5.5"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing, Training & Cutover",
+   "description": "UAT, training, cutover rehearsal, go-live and hypercare.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "UAT planning and test case library",
+     "description": "Build the approximately 180 UAT test cases traced to requirements.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "2.4",
+      "4.2"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "System and regression test execution",
+     "description": "Execute system, regression and integration test cases before UAT.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "flows",
+     "depends_on": [
+      "4.8",
+      "5.6",
+      "3.6"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "UAT execution with Sales Teams A, B and C",
+     "description": "Sales teams run UAT scripts and log results and defects.",
+     "children": [],
+     "estimate": {
+      "optimistic": 8.0,
+      "likely": 12.0,
+      "pessimistic": 15.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "6.1",
+      "6.2"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Defect triage, fixes and retest",
+     "description": "Triage UAT defects, apply fixes and retest closed items.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 8.0,
+      "pessimistic": 12.0
+     },
+     "skill": "apex",
+     "depends_on": [
+      "6.3"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "UAT sign-off",
+     "description": "Confirm at least 90% pass rate and zero open Severity 1 or 2 defects.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "6.4"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Training materials and quick reference guides",
+     "description": "Develop role-based materials, quick reference guides and recorded walkthroughs.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 7.0,
+      "pessimistic": 10.0
+     },
+     "skill": "training",
+     "depends_on": [
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.7",
+     "name": "Role-based training delivery",
+     "description": "Deliver training to approximately 60 named sales and operations users.",
+     "children": [],
+     "estimate": {
+      "optimistic": 6.0,
+      "likely": 8.0,
+      "pessimistic": 10.0
+     },
+     "skill": "training",
+     "depends_on": [
+      "6.5",
+      "6.6"
+     ]
+    },
+    {
+     "id": "6.8",
+     "name": "Practical assessments and completion forms",
+     "description": "Run practical assessments and collect signed team lead training forms.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "training",
+     "depends_on": [
+      "6.7"
+     ]
+    },
+    {
+     "id": "6.9",
+     "name": "Cutover runbook and rollback procedure",
+     "description": "Write the cutover runbook and proven rollback procedure with timings.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 8.0
+     },
+     "skill": "salesforce",
+     "depends_on": [
+      "3.6",
+      "5.6",
+      "6.5"
+     ]
+    },
+    {
+     "id": "6.10",
+     "name": "Dress rehearsal of cutover and rollback",
+     "description": "Rehearse full cutover within 12 hours and rollback within 4 hours.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "etl",
+     "depends_on": [
+      "6.9"
+     ]
+    },
+    {
+     "id": "6.11",
+     "name": "Production migration execution",
+     "description": "Execute the full production data load within the agreed cutover window.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "etl",
+     "depends_on": [
+      "6.10"
+     ]
+    },
+    {
+     "id": "6.12",
+     "name": "Final migration reconciliation sign-off",
+     "description": "Produce final reconciliation report and obtain Data Governance Lead sign-off.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "data-quality",
+     "depends_on": [
+      "6.11"
+     ]
+    },
+    {
+     "id": "6.13",
+     "name": "Go-live and three-day hypercare",
+     "description": "Support go-live and three-day hypercare, resolving Severity 1 and 2 defects.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "salesforce",
+     "depends_on": [
+      "6.11",
+      "6.8"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Decommissioning & Handover",
+   "description": "Data archive, legacy server decommissioning and project handover.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Legacy data archive package and verification",
+     "description": "Build the read-only archive of legacy data and verify it is readable.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "6.12"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Legacy server decommissioning and certificate",
+     "description": "Support Client IT Operations to power off servers and obtain the certificate.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "7.1",
+      "6.13"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "Final handover document and support guide",
+     "description": "Write the operations and support guide and handover document.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "6.13"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "Sponsor handover acceptance",
+     "description": "Present handover and obtain sponsor acceptance of the project.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 2.0
+     },
+     "skill": "requirements",
+     "depends_on": [
+      "7.2",
+      "7.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project planning and governance setup",
+   "duration_days": 5.5,
+   "depends_on": [],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2"
+   ],
+   "early_start": "2027-02-18",
+   "early_finish": "2027-03-01",
+   "late_start": "2027-02-18",
+   "late_finish": "2027-03-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-18",
+   "baseline_finish": "2027-03-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Status reporting, risk and change control",
+   "duration_days": 12.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.4"
+   ],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-05-03",
+   "total_float": 26.0,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Requirements elicitation with sales teams",
+   "duration_days": 8.5,
+   "depends_on": [],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-01-25",
+   "early_finish": "2027-02-09",
+   "late_start": "2027-01-25",
+   "late_finish": "2027-02-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-01-25",
+   "baseline_finish": "2027-02-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Custom PHP workflow inventory and requirement mapping",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-09",
+   "early_finish": "2027-02-18",
+   "late_start": "2027-02-09",
+   "late_finish": "2027-02-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-09",
+   "baseline_finish": "2027-02-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "Source-to-target field mapping and data dictionary",
+   "duration_days": 10.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "sql",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-09",
+   "early_finish": "2027-02-23",
+   "late_start": "2027-02-15",
+   "late_finish": "2027-03-01",
+   "total_float": 4.166667,
+   "baseline_start": "2027-02-09",
+   "baseline_finish": "2027-02-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Requirements and mapping sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.2",
+    "2.3"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.1"
+   ],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-02",
+   "late_finish": "2027-03-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "Legacy profiling of customer tables",
+   "duration_days": 8.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "sql",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-24",
+   "total_float": 8.166667,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "Data cleansing rules specification",
+   "duration_days": 5.5,
+   "depends_on": [
+    "3.1",
+    "2.3"
+   ],
+   "skill": "data-quality",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-03-24",
+   "late_finish": "2027-04-01",
+   "total_float": 8.166667,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Cleansing scripts as SQL and ETL jobs",
+   "duration_days": 12.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "etl",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-19",
+   "total_float": 8.166667,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Duplicate detection and merge logic",
+   "duration_days": 8.5,
+   "depends_on": [
+    "3.2"
+   ],
+   "skill": "data-quality",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-19",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-30",
+   "total_float": 8.166667,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Trial migration load of 2M customer records",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.3",
+    "3.4",
+    "4.2"
+   ],
+   "skill": "etl",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-20",
+   "early_finish": "2027-04-28",
+   "late_start": "2027-04-30",
+   "late_finish": "2027-05-10",
+   "total_float": 8.166667,
+   "baseline_start": "2027-04-20",
+   "baseline_finish": "2027-04-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.6",
+   "name": "Trial reconciliation and duplicate-rate reports",
+   "duration_days": 4.5,
+   "depends_on": [
+    "3.5"
+   ],
+   "skill": "data-quality",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-28",
+   "early_finish": "2027-05-04",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-17",
+   "total_float": 8.166667,
+   "baseline_start": "2027-04-28",
+   "baseline_finish": "2027-05-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.7",
+   "name": "Activity history extraction for last 7 years",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "etl",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.6"
+   ],
+   "early_start": "2027-05-05",
+   "early_finish": "2027-05-13",
+   "late_start": "2027-07-05",
+   "late_finish": "2027-07-13",
+   "total_float": 43.333333,
+   "baseline_start": "2027-05-05",
+   "baseline_finish": "2027-05-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Solution design and security model",
+   "duration_days": 7.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "salesforce",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Org configuration, layouts and record types",
+   "duration_days": 8.5,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "salesforce",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Sandbox readiness and environment setup",
+   "duration_days": 3.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "salesforce",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-05-27",
+   "early_finish": "2027-06-02",
+   "late_start": "2027-06-15",
+   "late_finish": "2027-06-18",
+   "total_float": 12.5,
+   "baseline_start": "2027-05-27",
+   "baseline_finish": "2027-06-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Rebuild approval routing as Flows",
+   "duration_days": 8.5,
+   "depends_on": [
+    "4.2",
+    "2.2"
+   ],
+   "skill": "flows",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "Rebuild lead assignment as Flows",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.2",
+    "2.2"
+   ],
+   "skill": "flows",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.7"
+   ],
+   "early_start": "2027-04-19",
+   "early_finish": "2027-04-28",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-19",
+   "baseline_finish": "2027-04-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.6",
+   "name": "Rebuild renewal reminders as Flows",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.2",
+    "2.2"
+   ],
+   "skill": "flows",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5"
+   ],
+   "early_start": "2027-04-28",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-04-28",
+   "late_finish": "2027-05-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-28",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.7",
+   "name": "Rebuild status updates and Apex where needed",
+   "duration_days": 7.5,
+   "depends_on": [
+    "4.2",
+    "2.2"
+   ],
+   "skill": "apex",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-19",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.8",
+   "name": "Flow unit and 200-record bulk testing",
+   "duration_days": 6.5,
+   "depends_on": [
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7"
+   ],
+   "skill": "flows",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-05-06",
+   "late_finish": "2027-05-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "API specification and sync design",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "mulesoft",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.3"
+   ],
+   "early_start": "2027-02-23",
+   "early_finish": "2027-03-03",
+   "late_start": "2027-03-23",
+   "late_finish": "2027-03-31",
+   "total_float": 19.833333,
+   "baseline_start": "2027-02-23",
+   "baseline_finish": "2027-03-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Billing API access and connectivity setup",
+   "duration_days": 3.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "mulesoft",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-08",
+   "late_start": "2027-03-31",
+   "late_finish": "2027-04-05",
+   "total_float": 19.833333,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Account and invoice status sync flows",
+   "duration_days": 12.0,
+   "depends_on": [
+    "5.1",
+    "5.2",
+    "4.2"
+   ],
+   "skill": "mulesoft",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-21",
+   "total_float": 6.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "Error handling, retry and monitoring",
+   "duration_days": 6.5,
+   "depends_on": [
+    "5.3"
+   ],
+   "skill": "mulesoft",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-13",
+   "early_finish": "2027-04-22",
+   "late_start": "2027-04-21",
+   "late_finish": "2027-04-30",
+   "total_float": 6.0,
+   "baseline_start": "2027-04-13",
+   "baseline_finish": "2027-04-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "Salesforce-side integration components",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.1",
+    "4.2"
+   ],
+   "skill": "java",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-04-22",
+   "early_finish": "2027-04-29",
+   "late_start": "2027-04-30",
+   "late_finish": "2027-05-07",
+   "total_float": 6.0,
+   "baseline_start": "2027-04-22",
+   "baseline_finish": "2027-04-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.6",
+   "name": "Five-day soak test and sync validation",
+   "duration_days": 5.5,
+   "depends_on": [
+    "5.4",
+    "5.5"
+   ],
+   "skill": "mulesoft",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-29",
+   "early_finish": "2027-05-07",
+   "late_start": "2027-05-07",
+   "late_finish": "2027-05-17",
+   "total_float": 6.0,
+   "baseline_start": "2027-04-29",
+   "baseline_finish": "2027-05-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "UAT planning and test case library",
+   "duration_days": 6.0,
+   "depends_on": [
+    "2.4",
+    "4.2"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-05-03",
+   "late_finish": "2027-05-13",
+   "total_float": 26.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "System and regression test execution",
+   "duration_days": 8.5,
+   "depends_on": [
+    "4.8",
+    "5.6",
+    "3.6"
+   ],
+   "skill": "flows",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-17",
+   "early_finish": "2027-05-27",
+   "late_start": "2027-05-17",
+   "late_finish": "2027-05-27",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-17",
+   "baseline_finish": "2027-05-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "UAT execution with Sales Teams A, B and C",
+   "duration_days": 12.0,
+   "depends_on": [
+    "6.1",
+    "6.2"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.6"
+   ],
+   "early_start": "2027-05-27",
+   "early_finish": "2027-06-18",
+   "late_start": "2027-05-27",
+   "late_finish": "2027-06-18",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-27",
+   "baseline_finish": "2027-06-18",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Defect triage, fixes and retest",
+   "duration_days": 8.5,
+   "depends_on": [
+    "6.3"
+   ],
+   "skill": "apex",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3"
+   ],
+   "early_start": "2027-06-18",
+   "early_finish": "2027-07-01",
+   "late_start": "2027-06-18",
+   "late_finish": "2027-07-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-18",
+   "baseline_finish": "2027-07-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "UAT sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "6.4"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-07-01",
+   "early_finish": "2027-07-05",
+   "late_start": "2027-07-01",
+   "late_finish": "2027-07-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-01",
+   "baseline_finish": "2027-07-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Training materials and quick reference guides",
+   "duration_days": 7.5,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "training",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-27",
+   "total_float": 26.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.7",
+   "name": "Role-based training delivery",
+   "duration_days": 8.0,
+   "depends_on": [
+    "6.5",
+    "6.6"
+   ],
+   "skill": "training",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-05",
+   "early_finish": "2027-07-20",
+   "late_start": "2027-07-06",
+   "late_finish": "2027-07-21",
+   "total_float": 0.833333,
+   "baseline_start": "2027-07-05",
+   "baseline_finish": "2027-07-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.8",
+   "name": "Practical assessments and completion forms",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.7"
+   ],
+   "skill": "training",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-20",
+   "early_finish": "2027-07-26",
+   "late_start": "2027-07-21",
+   "late_finish": "2027-07-27",
+   "total_float": 0.833333,
+   "baseline_start": "2027-07-20",
+   "baseline_finish": "2027-07-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.9",
+   "name": "Cutover runbook and rollback procedure",
+   "duration_days": 6.0,
+   "depends_on": [
+    "3.6",
+    "5.6",
+    "6.5"
+   ],
+   "skill": "salesforce",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.4"
+   ],
+   "early_start": "2027-07-05",
+   "early_finish": "2027-07-13",
+   "late_start": "2027-07-05",
+   "late_finish": "2027-07-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-05",
+   "baseline_finish": "2027-07-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.10",
+   "name": "Dress rehearsal of cutover and rollback",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.9"
+   ],
+   "skill": "etl",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.7"
+   ],
+   "early_start": "2027-07-13",
+   "early_finish": "2027-07-20",
+   "late_start": "2027-07-13",
+   "late_finish": "2027-07-20",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-13",
+   "baseline_finish": "2027-07-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.11",
+   "name": "Production migration execution",
+   "duration_days": 5.0,
+   "depends_on": [
+    "6.10"
+   ],
+   "skill": "etl",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-20",
+   "early_finish": "2027-07-27",
+   "late_start": "2027-07-20",
+   "late_finish": "2027-07-27",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-20",
+   "baseline_finish": "2027-07-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.12",
+   "name": "Final migration reconciliation sign-off",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.11"
+   ],
+   "skill": "data-quality",
+   "assignee": "Tom",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-07-27",
+   "early_finish": "2027-07-30",
+   "late_start": "2027-07-29",
+   "late_finish": "2027-08-03",
+   "total_float": 2.0,
+   "baseline_start": "2027-07-27",
+   "baseline_finish": "2027-07-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.13",
+   "name": "Go-live and three-day hypercare",
+   "duration_days": 6.5,
+   "depends_on": [
+    "6.11",
+    "6.8"
+   ],
+   "skill": "salesforce",
+   "assignee": "Paula",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.9"
+   ],
+   "early_start": "2027-07-27",
+   "early_finish": "2027-08-04",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-08-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-27",
+   "baseline_finish": "2027-08-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "Legacy data archive package and verification",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.12"
+   ],
+   "skill": "sql",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.6"
+   ],
+   "early_start": "2027-07-30",
+   "early_finish": "2027-08-05",
+   "late_start": "2027-08-03",
+   "late_finish": "2027-08-09",
+   "total_float": 2.0,
+   "baseline_start": "2027-07-30",
+   "baseline_finish": "2027-08-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "Legacy server decommissioning and certificate",
+   "duration_days": 3.0,
+   "depends_on": [
+    "7.1",
+    "6.13"
+   ],
+   "skill": "sql",
+   "assignee": "Dev",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-08-05",
+   "early_finish": "2027-08-10",
+   "late_start": "2027-08-09",
+   "late_finish": "2027-08-12",
+   "total_float": 2.0,
+   "baseline_start": "2027-08-05",
+   "baseline_finish": "2027-08-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "Final handover document and support guide",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.13"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.8"
+   ],
+   "early_start": "2027-08-04",
+   "early_finish": "2027-08-12",
+   "late_start": "2027-08-04",
+   "late_finish": "2027-08-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-08-04",
+   "baseline_finish": "2027-08-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "Sponsor handover acceptance",
+   "duration_days": 1.5,
+   "depends_on": [
+    "7.2",
+    "7.3"
+   ],
+   "skill": "requirements",
+   "assignee": "Lucy",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-08-12",
+   "early_finish": "2027-08-16",
+   "late_start": "2027-08-12",
+   "late_finish": "2027-08-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-08-12",
+   "baseline_finish": "2027-08-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:47:03.485868",
+  "start": "2027-01-25",
+  "finish": "2027-08-16",
+  "duration_workdays": 145.83,
+  "critical_path": [
+   "2.1",
+   "2.2",
+   "1.1",
+   "2.4",
+   "4.1",
+   "4.2",
+   "4.4",
+   "4.7",
+   "4.5",
+   "4.6",
+   "4.8",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.5",
+   "6.9",
+   "6.10",
+   "6.11",
+   "6.13",
+   "7.3",
+   "7.4"
+  ],
+  "overrun_workdays": 50.83,
+  "status_date": null,
+  "baseline_finish": "2027-08-16",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:47:03.478639",
+ "updated_at": "2026-11-23T13:47:03.478674"
+}

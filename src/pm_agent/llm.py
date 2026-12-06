@@ -146,6 +146,27 @@ def _extract_json(text: str) -> str:
     return text[start:end + 1] if start != -1 and end > start else text
 
 
+def response_schema(schema: type[BaseModel]) -> dict[str, Any]:
+    """JSON schema sent to the provider, with every property marked required.
+    Pydantic leaves fields with defaults out of `required`, and some providers'
+    structured-output modes (Gemini) then never emit them: every WBS estimate
+    came back missing. Defaults still apply when Pydantic validates the reply."""
+    out = schema.model_json_schema()
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            if node.get("type") == "object" and "properties" in node:
+                node["required"] = list(node["properties"])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(out)
+    return out
+
+
 def structured_with_issues(messages: list[dict[str, Any]], schema: type[T], *,
                model: str | None = None, retries: int = 2, cache: bool = False,
                tag: str = "", max_tokens: int = 8000,
@@ -164,7 +185,7 @@ def structured_with_issues(messages: list[dict[str, Any]], schema: type[T], *,
     last_issues: list[str] = []
     rf = {"type": "json_schema",
           "json_schema": {"name": schema.__name__, "strict": False,
-                          "schema": schema.model_json_schema()}}
+                          "schema": response_schema(schema)}}
     convo = list(messages)
     last_err: Exception | None = None
     for attempt in range(retries + 1):

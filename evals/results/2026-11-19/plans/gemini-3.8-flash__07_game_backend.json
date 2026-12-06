@@ -1,0 +1,2044 @@
+{
+ "id": "db60379c",
+ "input": {
+  "name": "Arena Multiplayer Backend",
+  "description": "Backend for a mobile multiplayer arena game: player accounts, matchmaking by skill rating, real-time game sessions over WebSockets for up to 8 players, leaderboards, an in-game store with virtual currency, anti-cheat validation of match results, and live-ops admin tools. Elixir/Phoenix, PostgreSQL, Redis, hosted on Fly.io. Must handle 20,000 concurrent players at launch.",
+  "budget": 150000.0,
+  "start_date": "2027-02-15",
+  "end_date": "2027-08-13",
+  "team": [
+   {
+    "name": "Kai",
+    "role": "Backend lead",
+    "skills": [
+     "elixir",
+     "postgresql",
+     "redis"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Zoe",
+    "role": "Backend developer",
+    "skills": [
+     "elixir",
+     "websockets"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Finn",
+    "role": "Tools developer",
+    "skills": [
+     "react",
+     "typescript",
+     "elixir"
+    ],
+    "hours_per_week": 30.0
+   },
+   {
+    "name": "Mira",
+    "role": "QA / load testing",
+    "skills": [
+     "testing",
+     "load-testing"
+    ],
+    "hours_per_week": 30.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Build and deploy a scalable, low-latency multiplayer game backend supporting 20,000 concurrent users with real-time match execution, skill-based matchmaking, and live-operations management.",
+  "objectives": [
+   "Deliver a real-time game server cluster on Fly.io capable of supporting 20,000 concurrent players with p99 WebSocket latency under 50ms by 2027-08-13.",
+   "Implement an automated skill-based matchmaking engine that forms 8-player arena matches with an average queue latency of under 15 seconds.",
+   "Deploy an authoritative server-side anti-cheat verification system that detects and rejects 100% of tampered match results during automated verification runs.",
+   "Deliver an internal React-based live-ops admin portal allowing customer service and operators to manage accounts, currency, and game events by 2027-07-09."
+  ],
+  "success_criteria": [
+   "Sustained load test demonstrates 20,000 concurrent connected WebSocket users on Fly.io for 2 hours with 0 node crashes and under 1% packet loss.",
+   "Unit and integration test suites achieve a minimum of 85% code coverage across core Elixir game domain logic.",
+   "Matchmaker successfully places 8 players within 150 MMR rating points under standard traffic simulation.",
+   "Client product owner formal sign-off achieved on or before 2027-08-13 within the allocated $150,000 budget."
+  ],
+  "stakeholders": [
+   "Executive Sponsor / Product Owner (Client)",
+   "Kai - Backend Lead (Architecture, Data Modeling, Fly.io Infrastructure)",
+   "Zoe - Backend Developer (Phoenix Channels, WebSockets, Matchmaking Engine)",
+   "Finn - Tools Developer (React Live-Ops Dashboard, Admin Endpoints)",
+   "Mira - QA / Load Testing Engineer (Automated Quality Assurance, k6/Tsung Load Tests)",
+   "Mobile Client Engineering Team (Downstream API and Protocol Consumers)"
+  ],
+  "milestones": [
+   {
+    "name": "Architecture, Authentication, and Infrastructure Baseline",
+    "target_date": "2027-03-19",
+    "description": "PostgreSQL schema, Redis setup, JWT account authentication, and Fly.io deployment pipeline operational in staging."
+   },
+   {
+    "name": "Core WebSocket Engine and Matchmaking MVP",
+    "target_date": "2027-04-30",
+    "description": "Phoenix Channels room management for 8-player sessions and skill-based matchmaking queue implemented and tested."
+   },
+   {
+    "name": "Economy, Leaderboards, and Anti-Cheat Validation",
+    "target_date": "2027-06-04",
+    "description": "Virtual currency ledger, store catalog APIs, Redis sorted set leaderboards, and server-side match result validation completed."
+   },
+   {
+    "name": "Live-Ops Admin Dashboard and Feature Freeze",
+    "target_date": "2027-07-09",
+    "description": "Finn completes the React/TypeScript admin dashboard; all new feature development frozen for testing and stabilization."
+   },
+   {
+    "name": "20,000 CCU Load Testing and Security Hardening",
+    "target_date": "2027-07-30",
+    "description": "Mira completes full load testing at 20,000 CCU; performance tuning, connection pooling optimizations, and vulnerability remediations executed."
+   },
+   {
+    "name": "Production Handover and Launch Readiness",
+    "target_date": "2027-08-13",
+    "description": "Final production deployment on Fly.io, operational runbooks delivered, and formal acceptance signed off by client."
+   }
+  ],
+  "budget_summary": "Total Budget: $150,000. Allocated as: Development Labor (Kai, Zoe, Finn, Mira across 26 calendar weeks): $118,000; Fly.io, managed PostgreSQL, and Redis infrastructure: $12,000; Load testing and CI/CD tooling licenses: $5,000; Risk and contingency reserve: $15,000.",
+  "assumptions": [
+   "Client mobile engineering team adheres to agreed WebSocket and REST payload schemas without introducing uncoordinated contract changes.",
+   "Fly.io platform edge nodes provide sufficient network throughput and regional proximity to maintain low latency thresholds.",
+   "Game client rules are sufficiently deterministic to enable server-side mathematical validation of match outcomes.",
+   "Stakeholder feedback and UAT approval cycles will not exceed 3 business days per review phase."
+  ],
+  "constraints": [
+   "Fixed financial budget cap of $150,000 with no contingency funds beyond the allocated $15,000 reserve.",
+   "Hard project deadline of 2027-08-13 to align with mobile game global release dates.",
+   "Team resource constraints with Finn and Mira restricted to 30 hours per week.",
+   "System must run exclusively on Elixir/Phoenix, PostgreSQL, Redis, and Fly.io hosting."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Player account management, authentication, and session handling using JWT over REST endpoints.",
+   "Skill-based matchmaking service (MMR/Elo calculation) managing 8-player arena lobbies.",
+   "Stateful real-time game session management over WebSockets using Phoenix Channels.",
+   "Anti-cheat verification service computing statistical and kinematic validation of client-reported match results.",
+   "In-game store backend supporting virtual currency transactions, player inventories, and item catalog management.",
+   "Global, seasonal, and regional leaderboards backed by Redis sorted sets.",
+   "Web-based internal live-ops administration dashboard built in React and TypeScript for player lookups, account bans, and currency adjustments.",
+   "Automated CI/CD deployment pipelines, Fly.io multi-region clustering, and metrics instrumentation."
+  ],
+  "out_of_scope": [
+   "Development or debugging of mobile client applications (Unity/Unreal/Native iOS or Android codebases).",
+   "Direct integration with external payment gateways (such as Apple App Store In-App Purchases, Google Play Billing, or Stripe merchant accounts).",
+   "Creation of in-game 2D/3D visual assets, animations, sound effects, or narrative game content.",
+   "In-game voice over IP (VoIP) or real-time video streaming capabilities.",
+   "Third-party push notification distribution platform configuration (Apple APNs or Firebase Cloud Messaging SDK implementations).",
+   "End-user customer support ticketing systems and external CRM integrations."
+  ],
+  "deliverables": [
+   "Complete Git repository containing Elixir/Phoenix backend application code and React/TypeScript admin dashboard source.",
+   "Fly.io deployment manifests, Docker configuration files, and GitHub Actions CI/CD workflows.",
+   "PostgreSQL database migration scripts and Redis data structure schemas.",
+   "OpenAPI (Swagger) and AsyncAPI specification documents for REST and WebSocket interfaces.",
+   "Comprehensive automated load testing suite scripts (k6) with verified test report certifying 20,000 CCU capacity.",
+   "Operations manual covering server deployment, scaling procedures, database backup policies, and disaster recovery runbooks."
+  ],
+  "acceptance_criteria": [
+   "Load testing validates 20,000 concurrent WebSocket connections on Fly.io staging maintaining p95 round-trip latency under 100ms for a minimum 2-hour duration.",
+   "Automated matchmaking tests demonstrate lobby generation of 8 players within 15 seconds under simulated queue volumes.",
+   "Automated test validation passes 100% of injected fraudulent game result payloads, correctly flagging and rejecting invalid scores.",
+   "Virtual currency ledger executes transactional adjustments with zero recorded negative balances or double-spending events under concurrency tests.",
+   "Live-ops portal permits designated administrative users to search player profiles, modify balances, and enforce temporary or permanent account bans.",
+   "Full test suite executes in CI/CD pipeline with zero failures and minimum 85% domain logic code coverage prior to sign-off on 2027-08-13."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Project management, scheduling, sprint planning, and client stakeholder reporting.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project Initiation and Setup",
+     "description": "Initial sprint planning, milestone scheduling, and tooling configuration.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 8.0
+     },
+     "skill": "elixir",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Sprint Cadence and Backlog Governance",
+     "description": "Bi-weekly sprint planning, daily standup coordination, and task tracking.",
+     "children": [],
+     "estimate": {
+      "optimistic": 7.0,
+      "likely": 10.0,
+      "pessimistic": 10.0
+     },
+     "skill": "elixir",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.3",
+     "name": "Milestone Reviews and Client Demos",
+     "description": "Stakeholder milestone demonstrations, acceptance sign-offs, and progress reporting.",
+     "children": [],
+     "estimate": {
+      "optimistic": 5.0,
+      "likely": 8.0,
+      "pessimistic": 10.0
+     },
+     "skill": "testing",
+     "depends_on": [
+      "1.2"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Architecture and Design",
+   "description": "System architecture, API specifications, and database data modeling.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "API Protocol Design",
+     "description": "Specification of REST endpoints and Phoenix Channels real-time messages.",
+     "children": [
+      {
+       "id": "2.1.1",
+       "name": "REST API OpenAPI Specification",
+       "description": "Define OpenAPI schemas for auth, store, profiles, and admin operations.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "1.1"
+       ]
+      },
+      {
+       "id": "2.1.2",
+       "name": "WebSocket Messaging Protocol Specification",
+       "description": "Define AsyncAPI payload contracts for match events and session state sync.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "websockets",
+       "depends_on": [
+        "1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "2.2",
+     "name": "Data Architecture and Schemas",
+     "description": "Relational schema, caching strategy, and queue design.",
+     "children": [
+      {
+       "id": "2.2.1",
+       "name": "PostgreSQL Schema and Migration Modeling",
+       "description": "Design relational models for accounts, inventory, ledger, and match records.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "2.1.1"
+       ]
+      },
+      {
+       "id": "2.2.2",
+       "name": "Redis Data Structure Design",
+       "description": "Design sorted sets for leaderboards, matchmaking queues, and session caching.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 5.0,
+        "pessimistic": 8.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "2.1.2"
+       ]
+      },
+      {
+       "id": "2.2.3",
+       "name": "Anti-Cheat Rule Engine Specification",
+       "description": "Define mathematical validation rules for player movement and match scores.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "2.1.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Infrastructure and DevOps",
+   "description": "Fly.io cloud deployment, CI/CD automation, and monitoring pipelines.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "Cloud Platform Setup",
+     "description": "Fly.io container orchestration, regional clustering, and database provisioning.",
+     "children": [
+      {
+       "id": "3.1.1",
+       "name": "Fly.io Multi-Node Cluster Configuration",
+       "description": "Configure Fly.io application manifests, Dockerfile, and BEAM distributed clustering.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 10.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "2.2.1",
+        "2.2.2"
+       ]
+      },
+      {
+       "id": "3.1.2",
+       "name": "Managed PostgreSQL and Redis Provisioning",
+       "description": "Deploy managed PostgreSQL instances and Redis clusters with connection pooling.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "2.2.1",
+        "2.2.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "3.2",
+     "name": "Automation and Monitoring",
+     "description": "Continuous integration, deployment workflows, and metrics observability.",
+     "children": [
+      {
+       "id": "3.2.1",
+       "name": "CI/CD Pipeline Setup",
+       "description": "Build GitHub Actions workflows for automated linting, test suites, and staging deploys.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "3.1.1"
+       ]
+      },
+      {
+       "id": "3.2.2",
+       "name": "Prometheus Metrics and Telemetry Instrumentation",
+       "description": "Instrument Phoenix endpoints, BEAM VM memory, and connection gauges with Prometheus.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "3.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Core Backend Services",
+   "description": "Elixir services for accounts, matchmaking, sessions, economy, and anti-cheat.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Player Authentication and Account Service",
+     "description": "Authentication pipelines, credential management, and player profile storage.",
+     "children": [
+      {
+       "id": "4.1.1",
+       "name": "JWT Authentication and Session Handling",
+       "description": "Implement player registration, login, token refresh, and revoked token storage.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 10.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "3.1.2"
+       ]
+      },
+      {
+       "id": "4.1.2",
+       "name": "Player Profile and Metadata Endpoints",
+       "description": "Build REST endpoints for fetching and updating player statistics and settings.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "4.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.2",
+     "name": "Matchmaking Engine",
+     "description": "Skill rating calculations and matchmaking queue lobby formation.",
+     "children": [
+      {
+       "id": "4.2.1",
+       "name": "Skill Rating and MMR Computation Service",
+       "description": "Implement skill-based MMR rating adjustments and match pairing math.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 7.0,
+        "pessimistic": 10.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "4.1.1"
+       ]
+      },
+      {
+       "id": "4.2.2",
+       "name": "Redis-Backed Matchmaking Queue Worker",
+       "description": "Develop GenStage matchmaking queue pooling 8 players by latency and MMR.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "4.2.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.3",
+     "name": "Real-Time Game Session Engine",
+     "description": "Stateful WebSocket match rooms and authoritative event broadcasting.",
+     "children": [
+      {
+       "id": "4.3.1",
+       "name": "Phoenix Channels Connection and Room Lifecycle",
+       "description": "Manage 8-player channel socket connections, room creation, and tear-down.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "websockets",
+       "depends_on": [
+        "4.2.2"
+       ]
+      },
+      {
+       "id": "4.3.2",
+       "name": "Game Session State Synchronization",
+       "description": "Implement tick-based broadcast loop synchronizing player positions and match events.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 9.0,
+        "pessimistic": 10.0
+       },
+       "skill": "websockets",
+       "depends_on": [
+        "4.3.1"
+       ]
+      },
+      {
+       "id": "4.3.3",
+       "name": "Disconnection and Reconnection Handling",
+       "description": "Handle player drops, temporary disconnects, state recovery, and timeouts.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "websockets",
+       "depends_on": [
+        "4.3.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.4",
+     "name": "Economy and Leaderboard Services",
+     "description": "Virtual currencies, item inventory, and global ranking boards.",
+     "children": [
+      {
+       "id": "4.4.1",
+       "name": "Virtual Currency Transactional Ledger",
+       "description": "Implement atomic double-entry balance modifications preventing balance underflows.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "4.1.2"
+       ]
+      },
+      {
+       "id": "4.4.2",
+       "name": "In-Game Store Catalog and Purchases",
+       "description": "Build catalog item retrieval, purchase validation, and inventory fulfillment.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 9.0
+       },
+       "skill": "postgresql",
+       "depends_on": [
+        "4.4.1"
+       ]
+      },
+      {
+       "id": "4.4.3",
+       "name": "Redis Leaderboard Service",
+       "description": "Implement global, regional, and seasonal ranking boards using Redis sorted sets.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "4.1.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "4.5",
+     "name": "Anti-Cheat Verification Service",
+     "description": "Authoritative validation of submitted match records and cheat detection.",
+     "children": [
+      {
+       "id": "4.5.1",
+       "name": "Match Result Payload Ingestion and Parsing",
+       "description": "Process signed match outcome summaries transmitted at match completion.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "4.3.3"
+       ]
+      },
+      {
+       "id": "4.5.2",
+       "name": "Authoritative Heuristic and Kinematic Validator",
+       "description": "Validate player actions, impossible score rates, and kinematic anomalies.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "2.2.3",
+        "4.5.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Live-Ops Admin Portal",
+   "description": "Internal React dashboard for player support, ban enforcement, and economy adjustments.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Admin Backend API",
+     "description": "Secured endpoints for customer support and game operational controls.",
+     "children": [
+      {
+       "id": "5.1.1",
+       "name": "Admin Authentication and RBAC Middleware",
+       "description": "Provide role-based authorization ensuring restricted administrative access.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "4.1.1"
+       ]
+      },
+      {
+       "id": "5.1.2",
+       "name": "Player Moderation and Ban Management APIs",
+       "description": "Build endpoints for profile inspection, session eviction, and account ban execution.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "5.1.1"
+       ]
+      },
+      {
+       "id": "5.1.3",
+       "name": "Currency Grant and Ledger Correction APIs",
+       "description": "Build authenticated endpoints to credit or debit currencies with audit logging.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "4.4.1",
+        "5.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "5.2",
+     "name": "React Admin User Interface",
+     "description": "Frontend single-page application for live operations staff.",
+     "children": [
+      {
+       "id": "5.2.1",
+       "name": "Admin Portal Scaffolding and Auth UI",
+       "description": "Build React/TypeScript layout, navigation, and administrative login views.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 9.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "5.1.1"
+       ]
+      },
+      {
+       "id": "5.2.2",
+       "name": "Player Lookup and Moderation Screens",
+       "description": "Create searchable player grids, ban action dialogs, and match history views.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "typescript",
+       "depends_on": [
+        "5.1.2",
+        "5.2.1"
+       ]
+      },
+      {
+       "id": "5.2.3",
+       "name": "Economy Adjustment and Audit Log Screens",
+       "description": "Build forms for currency adjustments and transaction history auditing.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 7.0,
+        "pessimistic": 9.0
+       },
+       "skill": "react",
+       "depends_on": [
+        "5.1.3",
+        "5.2.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing and Quality Assurance",
+   "description": "Automated unit tests, integration suites, and high-concurrency load testing.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Automated Functional Testing",
+     "description": "Comprehensive integration and unit test coverage for backend services.",
+     "children": [
+      {
+       "id": "6.1.1",
+       "name": "Domain Logic Unit Test Suite",
+       "description": "Develop ExUnit test coverage achieving 85% coverage across core domain modules.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "4.1.2",
+        "4.4.2",
+        "4.5.2"
+       ]
+      },
+      {
+       "id": "6.1.2",
+       "name": "WebSocket Session Integration Tests",
+       "description": "Build integration tests validating multi-player channel event lifecycles.",
+       "children": [],
+       "estimate": {
+        "optimistic": 5.0,
+        "likely": 7.0,
+        "pessimistic": 10.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "4.3.3"
+       ]
+      },
+      {
+       "id": "6.1.3",
+       "name": "Anti-Cheat Exploit Injection Test Suite",
+       "description": "Execute automated adversarial tests with forged results to verify rejection.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 7.0,
+        "pessimistic": 9.0
+       },
+       "skill": "testing",
+       "depends_on": [
+        "4.5.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "6.2",
+     "name": "Load and Performance Testing",
+     "description": "Simulated traffic generation to verify 20,000 concurrent player scalability.",
+     "children": [
+      {
+       "id": "6.2.1",
+       "name": "k6 REST API Baseline Load Testing",
+       "description": "Benchmark authentication, store purchases, and leaderboard endpoints under load.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 9.0
+       },
+       "skill": "load-testing",
+       "depends_on": [
+        "3.2.1",
+        "4.4.2"
+       ]
+      },
+      {
+       "id": "6.2.2",
+       "name": "20,000 CCU WebSocket Distributed Load Scripts",
+       "description": "Develop distributed k6 load generators simulating 20,000 concurrent WebSocket clients.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 8.0,
+        "pessimistic": 10.0
+       },
+       "skill": "load-testing",
+       "depends_on": [
+        "4.3.3",
+        "6.2.1"
+       ]
+      },
+      {
+       "id": "6.2.3",
+       "name": "20,000 CCU Load Execution and Cluster Tuning",
+       "description": "Run 2-hour 20k CCU endurance test and optimize BEAM and DB connection pools.",
+       "children": [],
+       "estimate": {
+        "optimistic": 6.0,
+        "likely": 9.0,
+        "pessimistic": 10.0
+       },
+       "skill": "load-testing",
+       "depends_on": [
+        "3.2.2",
+        "6.2.2"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Deployment and Launch Readiness",
+   "description": "Production hardening, runbook documentation, and client operational handover.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Security and Platform Hardening",
+     "description": "Security audit, rate limiting, and network protection.",
+     "children": [
+      {
+       "id": "7.1.1",
+       "name": "Rate Limiting and Abuse Prevention",
+       "description": "Implement Redis-backed sliding window rate limiters for REST and WebSocket ingress.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "redis",
+       "depends_on": [
+        "4.1.1",
+        "6.2.3"
+       ]
+      },
+      {
+       "id": "7.1.2",
+       "name": "Security Audit and Vulnerability Remediation",
+       "description": "Perform dependency audits, penetration testing checks, and remediate findings.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "6.1.1",
+        "7.1.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    },
+    {
+     "id": "7.2",
+     "name": "Operational Documentation and Handover",
+     "description": "Runbook authoring, disaster recovery procedures, and final production launch.",
+     "children": [
+      {
+       "id": "7.2.1",
+       "name": "Operations Manual and Disaster Recovery Runbooks",
+       "description": "Author operational runbooks for Fly.io cluster maintenance, scaling, and backups.",
+       "children": [],
+       "estimate": {
+        "optimistic": 4.0,
+        "likely": 6.0,
+        "pessimistic": 8.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "3.2.2",
+        "7.1.2"
+       ]
+      },
+      {
+       "id": "7.2.2",
+       "name": "Production Cutover and Final Launch Acceptance",
+       "description": "Execute final production deployment on Fly.io and secure client sign-off.",
+       "children": [],
+       "estimate": {
+        "optimistic": 3.0,
+        "likely": 5.0,
+        "pessimistic": 7.0
+       },
+       "skill": "elixir",
+       "depends_on": [
+        "1.3",
+        "5.2.2",
+        "5.2.3",
+        "6.2.3",
+        "7.2.1"
+       ]
+      }
+     ],
+     "estimate": null,
+     "skill": "",
+     "depends_on": []
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project Initiation and Setup",
+   "duration_days": 5.5,
+   "depends_on": [],
+   "skill": "elixir",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-15",
+   "early_finish": "2027-02-22",
+   "late_start": "2027-02-15",
+   "late_finish": "2027-02-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-15",
+   "baseline_finish": "2027-02-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Sprint Cadence and Backlog Governance",
+   "duration_days": 9.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-22",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-04-02",
+   "late_finish": "2027-04-20",
+   "total_float": 28.5,
+   "baseline_start": "2027-02-22",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Milestone Reviews and Client Demos",
+   "duration_days": 8.0,
+   "depends_on": [
+    "1.2"
+   ],
+   "skill": "testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-11",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-04-20",
+   "late_finish": "2027-05-05",
+   "total_float": 28.5,
+   "baseline_start": "2027-03-11",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.1",
+   "name": "REST API OpenAPI Specification",
+   "duration_days": 5.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-22",
+   "early_finish": "2027-03-01",
+   "late_start": "2027-02-22",
+   "late_finish": "2027-03-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-02-22",
+   "baseline_finish": "2027-03-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1.2",
+   "name": "WebSocket Messaging Protocol Specification",
+   "duration_days": 6.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "websockets",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-02-22",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-09",
+   "total_float": 5.0,
+   "baseline_start": "2027-02-22",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.1",
+   "name": "PostgreSQL Schema and Migration Modeling",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.2",
+   "name": "Redis Data Structure Design",
+   "duration_days": 5.5,
+   "depends_on": [
+    "2.1.2"
+   ],
+   "skill": "redis",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.1"
+   ],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-03-10",
+   "late_finish": "2027-03-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2.3",
+   "name": "Anti-Cheat Rule Engine Specification",
+   "duration_days": 6.0,
+   "depends_on": [
+    "2.1.2"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-03",
+   "early_finish": "2027-03-10",
+   "late_start": "2027-03-17",
+   "late_finish": "2027-03-25",
+   "total_float": 10.5,
+   "baseline_start": "2027-03-03",
+   "baseline_finish": "2027-03-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.1",
+   "name": "Fly.io Multi-Node Cluster Configuration",
+   "duration_days": 7.5,
+   "depends_on": [
+    "2.2.1",
+    "2.2.2"
+   ],
+   "skill": "elixir",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-03-17",
+   "early_finish": "2027-03-31",
+   "late_start": "2027-04-21",
+   "late_finish": "2027-05-05",
+   "total_float": 24.833333,
+   "baseline_start": "2027-03-17",
+   "baseline_finish": "2027-03-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1.2",
+   "name": "Managed PostgreSQL and Redis Provisioning",
+   "duration_days": 6.0,
+   "depends_on": [
+    "2.2.1",
+    "2.2.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-17",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-17",
+   "late_finish": "2027-03-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-17",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.1",
+   "name": "CI/CD Pipeline Setup",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.1.1"
+   ],
+   "skill": "testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.3"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-05-05",
+   "late_finish": "2027-05-17",
+   "total_float": 24.833333,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2.2",
+   "name": "Prometheus Metrics and Telemetry Instrumentation",
+   "duration_days": 6.0,
+   "depends_on": [
+    "3.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-05-21",
+   "late_finish": "2027-06-01",
+   "total_float": 36.5,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.1",
+   "name": "JWT Authentication and Session Handling",
+   "duration_days": 7.5,
+   "depends_on": [
+    "3.1.2"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.2.3"
+   ],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-04-05",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-04-05",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-04-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1.2",
+   "name": "Player Profile and Metadata Endpoints",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.1.2"
+   ],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-14",
+   "total_float": 1.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.1",
+   "name": "Skill Rating and MMR Computation Service",
+   "duration_days": 7.0,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-06",
+   "early_finish": "2027-04-14",
+   "late_start": "2027-04-06",
+   "late_finish": "2027-04-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-06",
+   "baseline_finish": "2027-04-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2.2",
+   "name": "Redis-Backed Matchmaking Queue Worker",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.2.1"
+   ],
+   "skill": "redis",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1.2"
+   ],
+   "early_start": "2027-04-15",
+   "early_finish": "2027-04-26",
+   "late_start": "2027-04-15",
+   "late_finish": "2027-04-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-15",
+   "baseline_finish": "2027-04-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.1",
+   "name": "Phoenix Channels Connection and Room Lifecycle",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.2.2"
+   ],
+   "skill": "websockets",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.1"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-05-07",
+   "total_float": 0.666667,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.2",
+   "name": "Game Session State Synchronization",
+   "duration_days": 9.0,
+   "depends_on": [
+    "4.3.1"
+   ],
+   "skill": "websockets",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-07",
+   "early_finish": "2027-05-19",
+   "late_start": "2027-05-07",
+   "late_finish": "2027-05-20",
+   "total_float": 0.666667,
+   "baseline_start": "2027-05-07",
+   "baseline_finish": "2027-05-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3.3",
+   "name": "Disconnection and Reconnection Handling",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.3.2"
+   ],
+   "skill": "websockets",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-05-27",
+   "late_start": "2027-05-20",
+   "late_finish": "2027-05-28",
+   "total_float": 0.666667,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-05-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4.1",
+   "name": "Virtual Currency Transactional Ledger",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.1.2"
+   ],
+   "skill": "postgresql",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2.2"
+   ],
+   "early_start": "2027-04-27",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-04-27",
+   "late_finish": "2027-05-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-27",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4.2",
+   "name": "In-Game Store Catalog and Purchases",
+   "duration_days": 7.0,
+   "depends_on": [
+    "4.4.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-07",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-05-07",
+   "late_finish": "2027-05-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-07",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4.3",
+   "name": "Redis Leaderboard Service",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.1.2"
+   ],
+   "skill": "redis",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1.3"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-06-02",
+   "late_start": "2027-07-01",
+   "late_finish": "2027-07-09",
+   "total_float": 26.333333,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-06-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5.1",
+   "name": "Match Result Payload Ingestion and Parsing",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.3.3"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-28",
+   "early_finish": "2027-06-04",
+   "late_start": "2027-06-10",
+   "late_finish": "2027-06-18",
+   "total_float": 9.333333,
+   "baseline_start": "2027-05-28",
+   "baseline_finish": "2027-06-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5.2",
+   "name": "Authoritative Heuristic and Kinematic Validator",
+   "duration_days": 8.0,
+   "depends_on": [
+    "2.2.3",
+    "4.5.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-07",
+   "early_finish": "2027-06-16",
+   "late_start": "2027-06-18",
+   "late_finish": "2027-06-30",
+   "total_float": 9.333333,
+   "baseline_start": "2027-06-07",
+   "baseline_finish": "2027-06-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.1",
+   "name": "Admin Authentication and RBAC Middleware",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2.2"
+   ],
+   "early_start": "2027-04-12",
+   "early_finish": "2027-04-22",
+   "late_start": "2027-06-02",
+   "late_finish": "2027-06-11",
+   "total_float": 36.5,
+   "baseline_start": "2027-04-12",
+   "baseline_finish": "2027-04-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.2",
+   "name": "Player Moderation and Ban Management APIs",
+   "duration_days": 6.0,
+   "depends_on": [
+    "5.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2.1"
+   ],
+   "early_start": "2027-05-05",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-06-25",
+   "late_finish": "2027-07-07",
+   "total_float": 36.5,
+   "baseline_start": "2027-05-05",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1.3",
+   "name": "Currency Grant and Ledger Correction APIs",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.4.1",
+    "5.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4.2"
+   ],
+   "early_start": "2027-05-18",
+   "early_finish": "2027-05-25",
+   "late_start": "2027-06-23",
+   "late_finish": "2027-07-01",
+   "total_float": 26.333333,
+   "baseline_start": "2027-05-18",
+   "baseline_finish": "2027-05-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.1",
+   "name": "Admin Portal Scaffolding and Auth UI",
+   "duration_days": 7.0,
+   "depends_on": [
+    "5.1.1"
+   ],
+   "skill": "react",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-22",
+   "early_finish": "2027-05-05",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-25",
+   "total_float": 36.5,
+   "baseline_start": "2027-04-22",
+   "baseline_finish": "2027-05-05",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.2",
+   "name": "Player Lookup and Moderation Screens",
+   "duration_days": 8.0,
+   "depends_on": [
+    "5.1.2",
+    "5.2.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-17",
+   "early_finish": "2027-06-01",
+   "late_start": "2027-07-07",
+   "late_finish": "2027-07-21",
+   "total_float": 36.5,
+   "baseline_start": "2027-05-17",
+   "baseline_finish": "2027-06-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2.3",
+   "name": "Economy Adjustment and Audit Log Screens",
+   "duration_days": 7.0,
+   "depends_on": [
+    "5.1.3",
+    "5.2.1"
+   ],
+   "skill": "react",
+   "assignee": "Finn",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2.2"
+   ],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-07-22",
+   "late_finish": "2027-08-04",
+   "total_float": 36.5,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.1",
+   "name": "Domain Logic Unit Test Suite",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.1.2",
+    "4.4.2",
+    "4.5.2"
+   ],
+   "skill": "testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2.3"
+   ],
+   "early_start": "2027-06-30",
+   "early_finish": "2027-07-14",
+   "late_start": "2027-06-30",
+   "late_finish": "2027-07-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-30",
+   "baseline_finish": "2027-07-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.2",
+   "name": "WebSocket Session Integration Tests",
+   "duration_days": 7.5,
+   "depends_on": [
+    "4.3.3"
+   ],
+   "skill": "testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1.1"
+   ],
+   "early_start": "2027-07-15",
+   "early_finish": "2027-07-28",
+   "late_start": "2027-07-15",
+   "late_finish": "2027-07-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-15",
+   "baseline_finish": "2027-07-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1.3",
+   "name": "Anti-Cheat Exploit Injection Test Suite",
+   "duration_days": 7.0,
+   "depends_on": [
+    "4.5.2"
+   ],
+   "skill": "testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1.2"
+   ],
+   "early_start": "2027-07-29",
+   "early_finish": "2027-08-11",
+   "late_start": "2027-07-29",
+   "late_finish": "2027-08-11",
+   "total_float": 0.0,
+   "baseline_start": "2027-07-29",
+   "baseline_finish": "2027-08-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.1",
+   "name": "k6 REST API Baseline Load Testing",
+   "duration_days": 6.5,
+   "depends_on": [
+    "3.2.1",
+    "4.4.2"
+   ],
+   "skill": "load-testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-18",
+   "early_finish": "2027-05-28",
+   "late_start": "2027-05-18",
+   "late_finish": "2027-05-28",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-18",
+   "baseline_finish": "2027-05-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.2",
+   "name": "20,000 CCU WebSocket Distributed Load Scripts",
+   "duration_days": 8.0,
+   "depends_on": [
+    "4.3.3",
+    "6.2.1"
+   ],
+   "skill": "load-testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-28",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-05-28",
+   "late_finish": "2027-06-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-28",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2.3",
+   "name": "20,000 CCU Load Execution and Cluster Tuning",
+   "duration_days": 9.0,
+   "depends_on": [
+    "3.2.2",
+    "6.2.2"
+   ],
+   "skill": "load-testing",
+   "assignee": "Mira",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-30",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-30",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.1",
+   "name": "Rate Limiting and Abuse Prevention",
+   "duration_days": 6.0,
+   "depends_on": [
+    "4.1.1",
+    "6.2.3"
+   ],
+   "skill": "redis",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4.3"
+   ],
+   "early_start": "2027-06-30",
+   "early_finish": "2027-07-08",
+   "late_start": "2027-07-09",
+   "late_finish": "2027-07-19",
+   "total_float": 7.0,
+   "baseline_start": "2027-06-30",
+   "baseline_finish": "2027-07-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1.2",
+   "name": "Security Audit and Vulnerability Remediation",
+   "duration_days": 6.0,
+   "depends_on": [
+    "6.1.1",
+    "7.1.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.5.2"
+   ],
+   "early_start": "2027-07-15",
+   "early_finish": "2027-07-22",
+   "late_start": "2027-07-19",
+   "late_finish": "2027-07-27",
+   "total_float": 2.333333,
+   "baseline_start": "2027-07-15",
+   "baseline_finish": "2027-07-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.1",
+   "name": "Operations Manual and Disaster Recovery Runbooks",
+   "duration_days": 6.0,
+   "depends_on": [
+    "3.2.2",
+    "7.1.2"
+   ],
+   "skill": "elixir",
+   "assignee": "Kai",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.1"
+   ],
+   "early_start": "2027-07-23",
+   "early_finish": "2027-07-30",
+   "late_start": "2027-07-27",
+   "late_finish": "2027-08-04",
+   "total_float": 2.333333,
+   "baseline_start": "2027-07-23",
+   "baseline_finish": "2027-07-30",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2.2",
+   "name": "Production Cutover and Final Launch Acceptance",
+   "duration_days": 5.0,
+   "depends_on": [
+    "1.3",
+    "5.2.2",
+    "5.2.3",
+    "6.2.3",
+    "7.2.1"
+   ],
+   "skill": "elixir",
+   "assignee": "Zoe",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1.2"
+   ],
+   "early_start": "2027-08-02",
+   "early_finish": "2027-08-06",
+   "late_start": "2027-08-04",
+   "late_finish": "2027-08-11",
+   "total_float": 2.333333,
+   "baseline_start": "2027-08-02",
+   "baseline_finish": "2027-08-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:50:52.515541",
+  "start": "2027-02-15",
+  "finish": "2027-08-11",
+  "duration_workdays": 127.33,
+  "critical_path": [
+   "1.1",
+   "2.1.1",
+   "2.2.1",
+   "2.2.2",
+   "3.1.2",
+   "4.1.1",
+   "4.2.1",
+   "4.2.2",
+   "4.4.1",
+   "4.4.2",
+   "6.2.1",
+   "6.2.2",
+   "6.2.3",
+   "6.1.1",
+   "6.1.2",
+   "6.1.3"
+  ],
+  "overrun_workdays": 0.0,
+  "status_date": null,
+  "baseline_finish": "2027-08-11",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:50:52.507265",
+ "updated_at": "2026-11-23T13:50:52.507317"
+}

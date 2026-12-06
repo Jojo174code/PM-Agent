@@ -11,3 +11,4 @@
 | 2026-11-19 | system_pm, agent | Never use emojis | UI has no emoji |
 | 2026-11-19 | judge_plan, judge_report | Initial judge rubrics (blind, 1-5) | Phase 8 evals |
 | 2026-11-19 | wbs | Estimates as three flat number fields instead of a nested optional object | Gemini returned empty estimates for every work package (8/8 failures) under the nested schema |
+| 2026-11-20 | system_design | Initial version: architecture of the product being built (components, connections, WBS links) | System design page |

@@ -132,6 +132,7 @@ def dashboard(p: Project, as_of: date) -> dict[str, Any]:
         "charter": p.charter.model_dump(mode="json") if p.charter else None,
         "scope": p.scope.model_dump(mode="json") if p.scope else None,
         "wbs": _wbs_json(p.wbs),
+        "design": p.design.model_dump(mode="json") if p.design else None,
     }
 
 
@@ -325,6 +326,17 @@ def get_report(pid: str, as_of: date) -> dict[str, Any]:
         if r.as_of == as_of:
             return {**r.model_dump(mode="json"), "markdown": no_emoji(r.markdown)}
     raise HTTPException(404, f"No report for {as_of}")
+
+
+@app.post("/api/projects/{pid}/design")
+def create_design(pid: str, body: AsOf) -> dict[str, Any]:
+    """Generate (or regenerate) the system design of the software being built."""
+    from .design import generate_design
+    s = store()
+    p = s.get(pid)
+    d = generate_design(p, model=body.model)
+    s.save(p)
+    return d.model_dump(mode="json")
 
 
 # ---------------------------------------------------------------- assistant

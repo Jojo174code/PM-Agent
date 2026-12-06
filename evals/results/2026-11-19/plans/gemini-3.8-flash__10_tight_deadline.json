@@ -1,0 +1,909 @@
+{
+ "id": "ea404f5c",
+ "input": {
+  "name": "Conference Check-in App",
+  "description": "Check-in app for a 3,000-attendee tech conference: attendee import from the ticketing platform, QR badge scanning on iPads (offline-capable), badge printing integration, session room capacity tracking, and a live dashboard for organizers. React Native for iPad, Supabase backend. The conference date is fixed, so the deadline cannot move.",
+  "budget": 25000.0,
+  "start_date": "2027-03-01",
+  "end_date": "2027-04-09",
+  "team": [
+   {
+    "name": "Alex",
+    "role": "Mobile developer",
+    "skills": [
+     "react-native",
+     "typescript"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Jamie",
+    "role": "Backend developer",
+    "skills": [
+     "supabase",
+     "postgresql",
+     "typescript"
+    ],
+    "hours_per_week": 20.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Deliver a reliable iPad check-in, badge printing, and session room tracking system backed by Supabase for a 3,000-attendee tech conference on April 9, 2027.",
+  "objectives": [
+   "Enable attendee check-in and QR scanning throughput of under 5 seconds per attendee across 10 iPad stations.",
+   "Guarantee 100 percent check-in availability and data integrity during network outages through local offline caching and synchronization.",
+   "Successfully import and validate 3,000 attendee records from the client ticketing platform prior to event deployment.",
+   "Provide real-time session capacity tracking across 6 conference rooms with live dashboard updates reflecting attendance within 3 seconds."
+  ],
+  "success_criteria": [
+   "Check-in transaction cycle including QR scan and print trigger executes in under 5 seconds in rehearsal testing.",
+   "Zero data loss after 200 consecutive offline check-ins followed by network reconnection and sync reconciliation.",
+   "All 3,000 attendee records imported without data corruption or schema errors by April 2, 2027.",
+   "Organizer dashboard accurately displays concurrent headcounts within 98 percent of manual physical counts during staging.",
+   "Formal User Acceptance Testing sign-off obtained from the client by April 7, 2027."
+  ],
+  "stakeholders": [
+   "Conference Executive Sponsor (Client & Budget Owner)",
+   "Event Operations Director (Primary Product Owner)",
+   "Alex (Lead Mobile Developer - React Native & iPad Implementation)",
+   "Jamie (Lead Backend Developer - Supabase, PostgreSQL & API Integrations)",
+   "Registration Desk Lead (User Acceptance Testing Representative)"
+  ],
+  "milestones": [
+   {
+    "name": "Architecture & Schema Finalization",
+    "target_date": "2027-03-08",
+    "description": "Complete Supabase relational schema, attendee data models, and local offline database architecture."
+   },
+   {
+    "name": "Core Scanner & Offline Sync Engine",
+    "target_date": "2027-03-17",
+    "description": "Deliver React Native iPad QR scanner with local SQLite caching and bi-directional synchronization."
+   },
+   {
+    "name": "Badge Printing & Ticketing Import",
+    "target_date": "2027-03-24",
+    "description": "Complete thermal printer connectivity integration and automated ticketing platform data ingestion pipeline."
+   },
+   {
+    "name": "Room Capacity & Organizer Dashboard",
+    "target_date": "2027-03-31",
+    "description": "Deliver session room scanning mode and real-time organizer dashboard for capacity monitoring."
+   },
+   {
+    "name": "Dry Run & User Acceptance Testing",
+    "target_date": "2027-04-05",
+    "description": "Perform simulated 3,000-attendee load test, offline cutover drills, and resolve critical defects."
+   },
+   {
+    "name": "Production Release & Handover",
+    "target_date": "2027-04-09",
+    "description": "Deploy final iPad builds, complete database migration, and provide on-site operational runbooks."
+   }
+  ],
+  "budget_summary": "Total $25,000 allocated as: Mobile Engineering (Alex, 240 hrs at $55/hr) $13,200; Backend Engineering (Jamie, 120 hrs at $65/hr) $7,800; Cloud Infrastructure and Licensing (Supabase Pro, printer SDK, hosting) $1,000; Hardware Testing and Supplies (printer rentals, badge media) $1,000; Contingency Buffer $2,000.",
+  "assumptions": [
+   "The client will supply compatible thermal badge printers and network connectivity specifications by March 8, 2027.",
+   "Dedicated 10th-generation or newer iPads running iPadOS 16 or newer will be provided for deployment.",
+   "Ticketing export data structure or API credentials will be supplied in final format by March 12, 2027.",
+   "On-site event staff will receive standard training using prepared runbooks before doors open."
+  ],
+  "constraints": [
+   "Hard delivery cutoff of April 9, 2027 due to fixed conference event dates.",
+   "Strict budget limit of $25,000 with zero room for financial overruns.",
+   "Team capacity strictly limited to 40 hours per week for Alex and 20 hours per week for Jamie.",
+   "Platform scope is constrained to iPadOS tablet views; mobile phone formats are not supported."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "React Native iPad application supporting QR badge scanning and attendee name search.",
+   "Local data persistence and offline check-in queuing with automatic background sync upon network reconnection.",
+   "Direct integration with venue thermal badge printers via AirPrint or network TCP/IP socket.",
+   "Supabase database schema, row-level security policies, and secure API endpoints.",
+   "Ticketing platform attendee data import pipeline supporting standard CSV and REST API sync.",
+   "Room capacity tracking scanner mode enforcing max attendee thresholds with visual warnings.",
+   "Web-based organizer dashboard displaying aggregate check-ins, hourly arrival rates, and room counts."
+  ],
+  "out_of_scope": [
+   "Attendee-facing public mobile applications for iOS or Android.",
+   "On-site ticketing sales, payment processing, or new attendee ticket purchases.",
+   "Procurement, physical setup, mounting, or leasing of iPad kiosks, stands, or venue networking gear.",
+   "Multi-event multi-tenant SaaS architecture for unrelated events.",
+   "RFID, NFC wristband scanning, or facial recognition check-in modalities."
+  ],
+  "deliverables": [
+   "Compiled React Native iPad check-in application distributed via Apple TestFlight or MDM.",
+   "Deployed Supabase production database instance containing schemas, security policies, and functions.",
+   "Organizer web dashboard accessible via authenticated production URL.",
+   "Ticketing import scripts with schema mapping validation rules.",
+   "On-site operational runbook and troubleshooting manual for registration desk volunteers.",
+   "Source code repositories containing full test suites and deployment documentation."
+  ],
+  "acceptance_criteria": [
+   "Scanning a valid attendee QR code on an iPad registers check-in and triggers badge printing within 5 seconds.",
+   "Simulated network disruption demonstrates continuous check-in capability with zero duplicate records once reconnected.",
+   "A full batch of 3,000 sample attendee records imports with zero validation failures or data loss.",
+   "Session tracking scanner displays clear visual alerts when room attendance reaches 90 percent and 100 percent of configured capacity.",
+   "Client executes and formally signs off on all predefined UAT test cases by April 7, 2027."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management & Operations",
+   "description": "Project governance, technical coordination, and operational readiness documentation.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Architecture & Data Contracts Definition",
+     "description": "Establish technical specifications, data contracts, and project milestones with stakeholders.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "typescript",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Volunteer Runbook & Operational Procedures",
+     "description": "Create operational manual and troubleshooting procedures for front-desk conference volunteers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 0.5,
+      "likely": 1.0,
+      "pessimistic": 1.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "6.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Backend Infrastructure & Ingestion",
+   "description": "Supabase database, ticketing platform data ingestion, and synchronization APIs.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "Database Schema & RLS Policies",
+     "description": "Design PostgreSQL tables, indexes, and row-level security policies for attendees and logs.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "2.2",
+     "name": "Ticketing Data Import Pipeline",
+     "description": "Build automated CSV and REST ingestion pipelines with validation and deduplication rules.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.3",
+     "name": "Sync Reconciliation Functions",
+     "description": "Implement Supabase RPC functions to resolve timestamp-based sync conflicts idempotently.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Live Capacity Aggregations",
+     "description": "Create optimized database views and aggregation functions for live attendance metrics.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "postgresql",
+     "depends_on": [
+      "2.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "iPad Check-in Application",
+   "description": "Offline-capable React Native iPad application for attendee check-in and scanning.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "App Shell & Local SQLite Cache",
+     "description": "Initialize iPad React Native project with local SQLite database schema and migrations.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "QR Scanner & Attendee Search UI",
+     "description": "Implement low-latency camera barcode scanning and fast fuzzy attendee name search.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "Offline Sync Engine & Queue",
+     "description": "Build background sync engine that pushes queued scans when connection is restored.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "2.3",
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Session Room Capacity Scanner",
+     "description": "Develop session room scanner mode displaying occupancy counts and overcapacity alerts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "3.2",
+      "3.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Badge Printing Integration",
+   "description": "Direct thermal printer connectivity and badge generation workflows.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Thermal Printer Protocol Drivers",
+     "description": "Integrate native TCP and AirPrint communication drivers for venue thermal printers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.5,
+      "pessimistic": 4.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Badge Layout & Spooling Service",
+     "description": "Design print templates and queue management for rapid on-demand badge generation.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "4.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Organizer Live Dashboard",
+   "description": "Web interface for real-time check-in stats and room capacity monitoring.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Dashboard Web Interface",
+     "description": "Build web dashboard displaying check-in velocity, room headcounts, and system health.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.5,
+      "pessimistic": 3.5
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Real-Time Occupancy Alerts",
+     "description": "Configure Supabase real-time channels to push occupancy threshold alerts to organizers.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "5.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Testing, Deployment & Handover",
+   "description": "End-to-end rehearsal, stress testing, MDM rollout, and client acceptance.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Offline Cutover Simulation Testing",
+     "description": "Execute end-to-end rehearsal simulating Wi-Fi failure and bulk offline reconciliation.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.5,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "typescript",
+     "depends_on": [
+      "3.3",
+      "3.4",
+      "4.2"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Backend Load & Data Dry Run",
+     "description": "Simulate 3,000 attendee check-in load to verify backend throughput and stability.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.5
+     },
+     "skill": "supabase",
+     "depends_on": [
+      "2.2",
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "MDM Rollout & TestFlight Staging",
+     "description": "Configure Apple MDM profiles and package signed production TestFlight iPad builds.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.5,
+      "pessimistic": 2.0
+     },
+     "skill": "react-native",
+     "depends_on": [
+      "6.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Architecture & Data Contracts Definition",
+   "duration_days": 1.5,
+   "depends_on": [],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-02",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-02",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Volunteer Runbook & Operational Procedures",
+   "duration_days": 1.0,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-04-02",
+   "early_finish": "2027-04-02",
+   "late_start": "2027-04-09",
+   "late_finish": "2027-04-12",
+   "total_float": 5.5,
+   "baseline_start": "2027-04-02",
+   "baseline_finish": "2027-04-02",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "Database Schema & RLS Policies",
+   "duration_days": 2.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-02",
+   "late_finish": "2027-03-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "Ticketing Data Import Pipeline",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.4"
+   ],
+   "early_start": "2027-03-25",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-04-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-25",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "Sync Reconciliation Functions",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-09",
+   "early_finish": "2027-03-16",
+   "late_start": "2027-03-09",
+   "late_finish": "2027-03-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-09",
+   "baseline_finish": "2027-03-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Live Capacity Aggregations",
+   "duration_days": 1.5,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "postgresql",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.2"
+   ],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-25",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "App Shell & Local SQLite Cache",
+   "duration_days": 2.5,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-02",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-08",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-02",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "QR Scanner & Attendee Search UI",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-05",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-08",
+   "late_finish": "2027-03-11",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-05",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "Offline Sync Engine & Queue",
+   "duration_days": 3.5,
+   "depends_on": [
+    "2.3",
+    "3.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.1"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-03-22",
+   "late_finish": "2027-03-25",
+   "total_float": 3.5,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Session Room Capacity Scanner",
+   "duration_days": 2.5,
+   "depends_on": [
+    "3.2",
+    "3.3"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-22",
+   "early_finish": "2027-03-24",
+   "late_start": "2027-03-25",
+   "late_finish": "2027-03-29",
+   "total_float": 3.5,
+   "baseline_start": "2027-03-22",
+   "baseline_finish": "2027-03-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Thermal Printer Protocol Drivers",
+   "duration_days": 3.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.2"
+   ],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-03-11",
+   "late_finish": "2027-03-16",
+   "total_float": 1.5,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Badge Layout & Spooling Service",
+   "duration_days": 2.0,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "typescript",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.3"
+   ],
+   "early_start": "2027-03-16",
+   "early_finish": "2027-03-22",
+   "late_start": "2027-03-16",
+   "late_finish": "2027-03-22",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-16",
+   "baseline_finish": "2027-03-22",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Dashboard Web Interface",
+   "duration_days": 2.5,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.1"
+   ],
+   "early_start": "2027-03-29",
+   "early_finish": "2027-03-31",
+   "late_start": "2027-04-05",
+   "late_finish": "2027-04-07",
+   "total_float": 5.0,
+   "baseline_start": "2027-03-29",
+   "baseline_finish": "2027-03-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Real-Time Occupancy Alerts",
+   "duration_days": 1.5,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.2"
+   ],
+   "early_start": "2027-04-07",
+   "early_finish": "2027-04-12",
+   "late_start": "2027-04-07",
+   "late_finish": "2027-04-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-07",
+   "baseline_finish": "2027-04-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Offline Cutover Simulation Testing",
+   "duration_days": 2.5,
+   "depends_on": [
+    "3.3",
+    "3.4",
+    "4.2"
+   ],
+   "skill": "typescript",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-24",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-30",
+   "late_finish": "2027-04-01",
+   "total_float": 3.5,
+   "baseline_start": "2027-03-24",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Backend Load & Data Dry Run",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.2",
+    "6.1"
+   ],
+   "skill": "supabase",
+   "assignee": "Jamie",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-01",
+   "early_finish": "2027-04-07",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-07",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-01",
+   "baseline_finish": "2027-04-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "MDM Rollout & TestFlight Staging",
+   "duration_days": 1.5,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "react-native",
+   "assignee": "Alex",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.1"
+   ],
+   "early_start": "2027-03-31",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-09",
+   "total_float": 5.5,
+   "baseline_start": "2027-03-31",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:49:51.002096",
+  "start": "2027-03-01",
+  "finish": "2027-04-12",
+  "duration_workdays": 30.5,
+  "critical_path": [
+   "1.1",
+   "2.1",
+   "2.3",
+   "4.2",
+   "2.4",
+   "2.2",
+   "6.2",
+   "5.2"
+  ],
+  "overrun_workdays": 0.5,
+  "status_date": null,
+  "baseline_finish": "2027-04-12",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:49:50.997590",
+ "updated_at": "2026-11-23T13:49:50.997629"
+}

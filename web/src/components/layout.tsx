@@ -23,7 +23,7 @@ export const NAV = [
   { id: "reports", label: "Reports", icon: FileText },
   { id: "plan", label: "Plan", icon: ListTree },
   { id: "assistant", label: "Assistant", icon: BotMessageSquare },
-  { id: "architecture", label: "Architecture", icon: Network },
+  { id: "design", label: "System design", icon: Network },
 ];
 
 function useDarkMode() {
