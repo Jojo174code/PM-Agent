@@ -93,3 +93,16 @@ def test_plan_job(client, project_input, monkeypatch):
 
 def test_no_emoji():
     assert api.no_emoji("**Overall:** 🔴 RED ✅ done ⚠️ note → next") == "**Overall:** RED done note → next"
+
+
+def test_dist_file_stays_inside_build(tmp_path):
+    root = tmp_path / "dist"
+    (root / "assets").mkdir(parents=True)
+    (root / "favicon.svg").write_text("<svg/>")
+    (root / "assets" / "app.js").write_text("js")
+    (tmp_path / ".env").write_text("OPENROUTER_API_KEY=secret")
+
+    assert api.dist_file(root, "favicon.svg") == (root / "favicon.svg").resolve()
+    assert api.dist_file(root, "assets/app.js") == (root / "assets" / "app.js").resolve()
+    for bad in ["../.env", "assets/../../.env", str(tmp_path / ".env"), "", "assets", "missing.js"]:
+        assert api.dist_file(root, bad) is None, bad

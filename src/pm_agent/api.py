@@ -365,13 +365,24 @@ def chat(pid: str, body: ChatIn) -> dict[str, Any]:
 # ---------------------------------------------------------------- frontend
 
 DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
+
+
+def dist_file(root: Path, path: str) -> Path | None:
+    """The file under root that path names, or None if it is missing or outside root
+    (e.g. ../.env), so the SPA fallback can never serve files beyond the build."""
+    if not path:
+        return None
+    root = root.resolve()
+    f = (root / path).resolve()
+    return f if f.is_relative_to(root) and f.is_file() else None
+
+
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
-        f = DIST / path
-        if path and f.is_file():
+        if f := dist_file(DIST, path):
             return FileResponse(f)
         # index.html must not be cached, or browsers keep loading an old build
         return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
