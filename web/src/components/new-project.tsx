@@ -49,13 +49,22 @@ export function NewProjectDialog({ open, onOpenChange }: { open: boolean; onOpen
       const members = team.filter((m) => m.name.trim()).map((m) => ({
         name: m.name.trim(), role: m.role, hours_per_week: Number(m.hours_per_week) || 40,
         skills: m.skillsText.split(",").map((s) => s.trim()).filter(Boolean) }));
-      const r = await api.createProject({ ...form, budget: Number(form.budget), team: members });
+      const r = await api.createProject({ ...form, name: form.name.trim(), description: form.description.trim(),
+        budget: Number(form.budget), team: members });
       setElapsed(0); setJob(r.job_id);
     } catch (e) { setError((e as Error).message); }
   };
 
   const step = Math.min(STEPS.length - 1, Math.floor(elapsed / 25));
-  const valid = form.name.trim() && form.description.trim().length > 20 && team.some((m) => m.name.trim());
+  // Native date inputs accept partial years (typing "6" gives 0006-...), so check
+  // the dates here rather than letting the server reject them.
+  const year = (d: string) => Number(d.slice(0, 4));
+  const dateProblem = !form.start_date || !form.end_date ? "Pick a start date and a deadline."
+    : year(form.start_date) < 2000 || year(form.start_date) > 2100 ? `Start year ${year(form.start_date)} looks wrong.`
+    : year(form.end_date) < 2000 || year(form.end_date) > 2100 ? `Deadline year ${year(form.end_date)} looks wrong.`
+    : form.end_date <= form.start_date ? "The deadline must be after the start date."
+    : null;
+  const valid = form.name.trim() && form.description.trim().length > 20 && team.some((m) => m.name.trim()) && !dateProblem;
 
   return (
     <Dialog open={open} onOpenChange={(o) => !job && onOpenChange(o)}>
@@ -81,10 +90,11 @@ export function NewProjectDialog({ open, onOpenChange }: { open: boolean; onOpen
               <div className="space-y-1.5"><Label>Budget (USD)</Label>
                 <Input type="number" value={form.budget} onChange={(e) => setForm({ ...form, budget: Number(e.target.value) })} /></div>
               <div className="space-y-1.5"><Label>Start</Label>
-                <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} /></div>
+                <Input type="date" min="2000-01-01" max="2100-12-31" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} /></div>
               <div className="space-y-1.5"><Label>Deadline</Label>
-                <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} /></div>
+                <Input type="date" min={form.start_date || "2000-01-01"} max="2100-12-31" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} /></div>
             </div>
+            {dateProblem && <div className="-mt-2 text-xs text-destructive">{dateProblem}</div>}
             <div className="space-y-2">
               <Label>Team</Label>
               {team.map((m, i) => (

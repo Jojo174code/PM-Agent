@@ -44,6 +44,14 @@ export interface Charter {
   budget_summary: string; assumptions: string[]; constraints: string[];
 }
 export interface Scope { in_scope: string[]; out_of_scope: string[]; deliverables: string[]; acceptance_criteria: string[] }
+export interface DesignComponent {
+  id: string; name: string; tech: string; responsibility: string; wbs_ids: string[];
+  kind: "client" | "edge" | "service" | "worker" | "database" | "cache" | "queue" | "storage" | "external";
+}
+export interface DesignConnection { source: string; target: string; label: string }
+export interface SystemDesign {
+  summary: string; components: DesignComponent[]; connections: DesignConnection[]; model: string; created_at: string;
+}
 export interface Dashboard {
   id: string; name: string; as_of: string; input: ProjectInput;
   schedule: {
@@ -56,6 +64,7 @@ export interface Dashboard {
   branches: { id: string; name: string }[]; tasks: Task[]; team: TeamMember[];
   utilization: { weeks: string[]; rows: Record<string, number[]> };
   risks: Risk[]; reports: ReportMeta[]; charter: Charter | null; scope: Scope | null; wbs: WbsNode[];
+  design: SystemDesign | null;
 }
 export interface ProjectListItem {
   id: string; name: string; updated_at: string; start: string; end: string; tasks: number;
@@ -70,6 +79,17 @@ export interface Report { as_of: string; rag: Rag; markdown: string; model: stri
 
 export class ApiError extends Error {}
 
+/** FastAPI 422 details -> readable sentences, e.g. "Team 1 hours per week: ...". */
+function formatValidation(detail: unknown): string {
+  if (!Array.isArray(detail)) return JSON.stringify(detail);
+  return detail.map((d: { loc?: (string | number)[]; msg?: string }) => {
+    const where = (d.loc ?? []).filter((x) => x !== "body" && x !== "input")
+      .map((x) => (typeof x === "number" ? String(x + 1) : x.replace(/_/g, " "))).join(" ");
+    const msg = (d.msg ?? "invalid value").replace(/^Value error, /, "").replace(/_/g, " ");
+    return where ? `${where[0].toUpperCase()}${where.slice(1)}: ${msg}` : msg[0].toUpperCase() + msg.slice(1);
+  }).join(" · ");
+}
+
 async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
   const r = await fetch(url, {
     method,
@@ -80,7 +100,7 @@ async function req<T>(method: string, url: string, body?: unknown): Promise<T> {
     let detail = r.statusText;
     try {
       const j = await r.json();
-      detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+      detail = typeof j.detail === "string" ? j.detail : formatValidation(j.detail);
     } catch { /* not JSON */ }
     throw new ApiError(detail);
   }
@@ -102,6 +122,7 @@ export const api = {
     req<Record<string, number>>("POST", `/api/projects/${id}/risks/assess`, { as_of: asOf, refresh }),
   createReport: (id: string, asOf: string) => req<Report>("POST", `/api/projects/${id}/reports`, { as_of: asOf }),
   report: (id: string, asOf: string) => req<Report>("GET", `/api/projects/${id}/reports/${asOf}`),
+  design: (id: string) => req<SystemDesign>("POST", `/api/projects/${id}/design`, {}),
   chat: (id: string, sessionId: string, message: string, asOf: string) =>
     req<{ answer: string; actions: string[] }>("POST", `/api/projects/${id}/chat`,
       { session_id: sessionId, message, as_of: asOf }),

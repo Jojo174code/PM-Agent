@@ -1,0 +1,31 @@
+{
+ "executive_summary": "The project remains at overall red status as of 2027-02-22, tracking at 27.6% complete against a planned 33.4% with an SPI of 0.83. The forecast finish of 2027-06-09 is 27.17 working days past the required 2027-04-30 deadline, with a schedule variance of -13.2 person-days. The primary risk is that 12 critical-path tasks are slipping past baseline, pushing key milestones including Alpha and Feature complete past target dates. To address this, the project team is conducting an SPI root-cause review by 2027-02-26 and requesting sponsor approval to descope select features to safeguard the deadline.",
+ "accomplishments": [
+  "Completed 2.2.3 Design system and hi-fi mockups [Dev] on 2027-02-19.",
+  "Completed 3.1.2 CI/CD pipeline [Ana] on 2027-02-18, completing milestone 'Backend foundation on staging'.",
+  "Completed 3.2.3 Users, roles and authorization [Chloe] on 2027-02-15.",
+  "Completed 3.3.1 Device token registration and preferences API [Chloe] on 2027-02-19.",
+  "Completed 4.1.4 SSO login flow [Ben] on 2027-02-16.",
+  "Advanced 3.2.6 Organizer API: event management, attendee lists and CSV export [Ana] to 40% completion."
+ ],
+ "issues": [
+  "Schedule finishes after the deadline: Forecast finish 2027-06-09 is 27.17 working days past the 2027-04-30 deadline.",
+  "Critical-path tasks are slipping: 12 critical tasks are forecast late, including 1.3.1 (2027-06-09 vs baseline 2027-06-03), 5.1.1 (2027-03-01 vs baseline 2027-02-24), and 5.1.2 (2027-03-11 vs baseline 2027-03-05).",
+  "Overdue work: 3.2.5 RSVP API [Ana] is 0% done against a baseline finish of 2027-02-19, and 3.2.6 Organizer API [Ana] is 40% done against a baseline finish of 2027-02-16.",
+  "Milestone delays: 'Alpha: core user flows' is forecast for 2027-03-11 against target 2027-03-05, and 'Feature complete' is forecast for 2027-04-05 against target 2027-03-26.",
+  "Performance behind plan: SPI is 0.83, earning 62.2 of 75.4 planned person-days."
+ ],
+ "decisions_needed": [
+  "Approve a descoped MVP to meet the 2027-04-30 deadline by deferring CSV export, notification preferences, and advanced search filters to a post-launch release, and reducing the manual regression matrix to 2 devices per platform.",
+  "If descoping is not approved, decide on moving the 2027-04-30 launch deadline or proceeding with a limited-scope soft launch."
+ ],
+ "next_steps": [
+  "3.2.6 Organizer API: event management, attendee lists and CSV export [Ana], finish forecast 2027-02-23.",
+  "4.1.2 Shared UI components and theming [Ben], scheduled 2027-02-22 to 2027-02-25.",
+  "5.1.1 Dashboard setup, SSO login and organizer role [Chloe], scheduled 2027-02-22 to 2027-03-01.",
+  "6.1.1 Test plan and test cases [Dev], scheduled 2027-02-22 to 2027-03-01.",
+  "3.2.5 RSVP API [Ana], scheduled 2027-02-23 to 2027-02-26.",
+  "3.4.1 Moderation workflow API [Ana], scheduled 2027-02-26 to 2027-03-05.",
+  "4.2.1 Event feed, search and category filters [Ben], scheduled 2027-02-26 to 2027-03-05."
+ ]
+}

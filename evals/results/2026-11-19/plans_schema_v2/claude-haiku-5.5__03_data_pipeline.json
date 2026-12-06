@@ -1,0 +1,1942 @@
+{
+ "id": "bd60f4f8",
+ "input": {
+  "name": "Sales Analytics Pipeline",
+  "description": "Batch data pipeline that ingests daily sales exports from three regional ERP systems (CSV over SFTP and one REST API), validates and deduplicates records, loads a Snowflake warehouse with a star schema, and publishes dbt models for finance dashboards in Looker. Airflow orchestration on AWS MWAA, data quality alerts to Slack.",
+  "budget": 70000.0,
+  "start_date": "2027-03-01",
+  "end_date": "2027-06-11",
+  "team": [
+   {
+    "name": "Kim",
+    "role": "Data engineer",
+    "skills": [
+     "python",
+     "sql",
+     "airflow",
+     "aws"
+    ],
+    "hours_per_week": 40.0
+   },
+   {
+    "name": "Omar",
+    "role": "Analytics engineer",
+    "skills": [
+     "sql",
+     "dbt",
+     "looker"
+    ],
+    "hours_per_week": 40.0
+   }
+  ],
+  "holidays": []
+ },
+ "charter": {
+  "purpose": "Replace the manual monthly consolidation of regional ERP sales exports with an automated daily batch pipeline that loads a validated, deduplicated star schema in Snowflake and publishes dbt models feeding Looker finance dashboards.",
+  "objectives": [
+   "Ingest daily sales exports from three regional ERP systems (CSV over SFTP for two regions, REST API for one) with 100% of scheduled daily files or API pulls landing in the raw zone or raising an alert within 60 minutes of the scheduled window.",
+   "Validate and deduplicate records so that the curated sales fact table contains zero duplicate order line keys and every rejected record is written to a quarantine table with a reason code.",
+   "Load a Snowflake star schema (fact_sales plus conformed date, region, product, customer and currency dimensions) and publish dbt models that pass 100% of their schema and data tests before each production run.",
+   "Deliver three Looker finance dashboards (revenue by region, daily sales reconciliation, and quarterly close view) sourced only from dbt-published models.",
+   "Send data quality alerts to a dedicated Slack channel within 5 minutes of a failed validation check, and document the on-call runbook for each alert type."
+  ],
+  "success_criteria": [
+   "Pipeline runs end to end for 10 consecutive business days in staging with no unhandled failures before production cutover on 2027-06-10.",
+   "Row-count reconciliation between source exports and the Snowflake raw layer is exact (0 unexplained variance) for at least 20 sampled days.",
+   "Deduplication test suite passes with 0 duplicate natural keys in fact_sales for the full historical backfill of the last 12 months.",
+   "All dbt tests (not null, unique, relationships, accepted values, and custom revenue reconciliation tests) pass with 0 errors in the production run.",
+   "Finance sign-off on the three Looker dashboards by 2027-05-28, with reconciled totals within 0.1% of the source ERP month-end reports for the prior closed month.",
+   "Slack alert fires within 5 minutes in at least 3 of 3 injected failure tests (missing file, schema drift, duplicate spike) during UAT.",
+   "Airflow DAG success rate of at least 95% over the final 10 business days of staging, with daily SLA of publish by 06:00 local time."
+  ],
+  "stakeholders": [
+   "Finance Controller (executive sponsor and client, owns budget approval and acceptance)",
+   "Finance Analytics Lead (product owner for dashboards and business rules)",
+   "Kim, Data Engineer (ingestion, Airflow on MWAA, Snowflake loading, validation and alerting)",
+   "Omar, Analytics Engineer (dbt models, star schema modelling, Looker dashboards)",
+   "Regional ERP System Owners for the three regions (export format, SFTP credentials, REST API access)",
+   "IT Infrastructure and Security Lead (AWS accounts, IAM, SFTP hosting, network access, secrets management)",
+   "Data Platform Administrator (Snowflake account, roles, warehouse sizing and cost monitoring)",
+   "Regional Finance Analysts (dashboard end users and UAT testers)",
+   "Slack data quality channel operators (receive and triage alerts after go-live)"
+  ],
+  "milestones": [
+   {
+    "name": "Discovery and source contracts signed off",
+    "target_date": "2027-03-19",
+    "description": "Confirm export schemas, file naming, SFTP paths, REST API auth and rate limits for all three ERPs; agree the dedup key and reject rules with Finance Analytics Lead."
+   },
+   {
+    "name": "Ingestion DAGs running in development",
+    "target_date": "2027-04-09",
+    "description": "Airflow DAGs on MWAA dev environment pull SFTP files and REST data into the Snowflake raw schema with file-level audit logging."
+   },
+   {
+    "name": "Validation, deduplication and Slack alerting in staging",
+    "target_date": "2027-04-30",
+    "description": "Validation rules, quarantine tables, dedup logic and Slack alerts deployed to staging and exercised with injected failures."
+   },
+   {
+    "name": "Star schema and dbt models passing tests",
+    "target_date": "2027-05-14",
+    "description": "Snowflake star schema loaded from curated layer with full 12-month backfill; all dbt models and tests green in CI."
+   },
+   {
+    "name": "Looker dashboards accepted in UAT",
+    "target_date": "2027-05-28",
+    "description": "Three finance dashboards built on dbt-published models, reconciled to ERP month-end reports and signed off by the Finance Analytics Lead."
+   },
+   {
+    "name": "Production launch and handover",
+    "target_date": "2027-06-10",
+    "description": "Production DAG schedules enabled, runbooks and dbt documentation handed to Finance IT operations, and 5-day hypercare completed."
+   }
+  ],
+  "budget_summary": "Total budget 70000 USD: Labor 52000 USD (Kim and Omar, 15 weeks at 40 h/week, including 2 weeks of buffer and review time); Infrastructure 8000 USD (AWS MWAA environments, S3, Snowflake compute and storage for dev, staging and production over the project period); Tools 2000 USD (Looker developer seats, dbt Cloud or CI runner licences, monitoring add-ons); Contingency 8000 USD (approximately 11 percent, held by the Finance Controller and released only through change control). Sum: 52000 + 8000 + 2000 + 8000 = 70000 USD.",
+  "assumptions": [
+   "Each regional ERP can produce a daily export file or API response by a fixed cutoff time, and the cutoff is the same across regions or documented per region.",
+   "SFTP hosting and REST API credentials for all three ERPs are provided by the regional ERP owners by 2027-03-12 so ingestion work is not blocked.",
+   "Snowflake account, AWS accounts and MWAA environments are provisioned by the Data Platform Administrator before 2027-03-15.",
+   "Finance Analytics Lead is available for at least 2 hours per week for rule decisions and UAT between March and June 2027.",
+   "The historical 12-month backfill fits within the existing Snowflake storage allocation and can be loaded within one weekend window.",
+   "Currency conversion uses the rate table already maintained by Finance; the pipeline does not source FX rates from an external provider.",
+   "Looker developer seats are available for Omar's use from the first week of the project."
+  ],
+  "constraints": [
+   "Fixed end date of 2027-06-11 (75 working days) with a fixed team of two people at 40 h/week each.",
+   "Labor budget is capped at 52000 USD; any scope beyond the agreed three ERP sources and three dashboards requires a change request.",
+   "Batch-only processing: no streaming or intraday refresh is in scope, and the daily publish must complete by 06:00 local time.",
+   "Data must remain in the approved AWS region and Snowflake account; no copies in personal or unmanaged storage.",
+   "Kim and Omar have no dedicated QA resource, so testing relies on automated dbt and pytest suites plus two-person peer code review.",
+   "Production deployment is permitted only in the agreed release window and requires sign-off from IT Infrastructure and Security Lead."
+  ]
+ },
+ "scope": {
+  "in_scope": [
+   "Ingestion of daily CSV exports from two regional ERPs via SFTP using Airflow sensors on AWS MWAA.",
+   "Ingestion of daily sales data from the third regional ERP via its REST API with pagination, retry and token refresh.",
+   "Schema checks, required-field and referential validation, and quarantine of rejected rows with reason codes.",
+   "Deduplication of sales order lines using the natural key agreed in discovery, with a rule for late corrections.",
+   "Raw, staging and curated Snowflake schemas with a star schema: fact_sales plus date, region, product, customer and currency dimensions.",
+   "dbt project with staging, intermediate and mart models, schema tests, custom revenue reconciliation tests, and generated documentation.",
+   "Three Looker dashboards: revenue by region, daily sales reconciliation to source row counts, and quarterly close view.",
+   "Slack alerts for missing files, schema drift, failed validation thresholds, duplicate spikes and DAG failures.",
+   "Infrastructure-as-code or scripted setup for the MWAA DAG configuration, Snowflake objects and IAM roles for dev, staging and production.",
+   "Historical backfill of 12 months of sales data from the three ERPs.",
+   "Runbooks, data dictionary for the star schema, and a 5-day hypercare period after production launch."
+  ],
+  "out_of_scope": [
+   "Real-time or streaming ingestion; intraday refreshes are not included.",
+   "Sourcing or maintaining the ERP exports, changing ERP configuration, or building any ERP-side export jobs.",
+   "Ingestion of data from ERP modules other than sales (for example inventory, procurement, or general ledger journals).",
+   "Data history older than 12 months before the backfill window, unless requested via change control.",
+   "Forecasting, machine learning models, or predictive analytics on sales data.",
+   "Dashboards or reports beyond the three agreed Looker dashboards, including mobile layouts, embedded reports, and scheduled PDF distribution.",
+   "Connecting the warehouse to other BI tools such as Power BI or Tableau.",
+   "Master data management, customer or product deduplication across regions, and correction of source-system master data.",
+   "FX rate sourcing or maintenance; the Finance rate table is consumed as provided.",
+   "Ongoing support, on-call rotation, or SLA-backed operations after the 5-day hypercare period.",
+   "Access provisioning for end users beyond the Looker roles defined for the pilot finance group.",
+   "Penetration testing, formal SOC 2 or audit evidence packages, and disaster recovery testing beyond documented procedures."
+  ],
+  "deliverables": [
+   "Airflow DAG code and MWAA configuration for ingestion, validation, load, and dbt run orchestration, stored in the agreed Git repository.",
+   "Python ingestion and validation modules with unit tests and pytest coverage reports for validation logic.",
+   "Snowflake DDL and load scripts for raw, staging and curated schemas, including roles and grants.",
+   "dbt project with staging, intermediate and mart models, tests, and generated documentation site.",
+   "Three published Looker dashboards and their dbt model dependencies documented in the repository.",
+   "Slack alert configuration and alert catalogue describing each check, threshold and owner.",
+   "Operations runbook covering daily monitoring, failure triage, reprocessing a day, and backfill procedure.",
+   "Star schema data dictionary and data lineage diagram from source to dashboard.",
+   "Deployment and rollback procedure for dev, staging and production, with recorded release sign-off."
+  ],
+  "acceptance_criteria": [
+   "Client demonstrates an end-to-end daily run in staging from SFTP and REST source to Looker, witnessed by the Finance Analytics Lead.",
+   "Finance Analytics Lead signs off the reconciliation report showing Snowflake totals within 0.1% of ERP month-end totals for the last closed month.",
+   "Automated test suite (dbt tests and pytest) runs green in CI on the final release commit, and the report is attached to the acceptance record.",
+   "Injected failure test log shows Slack alerts received within 5 minutes for missing file, schema drift and duplicate spike scenarios.",
+   "Runbook is reviewed and walked through with the Finance IT operations contact, who confirms they can perform reprocessing from the runbook alone.",
+   "Production DAGs complete for 5 consecutive business days during hypercare with publish before 06:00 local time on each day, recorded in the release log."
+  ]
+ },
+ "wbs": [
+  {
+   "id": "1",
+   "name": "Project Management",
+   "description": "Planning, governance, steering and change control for the project.",
+   "children": [
+    {
+     "id": "1.1",
+     "name": "Project planning and governance",
+     "description": "Create plan, RAID log, budget tracking and team cadence.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": []
+    },
+    {
+     "id": "1.2",
+     "name": "Status reporting and sponsor steering",
+     "description": "Weekly status reports and steering meetings with the Finance Controller.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.1"
+     ]
+    },
+    {
+     "id": "1.3",
+     "name": "Change control and UAT coordination",
+     "description": "Manage change requests and coordinate UAT scheduling with finance analysts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "1.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "2",
+   "name": "Discovery and Source Contracts",
+   "description": "Confirm source formats, access and the dedup and reject rules.",
+   "children": [
+    {
+     "id": "2.1",
+     "name": "ERP export schema analysis",
+     "description": "Profile export schemas, file naming and cutoffs for all three ERPs.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "sql",
+     "depends_on": []
+    },
+    {
+     "id": "2.2",
+     "name": "SFTP and REST API access review",
+     "description": "Confirm SFTP paths, REST auth, rate limits and credential handover.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "aws",
+     "depends_on": []
+    },
+    {
+     "id": "2.3",
+     "name": "Dedup key and reject rule agreement",
+     "description": "Agree natural key, late correction rule and reject codes with Finance.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "2.1"
+     ]
+    },
+    {
+     "id": "2.4",
+     "name": "Source contract sign-off",
+     "description": "Document and obtain sign-off on all three source contracts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "2.1",
+      "2.2",
+      "2.3"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "3",
+   "name": "Ingestion",
+   "description": "Airflow DAGs and extractors that land raw source data in Snowflake.",
+   "children": [
+    {
+     "id": "3.1",
+     "name": "MWAA dev environment and DAG scaffolding",
+     "description": "Provision MWAA dev, repo layout, DAG templates and config.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "3.2",
+     "name": "SFTP sensor and file download DAG",
+     "description": "Airflow sensors and downloaders for the two SFTP regional exports.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.3",
+     "name": "REST API extractor",
+     "description": "Paginated API pull with retry, backoff and token refresh.",
+     "children": [],
+     "estimate": {
+      "optimistic": 4.0,
+      "likely": 6.0,
+      "pessimistic": 9.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "2.4",
+      "3.1"
+     ]
+    },
+    {
+     "id": "3.4",
+     "name": "Raw Snowflake load and file audit log",
+     "description": "Load raw tables and log file-level audit metadata per run.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 5.0,
+      "pessimistic": 7.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.2",
+      "3.3"
+     ]
+    },
+    {
+     "id": "3.5",
+     "name": "Ingestion unit tests and peer review",
+     "description": "Pytest coverage for extractors and loaders plus two-person review.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "4",
+   "name": "Validation, Deduplication and Alerting",
+   "description": "Validation rules, quarantine, dedup logic and Slack alerts.",
+   "children": [
+    {
+     "id": "4.1",
+     "name": "Schema check and drift detection",
+     "description": "Detect missing files, schema drift and column mismatches per source.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "3.4"
+     ]
+    },
+    {
+     "id": "4.2",
+     "name": "Required-field and referential validation",
+     "description": "Implement required-field, referential and threshold validation rules.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.1"
+     ]
+    },
+    {
+     "id": "4.3",
+     "name": "Quarantine tables and reason codes",
+     "description": "Create quarantine tables and write rejected rows with reason codes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "4.2"
+     ]
+    },
+    {
+     "id": "4.4",
+     "name": "Deduplication logic with late corrections",
+     "description": "Implement natural-key dedup and late-correction handling in staging.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.2"
+     ]
+    },
+    {
+     "id": "4.5",
+     "name": "Slack alert integration and thresholds",
+     "description": "Route failed checks and duplicate spikes to Slack within 5 minutes.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.1",
+      "4.2"
+     ]
+    },
+    {
+     "id": "4.6",
+     "name": "Validation and dedup pytest suite",
+     "description": "Unit tests and coverage report for validation and dedup logic.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.3",
+      "4.4"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "5",
+   "name": "Snowflake Star Schema and dbt",
+   "description": "Warehouse objects, star schema, dbt models, tests and backfill.",
+   "children": [
+    {
+     "id": "5.1",
+     "name": "Snowflake schemas, roles and grants DDL",
+     "description": "Raw, staging and curated schemas with roles and grants.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "2.4"
+     ]
+    },
+    {
+     "id": "5.2",
+     "name": "Star schema design",
+     "description": "Model fact_sales and date, region, product, customer and currency dimensions.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "2.3"
+     ]
+    },
+    {
+     "id": "5.3",
+     "name": "Curated load scripts",
+     "description": "Load curated star schema tables from staging with idempotent merges.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "5.1",
+      "5.2",
+      "4.4"
+     ]
+    },
+    {
+     "id": "5.4",
+     "name": "dbt project setup and CI",
+     "description": "Initialise dbt project, environments and CI pipeline.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "dbt",
+     "depends_on": [
+      "5.1"
+     ]
+    },
+    {
+     "id": "5.5",
+     "name": "dbt staging and intermediate models",
+     "description": "Build staging and intermediate models on raw and curated sources.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "dbt",
+     "depends_on": [
+      "5.3",
+      "5.4"
+     ]
+    },
+    {
+     "id": "5.6",
+     "name": "dbt mart models",
+     "description": "Build fact and dimension mart models for dashboards.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "dbt",
+     "depends_on": [
+      "5.5"
+     ]
+    },
+    {
+     "id": "5.7",
+     "name": "dbt schema and revenue reconciliation tests",
+     "description": "Not null, unique, relationship, accepted values and revenue tests.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.0
+     },
+     "skill": "dbt",
+     "depends_on": [
+      "5.6"
+     ]
+    },
+    {
+     "id": "5.8",
+     "name": "12-month historical backfill",
+     "description": "Run weekend backfill and reconcile dedup results against sources.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "5.3",
+      "4.4"
+     ]
+    },
+    {
+     "id": "5.9",
+     "name": "dbt documentation and data dictionary",
+     "description": "Generate dbt docs site and write star schema data dictionary.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "dbt",
+     "depends_on": [
+      "5.7"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "6",
+   "name": "Looker Dashboards",
+   "description": "Looker model and the three finance dashboards with reconciliation.",
+   "children": [
+    {
+     "id": "6.1",
+     "name": "Looker model and explores",
+     "description": "Build Looker model and explores on dbt marts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "looker",
+     "depends_on": [
+      "5.6"
+     ]
+    },
+    {
+     "id": "6.2",
+     "name": "Revenue by region dashboard",
+     "description": "Build revenue by region dashboard from dbt-published models.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "looker",
+     "depends_on": [
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.3",
+     "name": "Daily sales reconciliation dashboard",
+     "description": "Build daily reconciliation dashboard against source row counts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "looker",
+     "depends_on": [
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.4",
+     "name": "Quarterly close dashboard",
+     "description": "Build quarterly close view dashboard for finance.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "looker",
+     "depends_on": [
+      "6.1"
+     ]
+    },
+    {
+     "id": "6.5",
+     "name": "Reconciliation to ERP month-end totals",
+     "description": "Reconcile dashboard totals to prior closed month within 0.1%.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "sql",
+     "depends_on": [
+      "6.2",
+      "6.3",
+      "6.4",
+      "5.8"
+     ]
+    },
+    {
+     "id": "6.6",
+     "name": "Looker roles for pilot finance group",
+     "description": "Configure Looker roles and access for the pilot finance users.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 2.0
+     },
+     "skill": "looker",
+     "depends_on": [
+      "6.1"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  },
+  {
+   "id": "7",
+   "name": "Testing, Deployment and Handover",
+   "description": "Staging tests, UAT, runbooks, production release and hypercare.",
+   "children": [
+    {
+     "id": "7.1",
+     "name": "Staging injected failure tests",
+     "description": "Inject missing file, schema drift and duplicate spike to verify alerts.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "4.5",
+      "3.4",
+      "4.4"
+     ]
+    },
+    {
+     "id": "7.2",
+     "name": "Staging 10-day run monitoring",
+     "description": "Monitor 10 consecutive business days of staging runs and fix failures.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "7.1"
+     ]
+    },
+    {
+     "id": "7.3",
+     "name": "UAT support and defect fixes",
+     "description": "Support finance UAT sessions and resolve defects found.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 6.0
+     },
+     "skill": "python",
+     "depends_on": [
+      "6.5",
+      "7.2"
+     ]
+    },
+    {
+     "id": "7.4",
+     "name": "Operations runbook and alert catalogue",
+     "description": "Write runbook covering triage, reprocessing, backfill and alert owners.",
+     "children": [],
+     "estimate": {
+      "optimistic": 3.0,
+      "likely": 4.0,
+      "pessimistic": 5.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "7.1"
+     ]
+    },
+    {
+     "id": "7.5",
+     "name": "IaC and deployment scripts",
+     "description": "Scripted MWAA, Snowflake and IAM setup for dev, staging and production.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 5.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "3.1",
+      "5.1"
+     ]
+    },
+    {
+     "id": "7.6",
+     "name": "Production deployment and release sign-off",
+     "description": "Deploy to production in release window with security sign-off.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 2.0,
+      "pessimistic": 3.0
+     },
+     "skill": "aws",
+     "depends_on": [
+      "7.3",
+      "7.5"
+     ]
+    },
+    {
+     "id": "7.7",
+     "name": "Runbook walkthrough with Finance IT",
+     "description": "Walk Finance IT operations through runbook and reprocessing steps.",
+     "children": [],
+     "estimate": {
+      "optimistic": 1.0,
+      "likely": 1.0,
+      "pessimistic": 2.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "7.4"
+     ]
+    },
+    {
+     "id": "7.8",
+     "name": "Production hypercare",
+     "description": "Five-day hypercare with monitoring and publish-by-06:00 verification.",
+     "children": [],
+     "estimate": {
+      "optimistic": 2.0,
+      "likely": 3.0,
+      "pessimistic": 4.0
+     },
+     "skill": "airflow",
+     "depends_on": [
+      "7.6"
+     ]
+    }
+   ],
+   "estimate": null,
+   "skill": "",
+   "depends_on": []
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.1",
+   "name": "Project planning and governance",
+   "duration_days": 3.0,
+   "depends_on": [],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.5"
+   ],
+   "early_start": "2027-05-17",
+   "early_finish": "2027-05-20",
+   "late_start": "2027-05-18",
+   "late_finish": "2027-05-20",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-17",
+   "baseline_finish": "2027-05-20",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.2",
+   "name": "Status reporting and sponsor steering",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.4"
+   ],
+   "early_start": "2027-05-26",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-27",
+   "late_finish": "2027-05-31",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-26",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "1.3",
+   "name": "Change control and UAT coordination",
+   "duration_days": 3.0,
+   "depends_on": [
+    "1.1"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.2"
+   ],
+   "early_start": "2027-05-31",
+   "early_finish": "2027-06-03",
+   "late_start": "2027-06-01",
+   "late_finish": "2027-06-03",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-31",
+   "baseline_finish": "2027-06-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.1",
+   "name": "ERP export schema analysis",
+   "duration_days": 3.5,
+   "depends_on": [],
+   "skill": "sql",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-01",
+   "early_finish": "2027-03-04",
+   "late_start": "2027-03-01",
+   "late_finish": "2027-03-04",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-01",
+   "baseline_finish": "2027-03-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.2",
+   "name": "SFTP and REST API access review",
+   "duration_days": 3.5,
+   "depends_on": [],
+   "skill": "aws",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "2.1"
+   ],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-04",
+   "late_finish": "2027-03-09",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.3",
+   "name": "Dedup key and reject rule agreement",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.1"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-04",
+   "early_finish": "2027-03-09",
+   "late_start": "2027-03-05",
+   "late_finish": "2027-03-09",
+   "total_float": 0.5,
+   "baseline_start": "2027-03-04",
+   "baseline_finish": "2027-03-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "2.4",
+   "name": "Source contract sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-10",
+   "early_finish": "2027-03-11",
+   "late_start": "2027-03-10",
+   "late_finish": "2027-03-11",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-10",
+   "baseline_finish": "2027-03-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.1",
+   "name": "MWAA dev environment and DAG scaffolding",
+   "duration_days": 4.0,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-03-12",
+   "late_finish": "2027-03-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.2",
+   "name": "SFTP sensor and file download DAG",
+   "duration_days": 4.0,
+   "depends_on": [
+    "3.1"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.3"
+   ],
+   "early_start": "2027-03-26",
+   "early_finish": "2027-04-01",
+   "late_start": "2027-03-26",
+   "late_finish": "2027-04-01",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-26",
+   "baseline_finish": "2027-04-01",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.3",
+   "name": "REST API extractor",
+   "duration_days": 6.5,
+   "depends_on": [
+    "2.4",
+    "3.1"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-18",
+   "early_finish": "2027-03-26",
+   "late_start": "2027-03-18",
+   "late_finish": "2027-03-26",
+   "total_float": 0.0,
+   "baseline_start": "2027-03-18",
+   "baseline_finish": "2027-03-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.4",
+   "name": "Raw Snowflake load and file audit log",
+   "duration_days": 5.0,
+   "depends_on": [
+    "3.2",
+    "3.3"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-01",
+   "early_finish": "2027-04-08",
+   "late_start": "2027-04-01",
+   "late_finish": "2027-04-08",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-01",
+   "baseline_finish": "2027-04-08",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "3.5",
+   "name": "Ingestion unit tests and peer review",
+   "duration_days": 2.5,
+   "depends_on": [
+    "3.4"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.8"
+   ],
+   "early_start": "2027-06-17",
+   "early_finish": "2027-06-21",
+   "late_start": "2027-06-17",
+   "late_finish": "2027-06-21",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-17",
+   "baseline_finish": "2027-06-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.1",
+   "name": "Schema check and drift detection",
+   "duration_days": 3.5,
+   "depends_on": [
+    "3.4"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-08",
+   "early_finish": "2027-04-13",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-13",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-08",
+   "baseline_finish": "2027-04-13",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.2",
+   "name": "Required-field and referential validation",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-14",
+   "early_finish": "2027-04-16",
+   "late_start": "2027-04-14",
+   "late_finish": "2027-04-16",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-14",
+   "baseline_finish": "2027-04-16",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.3",
+   "name": "Quarantine tables and reason codes",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.2"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.4"
+   ],
+   "early_start": "2027-04-19",
+   "early_finish": "2027-04-21",
+   "late_start": "2027-04-20",
+   "late_finish": "2027-04-23",
+   "total_float": 1.5,
+   "baseline_start": "2027-04-19",
+   "baseline_finish": "2027-04-21",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.4",
+   "name": "Deduplication logic with late corrections",
+   "duration_days": 4.5,
+   "depends_on": [
+    "4.2"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-19",
+   "early_finish": "2027-04-23",
+   "late_start": "2027-04-19",
+   "late_finish": "2027-04-23",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-19",
+   "baseline_finish": "2027-04-23",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.5",
+   "name": "Slack alert integration and thresholds",
+   "duration_days": 3.0,
+   "depends_on": [
+    "4.1",
+    "4.2"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.4"
+   ],
+   "early_start": "2027-04-23",
+   "early_finish": "2027-04-28",
+   "late_start": "2027-04-26",
+   "late_finish": "2027-04-28",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-23",
+   "baseline_finish": "2027-04-28",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "4.6",
+   "name": "Validation and dedup pytest suite",
+   "duration_days": 2.5,
+   "depends_on": [
+    "4.3",
+    "4.4"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "3.5"
+   ],
+   "early_start": "2027-06-22",
+   "early_finish": "2027-06-24",
+   "late_start": "2027-06-22",
+   "late_finish": "2027-06-24",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-22",
+   "baseline_finish": "2027-06-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.1",
+   "name": "Snowflake schemas, roles and grants DDL",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.4"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.2"
+   ],
+   "early_start": "2027-03-12",
+   "early_finish": "2027-03-17",
+   "late_start": "2027-04-13",
+   "late_finish": "2027-04-15",
+   "total_float": 21.5,
+   "baseline_start": "2027-03-12",
+   "baseline_finish": "2027-03-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.2",
+   "name": "Star schema design",
+   "duration_days": 3.0,
+   "depends_on": [
+    "2.3"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-09",
+   "early_finish": "2027-03-12",
+   "late_start": "2027-04-08",
+   "late_finish": "2027-04-12",
+   "total_float": 21.5,
+   "baseline_start": "2027-03-09",
+   "baseline_finish": "2027-03-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.3",
+   "name": "Curated load scripts",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.1",
+    "5.2",
+    "4.4"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.3"
+   ],
+   "early_start": "2027-04-23",
+   "early_finish": "2027-04-29",
+   "late_start": "2027-04-23",
+   "late_finish": "2027-04-29",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-23",
+   "baseline_finish": "2027-04-29",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.4",
+   "name": "dbt project setup and CI",
+   "duration_days": 2.5,
+   "depends_on": [
+    "5.1"
+   ],
+   "skill": "dbt",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-03-17",
+   "early_finish": "2027-03-19",
+   "late_start": "2027-04-16",
+   "late_finish": "2027-04-20",
+   "total_float": 21.5,
+   "baseline_start": "2027-03-17",
+   "baseline_finish": "2027-03-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.5",
+   "name": "dbt staging and intermediate models",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.3",
+    "5.4"
+   ],
+   "skill": "dbt",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-30",
+   "early_finish": "2027-05-06",
+   "late_start": "2027-04-30",
+   "late_finish": "2027-05-06",
+   "total_float": 0.0,
+   "baseline_start": "2027-04-30",
+   "baseline_finish": "2027-05-06",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.6",
+   "name": "dbt mart models",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.5"
+   ],
+   "skill": "dbt",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-06",
+   "early_finish": "2027-05-12",
+   "late_start": "2027-05-06",
+   "late_finish": "2027-05-12",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-06",
+   "baseline_finish": "2027-05-12",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.7",
+   "name": "dbt schema and revenue reconciliation tests",
+   "duration_days": 4.0,
+   "depends_on": [
+    "5.6"
+   ],
+   "skill": "dbt",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.5"
+   ],
+   "early_start": "2027-06-04",
+   "early_finish": "2027-06-09",
+   "late_start": "2027-06-16",
+   "late_finish": "2027-06-22",
+   "total_float": 8.5,
+   "baseline_start": "2027-06-04",
+   "baseline_finish": "2027-06-09",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.8",
+   "name": "12-month historical backfill",
+   "duration_days": 3.0,
+   "depends_on": [
+    "5.3",
+    "4.4"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.1"
+   ],
+   "early_start": "2027-05-04",
+   "early_finish": "2027-05-07",
+   "late_start": "2027-05-05",
+   "late_finish": "2027-05-07",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-04",
+   "baseline_finish": "2027-05-07",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "5.9",
+   "name": "dbt documentation and data dictionary",
+   "duration_days": 2.0,
+   "depends_on": [
+    "5.7"
+   ],
+   "skill": "dbt",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-10",
+   "early_finish": "2027-06-11",
+   "late_start": "2027-06-22",
+   "late_finish": "2027-06-24",
+   "total_float": 8.5,
+   "baseline_start": "2027-06-10",
+   "baseline_finish": "2027-06-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.1",
+   "name": "Looker model and explores",
+   "duration_days": 4.5,
+   "depends_on": [
+    "5.6"
+   ],
+   "skill": "looker",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-13",
+   "early_finish": "2027-05-19",
+   "late_start": "2027-05-13",
+   "late_finish": "2027-05-19",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-13",
+   "baseline_finish": "2027-05-19",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.2",
+   "name": "Revenue by region dashboard",
+   "duration_days": 2.5,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "looker",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.4"
+   ],
+   "early_start": "2027-05-27",
+   "early_finish": "2027-05-31",
+   "late_start": "2027-05-27",
+   "late_finish": "2027-05-31",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-27",
+   "baseline_finish": "2027-05-31",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.3",
+   "name": "Daily sales reconciliation dashboard",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "looker",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-05-19",
+   "early_finish": "2027-05-24",
+   "late_start": "2027-05-19",
+   "late_finish": "2027-05-24",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-19",
+   "baseline_finish": "2027-05-24",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.4",
+   "name": "Quarterly close dashboard",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "looker",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "6.3"
+   ],
+   "early_start": "2027-05-24",
+   "early_finish": "2027-05-27",
+   "late_start": "2027-05-24",
+   "late_finish": "2027-05-27",
+   "total_float": 0.0,
+   "baseline_start": "2027-05-24",
+   "baseline_finish": "2027-05-27",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.5",
+   "name": "Reconciliation to ERP month-end totals",
+   "duration_days": 3.0,
+   "depends_on": [
+    "6.2",
+    "6.3",
+    "6.4",
+    "5.8"
+   ],
+   "skill": "sql",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-01",
+   "early_finish": "2027-06-03",
+   "late_start": "2027-06-01",
+   "late_finish": "2027-06-03",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-01",
+   "baseline_finish": "2027-06-03",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "6.6",
+   "name": "Looker roles for pilot finance group",
+   "duration_days": 1.5,
+   "depends_on": [
+    "6.1"
+   ],
+   "skill": "looker",
+   "assignee": "Omar",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.9"
+   ],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-15",
+   "late_start": "2027-06-24",
+   "late_finish": "2027-06-25",
+   "total_float": 8.5,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-15",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.1",
+   "name": "Staging injected failure tests",
+   "duration_days": 4.0,
+   "depends_on": [
+    "4.5",
+    "3.4",
+    "4.4"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-04-28",
+   "early_finish": "2027-05-04",
+   "late_start": "2027-04-29",
+   "late_finish": "2027-05-04",
+   "total_float": 0.5,
+   "baseline_start": "2027-04-28",
+   "baseline_finish": "2027-05-04",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.2",
+   "name": "Staging 10-day run monitoring",
+   "duration_days": 2.5,
+   "depends_on": [
+    "7.1"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "5.8"
+   ],
+   "early_start": "2027-05-07",
+   "early_finish": "2027-05-11",
+   "late_start": "2027-05-10",
+   "late_finish": "2027-05-12",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-07",
+   "baseline_finish": "2027-05-11",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.3",
+   "name": "UAT support and defect fixes",
+   "duration_days": 4.5,
+   "depends_on": [
+    "6.5",
+    "7.2"
+   ],
+   "skill": "python",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.3"
+   ],
+   "early_start": "2027-06-04",
+   "early_finish": "2027-06-10",
+   "late_start": "2027-06-04",
+   "late_finish": "2027-06-10",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-04",
+   "baseline_finish": "2027-06-10",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.4",
+   "name": "Operations runbook and alert catalogue",
+   "duration_days": 4.0,
+   "depends_on": [
+    "7.1"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "1.1"
+   ],
+   "early_start": "2027-05-20",
+   "early_finish": "2027-05-26",
+   "late_start": "2027-05-21",
+   "late_finish": "2027-05-26",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-20",
+   "baseline_finish": "2027-05-26",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.5",
+   "name": "IaC and deployment scripts",
+   "duration_days": 3.5,
+   "depends_on": [
+    "3.1",
+    "5.1"
+   ],
+   "skill": "aws",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "7.2"
+   ],
+   "early_start": "2027-05-12",
+   "early_finish": "2027-05-17",
+   "late_start": "2027-05-12",
+   "late_finish": "2027-05-17",
+   "total_float": 0.5,
+   "baseline_start": "2027-05-12",
+   "baseline_finish": "2027-05-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.6",
+   "name": "Production deployment and release sign-off",
+   "duration_days": 2.0,
+   "depends_on": [
+    "7.3",
+    "7.5"
+   ],
+   "skill": "aws",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-10",
+   "early_finish": "2027-06-14",
+   "late_start": "2027-06-10",
+   "late_finish": "2027-06-14",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-10",
+   "baseline_finish": "2027-06-14",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.7",
+   "name": "Runbook walkthrough with Finance IT",
+   "duration_days": 1.5,
+   "depends_on": [
+    "7.4"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [
+    "4.6"
+   ],
+   "early_start": "2027-06-24",
+   "early_finish": "2027-06-25",
+   "late_start": "2027-06-24",
+   "late_finish": "2027-06-25",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-24",
+   "baseline_finish": "2027-06-25",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  },
+  {
+   "id": "7.8",
+   "name": "Production hypercare",
+   "duration_days": 3.0,
+   "depends_on": [
+    "7.6"
+   ],
+   "skill": "airflow",
+   "assignee": "Kim",
+   "assignment_locked": false,
+   "resource_after": [],
+   "early_start": "2027-06-14",
+   "early_finish": "2027-06-17",
+   "late_start": "2027-06-14",
+   "late_finish": "2027-06-17",
+   "total_float": 0.0,
+   "baseline_start": "2027-06-14",
+   "baseline_finish": "2027-06-17",
+   "status": "not_started",
+   "percent_complete": 0.0,
+   "actual_start": null,
+   "actual_finish": null,
+   "notes": ""
+  }
+ ],
+ "schedule": {
+  "computed_at": "2026-11-23T13:34:30.935072",
+  "start": "2027-03-01",
+  "finish": "2027-06-25",
+  "duration_workdays": 85.0,
+  "critical_path": [
+   "2.1",
+   "2.2",
+   "2.4",
+   "3.1",
+   "3.3",
+   "3.2",
+   "3.4",
+   "4.1",
+   "4.2",
+   "4.4",
+   "5.3",
+   "5.5",
+   "5.6",
+   "6.1",
+   "6.3",
+   "6.4",
+   "6.2",
+   "6.5",
+   "7.3",
+   "7.6",
+   "7.8",
+   "3.5",
+   "4.6",
+   "7.7"
+  ],
+  "overrun_workdays": 10.0,
+  "status_date": null,
+  "baseline_finish": "2027-06-25",
+  "resource_leveled": true
+ },
+ "risks": [],
+ "reports": [],
+ "design": null,
+ "created_at": "2026-11-23T13:34:30.925420",
+ "updated_at": "2026-11-23T13:34:30.925453"
+}

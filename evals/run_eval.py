@@ -28,11 +28,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evals"))
 
-MODELS = ["anthropic/claude-opus-5.5", "anthropic/claude-sonnet-5.5",
-          "anthropic/claude-haiku-5.5", "google/gemini-3.8-flash"]
+# Cheap models by default; Opus/Sonnet results from 2026-11-19 are kept, and they can
+# still be run explicitly with --models.
+MODELS = ["anthropic/claude-haiku-5.5", "google/gemini-3.8-flash"]
 JUDGE = "openai/gpt-6.1-sol"
 REPORT_REPEATS = 3
 AGENT_REPEATS = 3
+
+# Appended to every run id so a re-run of the same case (after a failure or a fix)
+# is not credited with the calls, cost and attempts of earlier invocations.
+SESSION = time.strftime("%Y%m%dT%H%M%S")
 
 _write_lock = threading.Lock()
 _stop = threading.Event()
@@ -140,7 +145,7 @@ def run_plan(model: str, project_file: Path, out: Path, log_path: Path) -> dict:
     from pm_agent.resources import level
     from pm_agent.scheduling import set_baseline
 
-    run_id = f"plan|{model}|{project_file.stem}"
+    run_id = f"plan|{model}|{project_file.stem}#{SESSION}"
     llm.RUN_ID.set(run_id)
     inp = ProjectInput.model_validate_json(project_file.read_text())
     rec: dict = {"suite": "plan", "model": model, "case": project_file.stem}
@@ -193,7 +198,7 @@ def run_report(model: str, rep: int, out: Path, log_path: Path) -> dict:
     from pm_agent import llm
     from pm_agent.reporting import write_narrative
 
-    run_id = f"report|{model}|{rep}"
+    run_id = f"report|{model}|{rep}#{SESSION}"
     llm.RUN_ID.set(run_id)
     facts = (ROOT / "evals/fixtures/status_facts_2027-02-22.txt").read_text()
     rec: dict = {"suite": "report", "model": model, "case": f"rep{rep}"}
@@ -227,7 +232,7 @@ def run_agent(model: str, scenario, rep: int, out: Path, log_path: Path) -> dict
 
     from agent_scenarios import AS_OF
 
-    run_id = f"agent|{model}|{scenario.id}|{rep}"
+    run_id = f"agent|{model}|{scenario.id}|{rep}#{SESSION}"
     llm.RUN_ID.set(run_id)
     rec: dict = {"suite": "agent", "model": model, "case": scenario.id, "rep": rep}
     base = Project.model_validate_json((ROOT / "evals/fixtures/campus_sim.json").read_text())
