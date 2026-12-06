@@ -18,6 +18,26 @@ uv run pytest             # offline tests
 uv run pytest -m live     # tests that call OpenRouter
 ```
 
+## Docker
+
+```bash
+cp .env.example .env      # add your OPENROUTER_API_KEY
+docker compose up --build # http://localhost:8000
+```
+
+The image builds the React frontend, installs the app with uv and serves both
+from FastAPI on port 8000. Projects are stored in the `pm-data` volume (`/data`).
+
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `master` and
+every pull request:
+
+1. **Python tests**: `uv sync --locked`, then the offline pytest suite
+2. **Web build**: `npm ci`, then the TypeScript check and Vite build
+3. **Docker image**: builds the image and smoke-tests the running container
+   (`/api/meta` and the frontend) once the two jobs above pass
+
 ## Usage
 
 ### Web app
